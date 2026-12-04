@@ -1,0 +1,35 @@
+
+name: "每日更新热门榜单HOT.json"
+
+on:
+  schedule:
+    - cron: "30 19 * * *"
+#服务器时间：晚7点半，每天
+#北京时间：凌晨3点半，每天
+
+permissions:
+  contents: write
+
+jobs:
+
+  hot-update:
+    name: "更新热门榜单"
+    runs-on: "ubuntu-latest"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "执行PHP脚本"
+        run: |
+          php HOT-UPDATE.php ${{ secrets.GITHUB_TOKEN }}
+
+      - name: "提交更新文件"
+        uses: stefanzweifel/git-auto-commit-action@v6
+        with:
+          commit_message: "Cron update HOT.json"
+
+      - name: "上传操作记录"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "hot-log"
+          path: /home/runner/work/plugins/TMP/hot.log
