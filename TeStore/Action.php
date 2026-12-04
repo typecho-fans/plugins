@@ -291,6 +291,49 @@ class TeStore_Action extends Typecho_Widget
     }
 
     /**
+     * 读取热门资源统计榜单
+     *
+     * @access public
+     * @return array
+     */
+    public function getHotData()
+    {
+        $hotInfo = array();
+        $cacheDir = $this->pluginRoot . '/TeStore/data/';
+        $cacheFile = $cacheDir . 'hot.json';
+        $cacheTime = $this->settings->cache_time;
+        $sourceUrl = 'https://raw.githubusercontent.com/typecho-fans/plugins/master/HOT.json';
+
+        //读取缓存文件
+        if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
+            $data = file_get_contents($cacheFile);
+            $hotInfo = Json::decode($data, true);
+        } else {
+            foreach ($this->getDownloadCandidates($sourceUrl) as $candidate) {
+                $content = $this->httpGet($candidate);
+                if ($content === false) {
+                    continue;
+                }
+                $decoded = Json::decode($content, true);
+                if (is_array($decoded) && $decoded) {
+                    $hotInfo = $decoded;
+                    break;
+                }
+            }
+
+            //生成缓存文件
+            if ($hotInfo && $cacheTime) {
+                if (!is_dir($cacheDir)) {
+                    $this->makedir($cacheDir);
+                }
+                file_put_contents($cacheFile, Json::encode($hotInfo));
+            }
+        }
+
+        return is_array($hotInfo) ? $hotInfo : array();
+    }
+
+    /**
      * 输出插件列表页面
      *
      * @access private
@@ -426,7 +469,12 @@ class TeStore_Action extends Typecho_Widget
             }
         }
 
-        //返回提示信息
+        //返回提示信息: ajax 回执走JSON, 前端JS呈现, 免跳转刷新
+        if ($this->request->isAjax()) {
+            $this->response->throwJson($result['status']
+                ? array('ok' => 1, 'msg' => _t('安装插件 %s 成功, 可前往插件管理启用', $plugin))
+                : array('ok' => 0, 'msg' => _t('安装插件 %s 失败: %s', $plugin, $result['error'])));
+        }
         if ($result['status']) {
             $this->widget('Widget_Notice')->highlight('plugin-' . $plugin);
             $this->widget('Widget_Notice')->set(_t('安装插件 %s 成功, 可以在下方启用', $plugin), 'success');
@@ -478,7 +526,12 @@ class TeStore_Action extends Typecho_Widget
             }
         }
 
-        //返回提示信息
+        //返回提示信息: ajax 回执走JSON, 前端JS呈现, 免跳转刷新
+        if ($this->request->isAjax()) {
+            $this->response->throwJson($result['status']
+                ? array('ok' => 1, 'msg' => _t('删除插件 %s 成功', $plugin))
+                : array('ok' => 0, 'msg' => _t('删除插件 %s 失败: %s', $plugin, $result['error'])));
+        }
         if ($result['status']) {
             $this->widget('Widget_Notice')->set(_t('删除插件 %s 成功', $plugin), 'success');
         } else {
@@ -511,6 +564,10 @@ class TeStore_Action extends Typecho_Widget
         }
 
         if (NULL == $theme) {
+            //ajax 回执走JSON, 前端JS呈现
+            if ($this->request->isAjax()) {
+                $this->response->throwJson(array('ok' => 0, 'msg' => _t('未找到主题 %s 的目录信息', $themeDir)));
+            }
             $this->widget('Widget_Notice')->set(_t('未找到主题 %s 的目录信息', $themeDir), 'error');
             $this->response->goBack();
         }
@@ -519,6 +576,10 @@ class TeStore_Action extends Typecho_Widget
 
         //目标目录已存在时保留原文件
         if (is_dir($targetDir)) {
+            //ajax 回执走JSON, 前端JS呈现
+            if ($this->request->isAjax()) {
+                $this->response->throwJson(array('ok' => 0, 'msg' => _t('主题 %s 已存在, 已保留原文件', $theme['themeName'])));
+            }
             $this->widget('Widget_Notice')->set(_t('主题 %s 已存在, 已保留原文件', $theme['themeName']), 'notice');
             $this->response->goBack();
         }
@@ -574,7 +635,12 @@ class TeStore_Action extends Typecho_Widget
             $this->delTree($targetDir);
         }
 
-        //返回提示信息
+        //返回提示信息: ajax 回执走JSON, 前端JS呈现, 免跳转刷新
+        if ($this->request->isAjax()) {
+            $this->response->throwJson($result
+                ? array('ok' => 1, 'msg' => _t('下载主题 %s 成功, 可前往 控制台 → 外观 启用', $theme['themeName']))
+                : array('ok' => 0, 'msg' => _t('下载主题 %s 失败: %s', $theme['themeName'], $error)));
+        }
         if ($result) {
             $this->widget('Widget_Notice')->set(_t('下载主题 %s 成功, 可前往 控制台 → 外观 启用', $theme['themeName']), 'success');
         } else {
