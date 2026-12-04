@@ -4,7 +4,7 @@
  *
  * 用法: php HOT-UPDATE.php <GITHUB_TOKEN>
  * 数据源: typecho-fans/plugins 与 typecho-fans/themes 的 Releases 资产下载计数，
- * zip 资产按收录表格映射到条目名称，插件与主题统一排名输出。
+ * zip 资产按下载地址映射到条目, 同名不同源的条目各自成档, 插件与主题统一排名输出。
  * 计数合并策略: 与旧榜单逐条取较大值，规避 release 覆盖重传造成的计数清零。
  */
 
@@ -177,23 +177,42 @@ foreach (array('plugins', 'themes') as $repo) {
     }
 }
 
-//映射资产计数到条目名称
+//映射资产计数到条目: 按下载地址聚合, 同名不同作者或跨类型的条目各自成档
 $hots = array();
 foreach ($entries as $entry) {
     $parts = zipAsset($entry['zip']);
     if (!$parts || !isset($counts[$parts['repo']][$parts['asset']])) {
         continue;
     }
-    $key = strtolower($entry['name']);
-    $hots[$key] ??= array('name' => $entry['name'], 'type' => $entry['type'], 'downloads' => 0);
+    $key = strtolower($entry['zip']);
+    $hots[$key] ??= array(
+        'name' => $entry['name'],
+        'type' => $entry['type'],
+        'zip' => $entry['zip'],
+        'downloads' => 0
+    );
     $hots[$key]['downloads'] += $counts[$parts['repo']][$parts['asset']];
 }
 
-//与旧榜单合并取较大值
+//与旧榜单合并取较大值: 新键按下载地址, 旧格式条目按名称加类型匹配, 兜底键额外生成
+$byNameType = array();
+foreach ($hots as $key => $hot) {
+    $byNameType[strtolower($hot['name']).'|'.$hot['type']] = $key;
+}
 $prev = is_file(HOT_FILE) ? json_decode((string) file_get_contents(HOT_FILE), true) : array();
 foreach ((array) $prev as $item) {
-    $key = strtolower((string) ($item['name'] ?? ''));
-    if ($key && isset($hots[$key])) {
+    if (!is_array($item)) {
+        continue;
+    }
+    $zipKey = strtolower(trim((string) ($item['zip'] ?? '')));
+    $nameKey = strtolower((string) ($item['name'] ?? '')).'|'.(string) ($item['type'] ?? '');
+    $key = '';
+    if ($zipKey !== '' && isset($hots[$zipKey])) {
+        $key = $zipKey;
+    } elseif (isset($byNameType[$nameKey])) {
+        $key = $byNameType[$nameKey];
+    }
+    if ($key) {
         $hots[$key]['downloads'] = max($hots[$key]['downloads'], (int) ($item['downloads'] ?? 0));
     }
 }
