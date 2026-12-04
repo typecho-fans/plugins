@@ -7074,16 +7074,16 @@
   {
     "name": "TeStore_羽中_zhulin3141_Ryan.zip",
     "path": "ZIP_CDN/TeStore_羽中_zhulin3141_Ryan.zip",
-    "sha": "c97522e486a37dd09252a191ab309e18bf4f2671",
-    "size": 133976,
+    "sha": "c87f4537958e0ca9ad83ce94db5b64dbb1a8a769",
+    "size": 134226,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/c97522e486a37dd09252a191ab309e18bf4f2671",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/c87f4537958e0ca9ad83ce94db5b64dbb1a8a769",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/TeStore_羽中_zhulin3141_Ryan.zip",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/c97522e486a37dd09252a191ab309e18bf4f2671",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/c87f4537958e0ca9ad83ce94db5b64dbb1a8a769",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip"
     }
   },
