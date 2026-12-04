@@ -1,11 +1,11 @@
 <?php
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 /**
- * 读取Github上维护的专用表格实现插件仓库各项功能
+ * 读取Github上维护的专用表格实现应用市场各项功能
  *
  * @package TeStore
  * @author 羽中, zhulin3141, Ryan
- * @version 1.1.7
+ * @version 1.2.1
  * @dependence 13.12.12-*
  * @link https://www.yzmb.me/archives/net/testore-for-typecho
  * @copyright Copyright (c) 2014-2020 Yuzhong Zheng (jzwalk)
@@ -38,10 +38,11 @@ class TeStore_Plugin implements Typecho_Plugin_Interface
 		}
 
 		Typecho_Plugin::factory('admin/menu.php')->navBar = array('TeStore_Plugin','render');
-		Helper::addPanel(1,'TeStore/market.php',_t('TE插件仓库'),_t('TE插件仓库'),'administrator');
+		Helper::addPanel(1,'TeStore/market.php',_t('TE应用市场'),_t('TE应用市场'),'administrator');
 		Helper::addRoute('te-store_market',__TYPECHO_ADMIN_DIR__.'te-store/market','TeStore_Action','market');
 		Helper::addRoute('te-store_install',__TYPECHO_ADMIN_DIR__.'te-store/install','TeStore_Action','install');
 		Helper::addRoute('te-store_uninstall',__TYPECHO_ADMIN_DIR__.'te-store/uninstall','TeStore_Action','uninstall');
+		Helper::addRoute('te-store_theme_install',__TYPECHO_ADMIN_DIR__.'te-store/theme-install','TeStore_Action','installTheme');
 	}
 
 	/**
@@ -58,6 +59,7 @@ class TeStore_Plugin implements Typecho_Plugin_Interface
 		Helper::removeRoute('te-store_market');
 		Helper::removeRoute('te-store_install');
 		Helper::removeRoute('te-store_uninstall');
+		Helper::removeRoute('te-store_theme_install');
 	}
 
 	/**
@@ -237,7 +239,7 @@ class TeStore_Plugin implements Typecho_Plugin_Interface
 	{
 		$options = Helper::options();
 		if ($options->plugin('TeStore')->showNavMenu && Typecho_Widget::widget('Widget_User')->pass('administrator',true)){
-			echo '<a href="'.$options->adminUrl.'extending.php?panel=TeStore%2Fmarket.php"><span class="message notice"><i class="mime-script"></i>'._t('TE插件仓库').'</span></a>';
+			echo '<a href="'.$options->adminUrl.'extending.php?panel=TeStore%2Fmarket.php"><span class="message notice"><i class="mime-script"></i>'._t('TE应用市场').'</span></a>';
 		}
 	}
 

@@ -96,7 +96,7 @@ class TeStore_Action extends Typecho_Widget
             //解析表格内容
             if ($html) {
                 $dom = new DOMDocument('1.0', 'utf-8');
-                $html = function_exists('mb_convert_encoding') ? mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8') : $html;
+                $html = function_exists('mb_encode_numericentity') ? mb_encode_numericentity($html, array(0x80, 0x10FFFF, 0, 0x1FFFFF), 'UTF-8') : $html;
                 @$dom->loadHTML($html);
                 $trs = $dom->getElementsByTagName('tr');
                 $tdVal = '';
@@ -185,6 +185,109 @@ class TeStore_Action extends Typecho_Widget
         }
 
         return $pluginInfo;
+    }
+
+    /**
+     * 读取并整理主题信息
+     *
+     * @access public
+     * @return array
+     */
+    public function getThemeData()
+    {
+        $themeInfo = array();
+        $cacheDir = $this->pluginRoot . '/TeStore/data/';
+        $cacheFile = $cacheDir . 'themes.json';
+        $cacheTime = $this->settings->cache_time;
+        $sourceUrl = 'https://raw.githubusercontent.com/typecho-fans/themes/master/README.md';
+
+        //读取缓存文件
+        if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
+            $data = file_get_contents($cacheFile);
+            $themeInfo = Json::decode($data, true);
+        } else {
+            $html = $this->fetchSource($sourceUrl);
+
+            //解析表格内容
+            if ($html) {
+                $dom = new DOMDocument('1.0', 'utf-8');
+                $html = function_exists('mb_encode_numericentity') ? mb_encode_numericentity($html, array(0x80, 0x10FFFF, 0, 0x1FFFFF), 'UTF-8') : $html;
+                @$dom->loadHTML($html);
+                $trs = $dom->getElementsByTagName('tr');
+                $themes = array();
+                foreach ($trs as $trVal) {
+                    if ($trVal->parentNode->tagName != 'tbody') {
+                        continue;
+                    }
+                    $tds = $trVal->getElementsByTagName('td');
+                    if ($tds->length < 5) {
+                        continue;
+                    }
+                    //获取名称链接与 zip 标记
+                    $nameLinks = $tds->item(0)->getElementsByTagName('a');
+                    $nameHref = $nameLinks->item(0) ? trim($nameLinks->item(0)->getAttribute('href')) : '';
+                    $zipLinks = $tds->item(4)->getElementsByTagName('a');
+                    $zipFile = $zipLinks->item(0) ? trim($zipLinks->item(0)->getAttribute('href')) : '';
+                    //空链接条目按空地址处理, 避免解析器把空href回填成目录页地址
+                    if ($zipFile && (false !== stripos($zipFile, 'typecho-fans/themes/master/README')
+                        || rtrim($zipFile, '/') == rtrim($sourceUrl, '/'))) {
+                        $zipFile = '';
+                    }
+                    $theme = array(
+                        'themeName' => htmlspecialchars(trim($tds->item(0)->nodeValue)),
+                        'desc'      => htmlspecialchars(trim($tds->item(1)->nodeValue)),
+                        'version'   => htmlspecialchars(trim($tds->item(2)->nodeValue)),
+                        'authorHtml'=> $this->getCellHtml($dom, $tds->item(3)),
+                        'mark'      => htmlspecialchars(trim($tds->item(4)->nodeValue)),
+                        'themeDir'  => '',
+                        'repoPath'  => '',
+                        'themeUrl'  => '',
+                        'zipFile'   => htmlspecialchars($zipFile)
+                    );
+                    //名称链接解析: 完整GitHub地址指向独立仓库, 其余按主题集内目录处理
+                    if (preg_match('~^https?://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?($|\?|#)~i', $nameHref, $matches)) {
+                        $theme['repoPath'] = $matches[1] . '/' . $matches[2];
+                        $theme['themeDir'] = rawurldecode($matches[2]);
+                        $theme['themeUrl'] = htmlspecialchars($nameHref);
+                    } elseif ($nameHref && strpos($nameHref, '//') !== 0) {
+                        $theme['themeDir'] = basename(trim(rawurldecode($nameHref), '/'));
+                        $theme['themeUrl'] = htmlspecialchars('https://github.com/typecho-fans/themes/tree/master/' . $theme['themeDir']);
+                    }
+                    if ($theme['themeDir'] && $theme['themeDir'] !== '.' && $theme['themeDir'] !== '..') {
+                        $themes[] = $theme;
+                    }
+                }
+                $themeInfo = $themes;
+            }
+
+            //生成缓存文件
+            if ($themeInfo && $cacheTime) {
+                if (!is_dir($cacheDir)) {
+                    $this->makedir($cacheDir);
+                }
+                file_put_contents($cacheFile, Json::encode($themeInfo));
+            }
+        }
+
+        return $themeInfo;
+    }
+
+    /**
+     * 获取本地已装主题目录名
+     *
+     * @access public
+     * @return array
+     */
+    public function getLocalThemes()
+    {
+        $themes = array();
+        $dirs = glob($this->getThemeRoot() . '/*', GLOB_ONLYDIR);
+        if ($dirs) {
+            foreach ($dirs as $dir) {
+                $themes[] = basename($dir);
+            }
+        }
+        return $themes;
     }
 
     /**
@@ -385,6 +488,102 @@ class TeStore_Action extends Typecho_Widget
     }
 
     /**
+     * 执行安装主题步骤
+     *
+     * @access public
+     * @return void
+     */
+    public function installTheme()
+    {
+        $this->security->protect();
+        //禁止非管理员访问
+        $this->user->pass('administrator');
+
+        $themeDir = trim($this->request->get('theme'));
+        $theme = NULL;
+
+        //仅接受主题目录数据中的条目标识
+        foreach ($this->getThemeData() as $themeInfo) {
+            if ($themeInfo['themeDir'] == $themeDir) {
+                $theme = $themeInfo;
+                break;
+            }
+        }
+
+        if (NULL == $theme) {
+            $this->widget('Widget_Notice')->set(_t('未找到主题 %s 的目录信息', $themeDir), 'error');
+            $this->response->goBack();
+        }
+
+        $targetDir = $this->getThemeRoot() . '/' . $theme['themeDir'];
+
+        //目标目录已存在时保留原文件
+        if (is_dir($targetDir)) {
+            $this->widget('Widget_Notice')->set(_t('主题 %s 已存在, 已保留原文件', $theme['themeName']), 'notice');
+            $this->response->goBack();
+        }
+
+        //组装下载地址: zip 链接优先, 其后独立仓库与主题集归档
+        $zipUrls = array();
+        if ($theme['zipFile']) {
+            $zipUrls[] = $theme['zipFile'];
+        }
+        if ($theme['repoPath']) {
+            $zipUrls[] = 'https://github.com/' . $theme['repoPath'] . '/archive/HEAD.zip';
+            $zipUrls[] = 'https://github.com/' . $theme['repoPath'] . '/archive/refs/heads/master.zip';
+            $zipUrls[] = 'https://github.com/' . $theme['repoPath'] . '/archive/refs/heads/main.zip';
+        } else {
+            $zipUrls[] = 'https://github.com/typecho-fans/themes/archive/refs/heads/master.zip';
+        }
+
+        $tempDir = $this->pluginRoot . '/TeStore/.tmp';
+        $tempFile = $tempDir . '/theme-' . $theme['themeDir'] . '.zip';
+        if (is_dir($tempDir)) {
+            @$this->delTree($tempDir, true); //清理临时目录
+        } else {
+            $this->makedir($tempDir); //创建临时目录
+        }
+
+        $invalidZip = false;
+        $result = false;
+        $error = '';
+
+        //下载至临时目录并校验压缩包
+        $phpZip = $this->downloadZip($zipUrls, $tempFile, $invalidZip);
+        if (!$phpZip) {
+            $error = $invalidZip ? _t('压缩包校验错误') : _t('下载压缩包出错');
+        } else {
+            //定位归档内的主题根目录
+            $prefix = $this->getThemeArchiveRoot($phpZip, $theme['themeDir']);
+            if (NULL === $prefix) {
+                $error = _t('归档内未找到主题入口文件');
+            } elseif (!$this->extractTheme($phpZip, $prefix, $targetDir)) {
+                $error = _t('解压文件出错');
+            } else {
+                $result = is_file($targetDir . '/index.php');
+                if (!$result) {
+                    $error = _t('主题入口文件缺失');
+                }
+            }
+            $phpZip->close();
+            @unlink($tempFile); //删除已解压包
+        }
+
+        //失败时清理半成品目录
+        if (!$result && is_dir($targetDir)) {
+            $this->delTree($targetDir);
+        }
+
+        //返回提示信息
+        if ($result) {
+            $this->widget('Widget_Notice')->set(_t('下载主题 %s 成功, 可前往 控制台 → 外观 启用', $theme['themeName']), 'success');
+        } else {
+            $this->widget('Widget_Notice')->set(_t('下载主题 %s 失败: %s', $theme['themeName'], $error), 'error');
+        }
+        $this->response->goBack();
+    }
+
+    /**
      * 检测可加速 zip 地址
      *
      * @access public
@@ -467,6 +666,170 @@ class TeStore_Action extends Typecho_Widget
         }
 
         return $exactZip ? $exactZip : $fallbackZip;
+    }
+
+    /**
+     * 获取单元格内HTML内容
+     *
+     * @access private
+     * @param DOMDocument $dom 文档对象
+     * @param DOMElement $td 单元格
+     * @return string
+     */
+    private function getCellHtml($dom, $td)
+    {
+        $innerHTML = '';
+        foreach ($td->childNodes as $child) {
+            if ($child->nodeType == XML_ELEMENT_NODE) {
+                $innerHTML .= $dom->saveHTML($child);
+            } else if ($child->nodeType == XML_TEXT_NODE) {
+                $innerHTML .= $child->nodeValue;
+            }
+        }
+        return trim($innerHTML);
+    }
+
+    /**
+     * 获取当前主题根目录
+     *
+     * @access private
+     * @return string
+     */
+    private function getThemeRoot()
+    {
+        return __TYPECHO_ROOT_DIR__ . (defined('__TYPECHO_THEME_DIR__') ? __TYPECHO_THEME_DIR__ : '/usr/themes');
+    }
+
+    /**
+     * 定位归档内的主题根目录前缀
+     *
+     * @access private
+     * @param ZipArchive $phpZip 压缩包对象
+     * @param string $themeDir 主题目录名
+     * @return string|NULL
+     */
+    private function getThemeArchiveRoot($phpZip, $themeDir)
+    {
+        $matchedRoots = array();
+        $otherRoots = array();
+        $numFiles = $phpZip->numFiles;
+        for ($i = 0; $i < $numFiles; $i++) {
+            $entry = str_replace('\\', '/', $phpZip->getNameIndex($i));
+            if ($entry === false || $entry === '') {
+                continue;
+            }
+            $entry = rtrim($entry, '/');
+            $segments = explode('/', $entry);
+            if (end($segments) !== 'index.php') {
+                continue;
+            }
+            //剔除归档外层包装目录: 含主题目录段时截到该段, 其余取入口文件所在目录
+            array_pop($segments);
+            $dirIndex = -1;
+            $segmentCount = count($segments);
+            for ($j = 0; $j < $segmentCount; $j++) {
+                if ($segments[$j] == $themeDir) {
+                    $dirIndex = $j;
+                }
+            }
+            if ($dirIndex >= 0) {
+                $matchedRoots[] = implode('/', array_slice($segments, 0, $dirIndex + 1));
+            } else {
+                $otherRoots[] = implode('/', $segments);
+            }
+        }
+
+        if ($matchedRoots) {
+            usort($matchedRoots, array($this, 'compareStrlen'));
+            return $matchedRoots[0] . '/';
+        }
+        if ($otherRoots) {
+            usort($otherRoots, array($this, 'compareStrlen'));
+            return $otherRoots[0] . '/';
+        }
+        return NULL;
+    }
+
+    /**
+     * 按字符串长度升序排序
+     *
+     * @access private
+     * @param string $a 比较项
+     * @param string $b 比较项
+     * @return integer
+     */
+    private function compareStrlen($a, $b)
+    {
+        return strlen($a) - strlen($b);
+    }
+
+    /**
+     * 解压主题文件至目标目录
+     *
+     * @access private
+     * @param ZipArchive $phpZip 压缩包对象
+     * @param string $prefix 主题根目录前缀
+     * @param string $targetDir 目标目录
+     * @return boolean
+     */
+    private function extractTheme($phpZip, $prefix, $targetDir)
+    {
+        $numFiles = $phpZip->numFiles;
+        for ($i = 0; $i < $numFiles; $i++) {
+            $entry = str_replace('\\', '/', $phpZip->getNameIndex($i));
+            if ($entry === false || $entry === '') {
+                continue;
+            }
+            if (strpos($entry . '/', $prefix) !== 0) {
+                continue;
+            }
+            //归一化路径段, 剔除多余的.与..
+            $segments = array();
+            foreach (explode('/', trim($entry, '/')) as $segment) {
+                if ($segment === '' || $segment === '.') {
+                    continue;
+                }
+                if ($segment === '..') {
+                    array_pop($segments);
+                } else {
+                    $segments[] = $segment;
+                }
+            }
+            if (!$segments) {
+                continue;
+            }
+            //按前缀截取主题内相对路径
+            $relative = implode('/', array_slice($segments, substr_count($prefix, '/')));
+            if ('' === $relative) {
+                continue;
+            }
+            $destination = $targetDir . '/' . $relative;
+
+            if (substr($entry, -1) == '/') {
+                if (!is_dir($destination)) {
+                    $this->makedir($destination);
+                }
+                continue;
+            }
+            if (!is_dir(dirname($destination))) {
+                $this->makedir(dirname($destination));
+            }
+            $stream = $phpZip->getStream($phpZip->getNameIndex($i));
+            if (!$stream) {
+                return false;
+            }
+            $fp = @fopen($destination, 'wb');
+            if (!$fp) {
+                fclose($stream);
+                return false;
+            }
+            while (!feof($stream)) {
+                fwrite($fp, fread($stream, 8192));
+            }
+            fclose($fp);
+            fclose($stream);
+        }
+        return true;
     }
 
     /**
@@ -614,7 +977,7 @@ class TeStore_Action extends Typecho_Widget
     private function hasPluginTable($html)
     {
         $dom = new DOMDocument('1.0', 'utf-8');
-        $document = function_exists('mb_convert_encoding') ? mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8') : $html;
+        $document = function_exists('mb_encode_numericentity') ? mb_encode_numericentity($html, array(0x80, 0x10FFFF, 0, 0x1FFFFF), 'UTF-8') : $html;
         if (!@$dom->loadHTML($document)) {
             return false;
         }
