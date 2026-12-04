@@ -21,7 +21,7 @@
         "name": "Announcement",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Announcement.zip",
-        "downloads": 1151
+        "downloads": 1152
     },
     {
         "name": "Another-Like",
@@ -105,7 +105,7 @@
         "name": "Avartar",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Avartar.zip",
-        "downloads": 610
+        "downloads": 611
     },
     {
         "name": "PageToLinks",
@@ -201,7 +201,7 @@
         "name": "ActivatePowerMode",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ActivatePowerMode.zip",
-        "downloads": 409
+        "downloads": 410
     },
     {
         "name": "CosForTypecho",
@@ -255,7 +255,7 @@
         "name": "AMP",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 354
+        "downloads": 355
     },
     {
         "name": "SimpleCode",
@@ -429,7 +429,7 @@
         "name": "AutoSaveImage",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AutoSaveImage.zip",
-        "downloads": 239
+        "downloads": 240
     },
     {
         "name": "ShenJianShou",
@@ -840,6 +840,12 @@
         "downloads": 137
     },
     {
+        "name": "NavMenu",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/NavMenu.zip",
+        "downloads": 137
+    },
+    {
         "name": "DigestShow",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/DigestShow.zip",
@@ -861,12 +867,6 @@
         "name": "TianAPISayLove",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TianAPISayLove.zip",
-        "downloads": 134
-    },
-    {
-        "name": "NavMenu",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/NavMenu.zip",
         "downloads": 134
     },
     {
@@ -1344,6 +1344,12 @@
         "downloads": 70
     },
     {
+        "name": "ThemeDemo",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/ThemeDemo.zip",
+        "downloads": 70
+    },
+    {
         "name": "GithubWidgetUser",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/GithubWidgetUser.zip",
@@ -1365,12 +1371,6 @@
         "name": "PostsCategoryChange",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/PostsCategoryChange.zip",
-        "downloads": 69
-    },
-    {
-        "name": "ThemeDemo",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/ThemeDemo.zip",
         "downloads": 69
     },
     {
@@ -1548,6 +1548,12 @@
         "downloads": 18
     },
     {
+        "name": "CommentFilter",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentFilter.zip",
+        "downloads": 18
+    },
+    {
         "name": "AdminLogin",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AdminLogin_.zip",
@@ -1560,12 +1566,6 @@
         "downloads": 17
     },
     {
-        "name": "CommentFilter",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentFilter.zip",
-        "downloads": 17
-    },
-    {
         "name": "YetAnotherLike",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/YetAnotherLike.zip",
@@ -1575,7 +1575,7 @@
         "name": "RobotsPlusPlus",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/RobotsPlusPlus.zip",
-        "downloads": 12
+        "downloads": 13
     },
     {
         "name": "GoogleCodePrettify",
