@@ -12,7 +12,7 @@
 
 ### 使用帮助
 
-作者可点击右上角绿色按钮克隆Git或Fork项目内容提交修改，一般用户使用下方索引表格Download链接下载所需即可，推荐安装:card_file_box:[**TeStore**](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/TeStore.zip)更便捷地使用列表筛选、一键安装删除及更新提醒等功能。
+作者可点击右上角绿色按钮克隆Git或Fork项目内容提交修改，一般用户使用下方索引表格Download链接下载所需即可，推荐安装 🗃️ [**TeStore**](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/TeStore.zip)更便捷地使用列表筛选、一键安装删除及更新提醒等功能。
 
 ### 作者须知
 
