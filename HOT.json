@@ -51,7 +51,7 @@
         "name": "Like",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/Like.zip",
-        "downloads": 809
+        "downloads": 810
     },
     {
         "name": "BackToTop",
@@ -69,7 +69,7 @@
         "name": "Prism",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/Prism.zip",
-        "downloads": 733
+        "downloads": 734
     },
     {
         "name": "bilibili",
@@ -177,13 +177,13 @@
         "name": "MyTagCloud",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/MyTagCloud.zip",
-        "downloads": 457
+        "downloads": 458
     },
     {
         "name": "ArticleTemplate",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ArticleTemplate.zip",
-        "downloads": 431
+        "downloads": 433
     },
     {
         "name": "PostRating",
@@ -225,7 +225,7 @@
         "name": "Avatars",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Avatars.zip",
-        "downloads": 379
+        "downloads": 380
     },
     {
         "name": "Titleshow",
@@ -243,13 +243,13 @@
         "name": "AMP",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 367
+        "downloads": 370
     },
     {
         "name": "Bilibili",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Bilibili.zip",
-        "downloads": 366
+        "downloads": 367
     },
     {
         "name": "Ueditor",
@@ -270,6 +270,12 @@
         "downloads": 351
     },
     {
+        "name": "UpyunFile",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/UpyunFile.zip",
+        "downloads": 331
+    },
+    {
         "name": "TinyMCE",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TinyMCE.zip",
@@ -279,12 +285,6 @@
         "name": "DbManager",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/DbManager.zip",
-        "downloads": 328
-    },
-    {
-        "name": "UpyunFile",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/UpyunFile.zip",
         "downloads": 328
     },
     {
@@ -306,15 +306,15 @@
         "downloads": 307
     },
     {
-        "name": "VariousCaptcha",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/VariousCaptcha.zip",
-        "downloads": 306
-    },
-    {
         "name": "SplitArchivePage",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/SplitArchivePage.zip",
+        "downloads": 307
+    },
+    {
+        "name": "VariousCaptcha",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/VariousCaptcha.zip",
         "downloads": 306
     },
     {
@@ -450,15 +450,15 @@
         "downloads": 215
     },
     {
-        "name": "Live2dHistoire",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/Live2dHistoire.zip",
-        "downloads": 210
-    },
-    {
         "name": "SCS",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/SCS.zip",
+        "downloads": 211
+    },
+    {
+        "name": "Live2dHistoire",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/Live2dHistoire.zip",
         "downloads": 210
     },
     {
@@ -549,7 +549,7 @@
         "name": "AppStore",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AppStore.zip",
-        "downloads": 184
+        "downloads": 186
     },
     {
         "name": "ArmX",
@@ -582,16 +582,16 @@
         "downloads": 176
     },
     {
+        "name": "LoginDesigner",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/LoginDesigner.zip",
+        "downloads": 176
+    },
+    {
         "name": "Sticky",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sticky.zip",
         "downloads": 176
-    },
-    {
-        "name": "LoginDesigner",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/LoginDesigner.zip",
-        "downloads": 175
     },
     {
         "name": "SecCode",
@@ -975,7 +975,7 @@
         "name": "ContentIndex",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ContentIndex.zip",
-        "downloads": 119
+        "downloads": 120
     },
     {
         "name": "Captcha",
@@ -1035,7 +1035,7 @@
         "name": "AutoBackup",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AutoBackup.zip",
-        "downloads": 112
+        "downloads": 114
     },
     {
         "name": "HighlightJs",
@@ -1317,7 +1317,7 @@
         "name": "GoodLuck",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/GoodLuck.zip",
-        "downloads": 72
+        "downloads": 73
     },
     {
         "name": "OssForTypecho",
@@ -1371,13 +1371,13 @@
         "name": "MostCache",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/MostCache.zip",
-        "downloads": 69
+        "downloads": 70
     },
     {
         "name": "ChangyanCallback",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ChangyanCallback.zip",
-        "downloads": 68
+        "downloads": 69
     },
     {
         "name": "LoveKKWeiBo",
@@ -1479,13 +1479,13 @@
         "name": "Sinauth",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sinauth.zip",
-        "downloads": 59
+        "downloads": 60
     },
     {
         "name": "XiaMiPlayer",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/XiaMiPlayer.zip",
-        "downloads": 58
+        "downloads": 59
     },
     {
         "name": "changyandandian",
@@ -1560,15 +1560,15 @@
         "downloads": 18
     },
     {
-        "name": "AdminLogin",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AdminLogin_.zip",
-        "downloads": 17
-    },
-    {
         "name": "YetAnotherLike",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/YetAnotherLike.zip",
+        "downloads": 18
+    },
+    {
+        "name": "AdminLogin",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AdminLogin_.zip",
         "downloads": 17
     },
     {
@@ -1602,15 +1602,15 @@
         "downloads": 8
     },
     {
-        "name": "Sitemap",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sitemap_caixw.zip",
-        "downloads": 5
-    },
-    {
         "name": "PrettifySkipMermaid",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/PrettifySkipMermaid.zip",
+        "downloads": 6
+    },
+    {
+        "name": "Sitemap",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sitemap_caixw.zip",
         "downloads": 5
     },
     {
