@@ -195,13 +195,13 @@
         "name": "AutoSlug",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AutoSlug.zip",
-        "downloads": 413
+        "downloads": 414
     },
     {
         "name": "ActivatePowerMode",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ActivatePowerMode.zip",
-        "downloads": 412
+        "downloads": 413
     },
     {
         "name": "CosForTypecho",
@@ -345,7 +345,7 @@
         "name": "acfun",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/acfun_.zip",
-        "downloads": 282
+        "downloads": 283
     },
     {
         "name": "WordpressToTypecho",
@@ -495,7 +495,7 @@
         "name": "AbbrSlug",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AbbrSlug.zip",
-        "downloads": 198
+        "downloads": 199
     },
     {
         "name": "paywall",
@@ -537,7 +537,7 @@
         "name": "AjaxComments",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AjaxComments.zip",
-        "downloads": 187
+        "downloads": 188
     },
     {
         "name": "SEO",
@@ -846,15 +846,15 @@
         "downloads": 137
     },
     {
-        "name": "DigestShow",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/DigestShow.zip",
-        "downloads": 135
-    },
-    {
         "name": "Ckeditor4Typecho",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Ckeditor4Typecho.zip",
+        "downloads": 136
+    },
+    {
+        "name": "DigestShow",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/DigestShow.zip",
         "downloads": 135
     },
     {
@@ -1110,6 +1110,12 @@
         "downloads": 101
     },
     {
+        "name": "CommentNotifier",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentNotifier.zip",
+        "downloads": 97
+    },
+    {
         "name": "JWPlayer",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/JWPlayer.zip",
@@ -1120,12 +1126,6 @@
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/QiniuFile.zip",
         "downloads": 97
-    },
-    {
-        "name": "CommentNotifier",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentNotifier.zip",
-        "downloads": 96
     },
     {
         "name": "Passport",
@@ -1260,22 +1260,22 @@
         "downloads": 80
     },
     {
+        "name": "MagikeEditor",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/MagikeEditor.zip",
+        "downloads": 80
+    },
+    {
         "name": "TopTop",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TopTop.zip",
         "downloads": 80
     },
     {
-        "name": "MagikeEditor",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/MagikeEditor.zip",
-        "downloads": 79
-    },
-    {
         "name": "GHbutton",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/GHbutton.zip",
-        "downloads": 78
+        "downloads": 79
     },
     {
         "name": "Soso",
