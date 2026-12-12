@@ -3030,9 +3030,8 @@
     {
         "name": "TeStore",
         "author": "羽中_zhulin3141_Ryan",
-        "level": "1.2",
-        "by": "since",
-        "declared": "1.2.1"
+        "level": "1.1",
+        "by": "default"
     },
     {
         "name": "TeThumbnail",
