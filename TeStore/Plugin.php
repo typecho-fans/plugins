@@ -5,7 +5,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  *
  * @package TeStore
  * @author 羽中, zhulin3141, Ryan
- * @version 1.2.4
+ * @version 1.2.5
  * @dependence 1.2.1
  * @since 1.2.1
  * @link https://www.yzmb.me/archives/net/testore-for-typecho

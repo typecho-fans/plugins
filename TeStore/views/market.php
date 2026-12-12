@@ -30,7 +30,17 @@ if ($this->request->is('action=loadhome')) {
 	$pluginData = $this->getPluginData();
 	$themeData = $this->getThemeData();
 	$hotData = $this->getHotData();
+	$verData = $this->getVerData();
 	$installedThemes = $this->getLocalThemes();
+
+	//适配版本索引: 名称加作者键对应到插件要求的最低 Typecho 版本
+	$verByKey = array();
+	foreach ($verData as $ver) {
+		if (!is_array($ver) || !isset($ver['name'],$ver['author'],$ver['level'])) {
+			continue;
+		}
+		$verByKey[$ver['name'].'_'.$ver['author']] = (string)$ver['level'];
+	}
 
 	//热门榜单索引: zip 地址优先, 名称加类型兜底, 忽略大小写建立名次与下载量映射
 	$hotByZip = array();
@@ -61,6 +71,12 @@ if ($this->request->is('action=loadhome')) {
 		$author = htmlspecialchars_decode(strip_tags($plugin['authorHtml']));
 		$infos = $this->getLocalInfos($plugin['pluginName']);
 		$installed = $infos && $infos[0]==$author;
+		//作者键: 多作者按下划线连接, 与加速包名及适配版本数据一致
+		$authors = preg_split('/(,|&)/',$author);
+		foreach ($authors as $key=>$val) {
+			$authors[$key] = trim($val);
+		}
+		$authorKey = implode('_',$authors);
 		$items[] = array(
 			'type' => 'plugin',
 			'name' => $plugin['pluginName'],
@@ -68,6 +84,8 @@ if ($this->request->is('action=loadhome')) {
 			'version' => $plugin['version'],
 			'authorHtml' => $plugin['authorHtml'],
 			'author' => $author,
+			'authorKey' => $authorKey,
+			'require' => $verByKey[$plugin['pluginName'].'_'.$authorKey] ?? '',
 			'mark' => $plugin['mark'],
 			'docUrl' => $plugin['pluginUrl'],
 			'zipFile' => $plugin['zipFile'],
@@ -86,6 +104,7 @@ if ($this->request->is('action=loadhome')) {
 			'version' => $theme['version'],
 			'authorHtml' => $theme['authorHtml'],
 			'author' => $author,
+			'require' => '',
 			'mark' => $theme['mark'],
 			'docUrl' => $theme['themeUrl'],
 			'zipFile' => $theme['zipFile'],
@@ -148,6 +167,8 @@ if ($this->request->is('action=loadhome')) {
 		$mark = $item['mark'];
 		$isTheme = ($item['type']=='theme');
 		$id = $isTheme ? 'theme-'.$item['themeDir'] : 'plugin-'.$name;
+		//当前 Typecho 版本低于插件要求: 标记并停用安装与升级
+		$require = $item['require'] && version_compare(Typecho_Common::VERSION,$item['require'],'<');
 		$typeBadge = $isTheme ? _t('主题') : _t('插件');
 		//文档链接
 		if ($isTheme) {
@@ -162,6 +183,11 @@ if ($this->request->is('action=loadhome')) {
 		$hot = '';
 		if (isset($item['downloads']) && $item['downloads']) {
 			$hot = '<span class="testore-hot" title="'._t('历史下载量').'">&#8681; '.number_format($item['downloads']).'</span>';
+		}
+		//版本要求徽标: 与类型徽标同系列, 悬停显示当前 Typecho 版本
+		$requireBadge = '';
+		if ($require) {
+			$requireBadge = '<span class="testore-require" title="'._t('当前 Typecho %s，需 %s+ 方可安装',Typecho_Common::VERSION,$item['require']).'">'._t('需 Typecho %s+',$item['require']).'</span>';
 		}
 		$title = '<a rel="external noopener" href="'.$url.'" title="'._t('点击查看详情').'"'.($url!=='#' ? ' target="_blank"' : '').'>'.$name.'</a>';
 		if ($tefans) {
@@ -185,12 +211,13 @@ if ($this->request->is('action=loadhome')) {
 			}
 		} else {
 			$uninstall = $item['installed'] && !$item['update'];
-			$authors = preg_split('/(,|&)/',$item['author']);
-			foreach ($authors as $key=>$val) {
-				$authors[$key] = trim($val);
+			if (!$uninstall && $require) {
+				//表格布局操作栏空间有限, 以徽标代替置灰按钮
+				$actions .= $isTable ? $requireBadge : '<button type="button" class="btn btn-xs" disabled="disabled">'._t('需 Typecho %s+',$item['require']).'</button>';
+			} else {
+				$actions .= '<form id="operation" action="'.$storeUrl.($uninstall ? 'uninstall' : 'install').'?plugin='.$name.($uninstall ? '' : '&author='.$item['authorKey'].'&zip='.$item['zipFile']).'" method="post" enctype="application/x-www-form-urlencoded">';
+				$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : 'primary').'" data-name="'.$name.'">'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
 			}
-			$actions .= '<form id="operation" action="'.$storeUrl.($uninstall ? 'uninstall' : 'install').'?plugin='.$name.($uninstall ? '' : '&author='.implode('_',$authors).'&zip='.$item['zipFile']).'" method="post" enctype="application/x-www-form-urlencoded">';
-			$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : 'primary').'" data-name="'.$name.'">'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
 			if ($item['update']) {
 				$actions .= '<span class="error testore-update">'._t('有新版本！').'</span>';
 			}
@@ -202,7 +229,7 @@ if ($this->request->is('action=loadhome')) {
 				.'<td class="testore-table-version">'.$version.'</td><td class="testore-table-author">'.$item['authorHtml'].'</td><td class="testore-table-actions">'.$actions.'</td></tr>';
 		}
 		return '<div class="testore-card" id="'.$id.'">'
-			.'<div class="testore-card-head">'.$badge.$hot.'</div>'
+			.'<div class="testore-card-head">'.$badge.$hot.$requireBadge.'</div>'
 			.'<h3 class="testore-card-name">'.$title.'</h3>'
 			.'<p class="testore-card-desc">'.$item['desc'].'</p>'
 			.'<div class="testore-card-meta"><span>'._t('版本').' '.$version.'</span><span class="testore-card-author">'.$item['authorHtml'].'</span></div>'
@@ -375,6 +402,25 @@ include TYPEHO_ADMIN_PATH.'footer.php';
 .testore-card-head {
 	margin-bottom:6px;
 	line-height:1;
+	display:flex;
+	align-items:center;
+	flex-wrap:wrap;
+	gap:4px 6px;
+}
+.testore-card-head .testore-hot {
+	float:none;
+	margin-left:auto;
+}
+.testore-require {
+	display:inline-block;
+	font-size:.85em;
+	line-height:1.5;
+	padding:0 7px;
+	border-radius:3px;
+	border:1px solid #e8b4b4;
+	background:#fbeff0;
+	color:#c9302c;
+	white-space:nowrap;
 }
 .testore-type {
 	display:inline-block;

@@ -334,6 +334,49 @@ class TeStore_Action extends Typecho_Widget
     }
 
     /**
+     * 读取插件适配版本数据, 以 名称_作者 对应到要求的最低 Typecho 版本
+     *
+     * @access public
+     * @return array
+     */
+    public function getVerData()
+    {
+        $verInfo = array();
+        $cacheDir = $this->pluginRoot . '/TeStore/data/';
+        $cacheFile = $cacheDir . 'ver.json';
+        $cacheTime = $this->settings->cache_time;
+        $sourceUrl = 'https://raw.githubusercontent.com/typecho-fans/plugins/master/VER.json';
+
+        //读取缓存文件
+        if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
+            $data = file_get_contents($cacheFile);
+            $verInfo = Json::decode($data, true);
+        } else {
+            foreach ($this->getDownloadCandidates($sourceUrl) as $candidate) {
+                $content = $this->httpGet($candidate);
+                if ($content === false) {
+                    continue;
+                }
+                $decoded = Json::decode($content, true);
+                if (is_array($decoded) && $decoded) {
+                    $verInfo = $decoded;
+                    break;
+                }
+            }
+
+            //生成缓存文件
+            if ($verInfo && $cacheTime) {
+                if (!is_dir($cacheDir)) {
+                    $this->makedir($cacheDir);
+                }
+                file_put_contents($cacheFile, Json::encode($verInfo));
+            }
+        }
+
+        return is_array($verInfo) ? $verInfo : array();
+    }
+
+    /**
      * 输出插件列表页面
      *
      * @access private
