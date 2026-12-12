@@ -425,6 +425,7 @@ class TeStore_Action extends Typecho_Widget
         //禁止非管理员访问
         $this->user->pass('administrator');
 
+        @set_time_limit(0); //列表加载需逐个读取远程信息源, 主机允许时解除执行限时
         include_once 'views/market.php';
     }
 

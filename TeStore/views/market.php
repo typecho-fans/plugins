@@ -215,7 +215,7 @@ if ($this->request->is('action=loadhome')) {
 				//表格布局操作栏空间有限, 以徽标代替置灰按钮
 				$actions .= $isTable ? $requireBadge : '<button type="button" class="btn btn-xs" disabled="disabled">'._t('需 Typecho %s+',$item['require']).'</button>';
 			} else {
-				$actions .= '<form id="operation" action="'.$storeUrl.($uninstall ? 'uninstall' : 'install').'?plugin='.$name.($uninstall ? '' : '&author='.$item['authorKey'].'&zip='.$item['zipFile']).'" method="post" enctype="application/x-www-form-urlencoded">';
+				$actions .= '<form id="operation" action="'.$storeUrl.($uninstall ? 'uninstall' : 'install').'?plugin='.$name.($uninstall ? '' : '&author='.$item['authorKey'].'&zip='.$item['zipFile']).'" method="post" enctype="application/x-www-form-urlencoded"'.($uninstall ? ' data-install="'.$storeUrl.'install?plugin='.$name.'&author='.$item['authorKey'].'&zip='.$item['zipFile'].'"' : '').'>';
 				$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : 'primary').'" data-name="'.$name.'">'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
 			}
 			if ($item['update']) {
@@ -554,6 +554,13 @@ $(function(){
 		setTimeout(function(){ tag.fadeOut(300, function(){ tag.remove(); }); }, 3200);
 	};
 
+	//把加载图标还原为操作按钮
+	var restoreBtn = function() {
+		list.find('img[alt="loading"]').each(function(){
+			$(this).replaceWith($(this).data('origin'));
+		});
+	};
+
 	//列表加载与操作回执均走ajax, 空请求带非空data以发送表单Content-Type(jQuery 对空对象省略该头部), 适应默认配置的PHP 5.6主机
 	var loadList = function(first) {
 		$.ajax({
@@ -569,7 +576,7 @@ $(function(){
 				if (first) {
 					list.html(pretag + '<?php _e('资源列表加载失败，请刷新页面重试。'); ?>' + suftag);
 				} else {
-					toast('<?php _e('列表刷新失败'); ?>', false);
+				toast('<?php _e('列表刷新失败'); ?>', false);
 				}
 			},
 			success:function(content){
@@ -593,10 +600,31 @@ $(function(){
 		if (!confirm('<?php _e('确定'); ?>' + btn.text() + kind + ' ' + btn.data('name') + ' <?php _e('吗？'); ?>')) {
 			return false;
 		}
-		//替换加载图标
-		btn.replaceWith('<img src="<?php $options->adminUrl('img/ajax-loader.gif');?>" title="<?php _e('正在'); ?>' + btn.text() + '..." alt="loading"/>');
-		$.post($(this).attr('action'), {_:1}, function(data){
+		//替换加载图标, 记住原按钮以便回执时还原
+		btn.replaceWith($('<img src="<?php $options->adminUrl('img/ajax-loader.gif');?>" title="<?php _e('正在'); ?>' + btn.text() + '..." alt="loading"/>').data('origin', btn));
+		var form = $(this);
+		$.post(form.attr('action'), {_:1}, function(data){
 			toast(data && data.msg ? data.msg : '<?php _e('操作完成'); ?>', data && data.ok);
+			//安装或卸载成功后按最新状态还原按钮
+			if (data && data.ok) {
+				var action = form.attr('action');
+				if (action.indexOf('theme-install?') > -1) {
+					form.replaceWith($('<button type="button" class="btn btn-xs" disabled="disabled"></button>').text('<?php _e('已安装'); ?>'));
+				} else if (action.indexOf('/install?') > -1) {
+					//卸载地址只保留插件名和token
+					form.attr('action', action.split('&').filter(function(part, i){
+						return i == 0 || part.indexOf('_=') === 0;
+					}).join('&').replace('/install?', '/uninstall?'));
+					btn.addClass('btn-warn').removeClass('primary').text('<?php _e('删除'); ?>');
+				} else if (action.indexOf('/uninstall?') > -1) {
+					//安装地址沿用当前token
+					form.attr('action', form.data('install') + '&' + action.split('&').filter(function(part){
+						return part.indexOf('_=') === 0;
+					}).join('&'));
+					btn.addClass('primary').removeClass('btn-warn').text('<?php _e('安装'); ?>');
+				}
+			}
+			restoreBtn();
 			if (data && data.ok && data.activateUrl) {
 				$.post(data.activateUrl, {_:1}).done(function(){
 					$.post(data.checkUrl, {_:1}).done(function(status){
@@ -612,6 +640,7 @@ $(function(){
 			loadList(false);
 		}).fail(function(){
 			toast('<?php _e('操作请求失败，请重试'); ?>', false);
+			restoreBtn();
 			loadList(false);
 		});
 		return false;
