@@ -2,10 +2,10 @@
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
 $storeUrl = Typecho_Common::url(__TYPECHO_ADMIN_DIR__.'te-store/',$this->options->index);
-$keywords = htmlspecialchars($this->request->keywords ?? "");
-$group = htmlspecialchars($this->request->group ?? "");
-$page = htmlspecialchars($this->request->page ?? "");
-$tab = $this->request->tab ?? '';
+$keywords = htmlspecialchars(isset($this->request->keywords) ? $this->request->keywords : "");
+$group = htmlspecialchars(isset($this->request->group) ? $this->request->group : "");
+$page = htmlspecialchars(isset($this->request->page) ? $this->request->page : "");
+$tab = isset($this->request->tab) ? $this->request->tab : '';
 if ($group=='uninstalled') {
 	$group = 'plugin';
 } elseif (!$group && $tab=='plugins') {
@@ -14,8 +14,8 @@ if ($group=='uninstalled') {
 	$group = 'theme';
 }
 //样式偏好优先，旧样式参数作为初始值
-$styleParam = $this->request->style ?? '';
-$cookieStyle = $_COOKIE['testore_style'] ?? '';
+$styleParam = isset($this->request->style) ? $this->request->style : '';
+$cookieStyle = isset($_COOKIE['testore_style']) ? $_COOKIE['testore_style'] : '';
 $style = ($cookieStyle=='table' || $cookieStyle=='cards') ? $cookieStyle : ($styleParam=='table' ? 'table' : 'cards');
 define('TYPEHO_ADMIN_PATH',__TYPECHO_ROOT_DIR__.__TYPECHO_ADMIN_DIR__);
 
@@ -54,11 +54,11 @@ if ($this->request->is('action=loadhome')) {
 			'rank' => $rank,
 			'downloads' => isset($hot['downloads']) ? (int)$hot['downloads'] : 0
 		);
-		$zipKey = strtolower(trim((string)($hot['zip'] ?? '')));
+		$zipKey = strtolower(trim((string)(isset($hot['zip']) ? $hot['zip'] : '')));
 		if ($zipKey !== '' && !isset($hotByZip[$zipKey])) {
 			$hotByZip[$zipKey] = $entry;
 		}
-		$nameKey = strtolower($hot['name']).'|'.(string)($hot['type'] ?? '');
+		$nameKey = strtolower($hot['name']).'|'.(string)(isset($hot['type']) ? $hot['type'] : '');
 		if (!isset($hotByKey[$nameKey])) {
 			$hotByKey[$nameKey] = $entry;
 		}
@@ -85,7 +85,7 @@ if ($this->request->is('action=loadhome')) {
 			'authorHtml' => $plugin['authorHtml'],
 			'author' => $author,
 			'authorKey' => $authorKey,
-			'require' => $verByKey[$plugin['pluginName'].'_'.$authorKey] ?? '',
+			'require' => isset($verByKey[$plugin['pluginName'].'_'.$authorKey]) ? $verByKey[$plugin['pluginName'].'_'.$authorKey] : '',
 			'mark' => $plugin['mark'],
 			'docUrl' => $plugin['pluginUrl'],
 			'zipFile' => $plugin['zipFile'],
@@ -144,12 +144,12 @@ if ($this->request->is('action=loadhome')) {
 		$matched = array();
 		foreach ($items as $item) {
 			$hot = null;
-			$zipKey = strtolower(trim((string)($item['zipFile'] ?? '')));
+			$zipKey = strtolower(trim((string)(isset($item['zipFile']) ? $item['zipFile'] : '')));
 			if ($zipKey !== '' && isset($hotByZip[$zipKey])) {
 				$hot = $hotByZip[$zipKey];
 			} else {
 				$nameKey = strtolower($item['name']).'|'.$item['type'];
-				$hot = $hotByKey[$nameKey] ?? null;
+				$hot = isset($hotByKey[$nameKey]) ? $hotByKey[$nameKey] : null;
 			}
 			if ($hot) {
 				$item['downloads'] = $hot['downloads'];
@@ -554,10 +554,11 @@ $(function(){
 		setTimeout(function(){ tag.fadeOut(300, function(){ tag.remove(); }); }, 3200);
 	};
 
-	//列表加载与操作回执均走ajax
+	//列表加载与操作回执均走ajax, 空请求带非空data以发送表单Content-Type(jQuery 对空对象省略该头部), 适应默认配置的PHP 5.6主机
 	var loadList = function(first) {
 		$.ajax({
 			type:'post',
+			data:{_:1},
 			url:'<?php $security->index(__TYPECHO_ADMIN_DIR__.'te-store/market?action=loadhome&keywords='.$keywords.'&group='.$group.'&page='.$page); ?>',
 			beforeSend:function(){
 				if (first) {
@@ -594,11 +595,11 @@ $(function(){
 		}
 		//替换加载图标
 		btn.replaceWith('<img src="<?php $options->adminUrl('img/ajax-loader.gif');?>" title="<?php _e('正在'); ?>' + btn.text() + '..." alt="loading"/>');
-		$.post($(this).attr('action'), function(data){
+		$.post($(this).attr('action'), {_:1}, function(data){
 			toast(data && data.msg ? data.msg : '<?php _e('操作完成'); ?>', data && data.ok);
 			if (data && data.ok && data.activateUrl) {
-				$.post(data.activateUrl).done(function(){
-					$.post(data.checkUrl).done(function(status){
+				$.post(data.activateUrl, {_:1}).done(function(){
+					$.post(data.checkUrl, {_:1}).done(function(status){
 						window.location.assign(status && status.ok ? data.redirect : data.pluginsUrl);
 					}).fail(function(){
 						window.location.assign(data.pluginsUrl);
