@@ -11,6 +11,7 @@
 ------------------------------
 
 <!-- TeStore:ver VER.json -->
+<!-- TeStore:hot HOT.json -->
 
 ### 使用帮助
 

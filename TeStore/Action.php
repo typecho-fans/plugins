@@ -302,7 +302,7 @@ class TeStore_Action extends Typecho_Widget
         $cacheDir = $this->pluginRoot . '/TeStore/data/';
         $cacheFile = $cacheDir . 'hot.json';
         $cacheTime = $this->settings->cache_time;
-        $sourceUrl = 'https://raw.githubusercontent.com/typecho-fans/plugins/master/HOT.json';
+        $sourceUrl = $this->getSourceDataUrl('hot');
 
         //读取缓存文件
         if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
@@ -345,7 +345,7 @@ class TeStore_Action extends Typecho_Widget
         $cacheDir = $this->pluginRoot . '/TeStore/data/';
         $cacheFile = $cacheDir . 'ver.json';
         $cacheTime = $this->settings->cache_time;
-        $sourceUrl = $this->getVerSourceUrl();
+        $sourceUrl = $this->getSourceDataUrl('ver');
 
         //读取缓存文件
         if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
@@ -377,26 +377,27 @@ class TeStore_Action extends Typecho_Widget
     }
 
     /**
-     * 从插件信息来源页面的标记解析 VER.json 地址, 页面内以相对路径标记
+     * 从插件信息来源页面的标记解析数据文件地址, 页面内以相对路径标记
      * 形如 <!-- TeStore:ver VER.json -->, 取第一个带标记的来源页面
      *
      * @access private
+     * @param string $name 标记名称, 对应数据仓库内的同名大写 json 文件
      * @return string
      */
-    private function getVerSourceUrl()
+    private function getSourceDataUrl($name)
     {
         $pages = array_filter(preg_split('/(\r|\n|\r\n)/', strip_tags($this->settings->source)));
         foreach ($pages as $page) {
             $page = trim($page);
             foreach ($this->getDownloadCandidates($page) as $candidate) {
                 $content = $this->httpGet($candidate);
-                if ($content !== false && preg_match('/<!--\s*TeStore:ver\s+(\S+)\s*-->/', $content, $matches)) {
-                    return $this->resolveVerUrl($page, $matches[1]);
+                if ($content !== false && preg_match('/<!--\s*TeStore:' . preg_quote($name, '/') . '\s+(\S+)\s*-->/', $content, $matches)) {
+                    return $this->resolveSourceUrl($page, $matches[1]);
                 }
             }
         }
 
-        return 'https://raw.githubusercontent.com/typecho-fans/plugins/master/VER.json';
+        return 'https://raw.githubusercontent.com/typecho-fans/plugins/master/' . strtoupper($name) . '.json';
     }
 
     /**
@@ -407,7 +408,7 @@ class TeStore_Action extends Typecho_Widget
      * @param string $path 标记中的路径
      * @return string
      */
-    private function resolveVerUrl($page, $path)
+    private function resolveSourceUrl($page, $path)
     {
         $url = preg_match('#^https?://#i', $path) ? $path : substr($page, 0, strrpos($page, '/') + 1) . $path;
         return preg_replace('#^(https?://github\.com/[^/]+/[^/]+/)blob/#i', '$1raw/', $url);
