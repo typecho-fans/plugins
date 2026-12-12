@@ -63,7 +63,7 @@
         "name": "IQapTcha",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/IQapTcha.zip",
-        "downloads": 747
+        "downloads": 749
     },
     {
         "name": "Prism",
@@ -228,6 +228,12 @@
         "downloads": 380
     },
     {
+        "name": "AMP",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
+        "downloads": 373
+    },
+    {
         "name": "Titleshow",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Titleshow.zip",
@@ -238,12 +244,6 @@
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/HandsomeNotice.zip",
         "downloads": 371
-    },
-    {
-        "name": "AMP",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 370
     },
     {
         "name": "Bilibili",
@@ -786,15 +786,15 @@
         "downloads": 144
     },
     {
-        "name": "Digg",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/Digg.zip",
-        "downloads": 142
-    },
-    {
         "name": "MenuTree",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/MenuTree.zip",
+        "downloads": 143
+    },
+    {
+        "name": "Digg",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/Digg.zip",
         "downloads": 142
     },
     {
@@ -1236,6 +1236,12 @@
         "downloads": 81
     },
     {
+        "name": "CodeStyle",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CodeStyle.zip",
+        "downloads": 81
+    },
+    {
         "name": "Html2Text",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/Html2Text.zip",
@@ -1245,12 +1251,6 @@
         "name": "CSDN",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CSDN.zip",
-        "downloads": 80
-    },
-    {
-        "name": "CodeStyle",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CodeStyle.zip",
         "downloads": 80
     },
     {
@@ -1290,16 +1290,16 @@
         "downloads": 76
     },
     {
+        "name": "CatClaw",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CatClaw.zip",
+        "downloads": 75
+    },
+    {
         "name": "GithubCard",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/GithubCard.zip",
         "downloads": 75
-    },
-    {
-        "name": "CatClaw",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CatClaw.zip",
-        "downloads": 74
     },
     {
         "name": "HighlightSearchKeywords",
@@ -1383,7 +1383,7 @@
         "name": "LoveKKWeiBo",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/LoveKKWeiBo.zip",
-        "downloads": 68
+        "downloads": 69
     },
     {
         "name": "Rdog",
