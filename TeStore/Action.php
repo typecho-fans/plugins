@@ -345,7 +345,7 @@ class TeStore_Action extends Typecho_Widget
         $cacheDir = $this->pluginRoot . '/TeStore/data/';
         $cacheFile = $cacheDir . 'ver.json';
         $cacheTime = $this->settings->cache_time;
-        $sourceUrl = 'https://raw.githubusercontent.com/typecho-fans/plugins/master/VER.json';
+        $sourceUrl = $this->getVerSourceUrl();
 
         //读取缓存文件
         if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
@@ -374,6 +374,43 @@ class TeStore_Action extends Typecho_Widget
         }
 
         return is_array($verInfo) ? $verInfo : array();
+    }
+
+    /**
+     * 从插件信息来源页面的标记解析 VER.json 地址, 页面内以相对路径标记
+     * 形如 <!-- TeStore:ver VER.json -->, 取第一个带标记的来源页面
+     *
+     * @access private
+     * @return string
+     */
+    private function getVerSourceUrl()
+    {
+        $pages = array_filter(preg_split('/(\r|\n|\r\n)/', strip_tags($this->settings->source)));
+        foreach ($pages as $page) {
+            $page = trim($page);
+            foreach ($this->getDownloadCandidates($page) as $candidate) {
+                $content = $this->httpGet($candidate);
+                if ($content !== false && preg_match('/<!--\s*TeStore:ver\s+(\S+)\s*-->/', $content, $matches)) {
+                    return $this->resolveVerUrl($page, $matches[1]);
+                }
+            }
+        }
+
+        return 'https://raw.githubusercontent.com/typecho-fans/plugins/master/VER.json';
+    }
+
+    /**
+     * 将标记中的路径对应到来源页面所在目录, github 页面地址转为 raw 地址
+     *
+     * @access private
+     * @param string $page 来源页面地址
+     * @param string $path 标记中的路径
+     * @return string
+     */
+    private function resolveVerUrl($page, $path)
+    {
+        $url = preg_match('#^https?://#i', $path) ? $path : substr($page, 0, strrpos($page, '/') + 1) . $path;
+        return preg_replace('#^(https?://github\.com/[^/]+/[^/]+/)blob/#i', '$1raw/', $url);
     }
 
     /**
