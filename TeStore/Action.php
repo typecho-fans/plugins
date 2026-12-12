@@ -348,6 +348,112 @@ class TeStore_Action extends Typecho_Widget
     }
 
     /**
+     * 准备 TeStore 自身升级，由临时助手接管后续请求。
+     */
+    public function prepareUpgrade()
+    {
+        $this->security->protect();
+        $this->user->pass('administrator');
+        if ($this->request->checkUpdater) {
+            $this->response->throwJson(array('ok' => in_array('TeStoreUpdater', $this->getActivePlugins())));
+            return;
+        }
+        try {
+            $upgrade = null;
+            foreach ($this->getPluginData() as $item) {
+                if ($item['pluginName'] === 'TeStore') {
+                    $upgrade = $item;
+                    break;
+                }
+            }
+            $local = $this->getLocalInfos('TeStore');
+            if (!$upgrade || !version_compare($upgrade['version'], $local[1], '>')) {
+                throw new Exception(_t('当前信息源中尚无新版 TeStore，请刷新列表后重试'));
+            }
+            $directory = $this->pluginRoot . '/TeStoreUpdater';
+            if (file_exists($directory)) {
+                throw new Exception(_t('TeStoreUpdater 目录已存在，请先处理上次升级材料'));
+            }
+            if (!mkdir($directory)) {
+                throw new Exception(_t('创建升级助手目录失败'));
+            }
+            if (!copy(__DIR__ . '/updater.txt', $directory . '/Plugin.php')) {
+                throw new Exception(_t('生成升级助手失败'));
+            }
+
+            $urls = array();
+            $mirror = $this->getMirrorConfig();
+            if ($mirror['type']) {
+                $authors = preg_split('/(,|&)/', htmlspecialchars_decode(strip_tags($upgrade['authorHtml'])));
+                $cdn = $this->ZIP_CDN('TeStore', implode('_', array_map('trim', $authors)));
+                if ($cdn) {
+                    $urls[] = $cdn;
+                }
+            }
+            $urls[] = $upgrade['zipFile'];
+            $invalidZip = false;
+            $zip = $this->downloadZip($urls, $directory . '/package.zip', $invalidZip);
+            if (!$zip) {
+                throw new Exception($invalidZip ? _t('升级压缩包校验错误') : _t('升级压缩包下载失败'));
+            }
+            // 将解压范围限制在助手目录中。
+            for ($index = 0; $index < $zip->numFiles; $index++) {
+                $name = str_replace('\\', '/', $zip->getNameIndex($index));
+                if (preg_match('#(^/|^[A-Za-z]:|(^|/)\.\.(/|$))#', $name)) {
+                    $zip->close();
+                    throw new Exception(_t('升级压缩包包含越界路径'));
+                }
+            }
+            $extracted = $directory . '/extracted';
+            if (!mkdir($extracted) || !$zip->extractTo($extracted)) {
+                $zip->close();
+                throw new Exception(_t('解压升级包失败'));
+            }
+            $zip->close();
+            $source = '';
+            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($extracted, FilesystemIterator::SKIP_DOTS)) as $file) {
+                if ($file->getFilename() === 'Plugin.php') {
+                    $info = Typecho_Plugin::parseInfo($file->getPathname());
+                    if ($info['title'] === 'TeStore' && version_compare($info['version'], $local[1], '>')) {
+                        $source = dirname($file->getPathname());
+                        break;
+                    }
+                }
+            }
+            if (!$source || !is_file($source . '/Action.php') || !is_file($source . '/market.php')) {
+                throw new Exception(_t('升级包中缺少新版 TeStore 文件'));
+            }
+            $db = Typecho_Db::get();
+            $record = $db->fetchRow($db->select('value')->from('table.options')
+                ->where('name = ?', 'plugin:TeStore')->where('user = ?', 0));
+            if (!$record) {
+                throw new Exception(_t('读取 TeStore 设置失败'));
+            }
+            require_once $directory . '/Plugin.php';
+            TeStoreUpdater_Plugin::decodeSettings($record['value']);
+            $prepared = array(
+                'value' => $record['value'],
+                'directory' => ltrim(str_replace('\\', '/', substr($source, strlen($extracted))), '/')
+            );
+            $settingsFile = "<?php\nif (!defined('__TYPECHO_ROOT_DIR__')) exit;\nreturn " . var_export($prepared, true) . ";\n";
+            if (file_put_contents($directory . '/settings.php', $settingsFile) === false) {
+                throw new Exception(_t('保存 TeStore 设置备份失败'));
+            }
+            $result = array(
+                'ok' => 1,
+                'msg' => _t('升级材料已准备完成，正在启用升级助手'),
+                'activateUrl' => $this->security->getTokenUrl(Typecho_Common::url('action/plugins-edit?activate=TeStoreUpdater', $this->options->index), $this->request->getReferer()),
+                'checkUrl' => $this->security->getTokenUrl(Typecho_Common::url(__TYPECHO_ADMIN_DIR__ . 'te-store/install?plugin=TeStore&checkUpdater=1', $this->options->index), $this->request->getReferer()),
+                'pluginsUrl' => Typecho_Common::url('plugins.php', $this->options->adminUrl),
+                'redirect' => Typecho_Common::url('action/testore-updater?step=deactivate', $this->options->index)
+            );
+        } catch (Exception $e) {
+            $result = array('ok' => 0, 'msg' => $e->getMessage());
+        }
+        $this->response->throwJson($result);
+    }
+
+    /**
      * 执行安装插件步骤
      *
      * @access public
@@ -360,6 +466,10 @@ class TeStore_Action extends Typecho_Widget
         $this->user->pass('administrator');
 
         $plugin = $this->request->plugin;
+        if ($plugin === 'TeStore') {
+            $this->prepareUpgrade();
+            return;
+        }
         $author = $this->request->author;
         $zip = $this->request->zip;
         $result = array(

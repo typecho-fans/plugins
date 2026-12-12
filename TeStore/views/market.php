@@ -74,7 +74,7 @@ if ($this->request->is('action=loadhome')) {
 			'themeDir' => '',
 			'repoPath' => '',
 			'installed' => $installed,
-			'update' => $installed && $infos[1]<$plugin['version']
+			'update' => $installed && ($plugin['pluginName']==='TeStore' ? version_compare($plugin['version'], $infos[1], '>') : $infos[1]<$plugin['version'])
 		);
 	}
 	foreach ($themeData as $theme) {
@@ -550,6 +550,18 @@ $(function(){
 		btn.replaceWith('<img src="<?php $options->adminUrl('img/ajax-loader.gif');?>" title="<?php _e('正在'); ?>' + btn.text() + '..." alt="loading"/>');
 		$.post($(this).attr('action'), function(data){
 			toast(data && data.msg ? data.msg : '<?php _e('操作完成'); ?>', data && data.ok);
+			if (data && data.ok && data.activateUrl) {
+				$.post(data.activateUrl).done(function(){
+					$.post(data.checkUrl).done(function(status){
+						window.location.assign(status && status.ok ? data.redirect : data.pluginsUrl);
+					}).fail(function(){
+						window.location.assign(data.pluginsUrl);
+					});
+				}).fail(function(){
+					window.location.assign(data.pluginsUrl);
+				});
+				return;
+			}
 			loadList(false);
 		}).fail(function(){
 			toast('<?php _e('操作请求失败，请重试'); ?>', false);
