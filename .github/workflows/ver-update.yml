@@ -1,0 +1,35 @@
+
+name: "每日更新适配版本VER.json"
+
+on:
+  schedule:
+    - cron: "40 19 * * *"
+#服务器时间：晚7点40，每天
+#北京时间：凌晨3点40，每天
+
+permissions:
+  contents: write
+
+jobs:
+
+  ver-update:
+    name: "更新适配版本数据"
+    runs-on: "ubuntu-latest"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "执行PHP脚本"
+        run: |
+          php VER-UPDATE.php
+
+      - name: "提交更新文件"
+        uses: stefanzweifel/git-auto-commit-action@v6
+        with:
+          commit_message: "Cron update VER.json"
+
+      - name: "上传操作记录"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "ver-log"
+          path: /home/runner/work/plugins/TMP/ver.log
