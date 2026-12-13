@@ -264,23 +264,21 @@ if ($this->request->is('action=loadhome')) {
 	$nav = $filtered ? new Typecho_Widget_Helper_PageNavigator_Box(count($filtered),$page+1,20,
 		$storeUrl.'market?'.($keywords ? 'keywords='.$keywords.'&' : '').($group ? 'group='.$group.'&' : '').'page={page}') : NULL;
 ?>
-				<div class="typecho-list-operate clearfix" style="margin-top:0;">
+				<div class="typecho-list-operate clearfix" style="margin-top:<?php echo version_compare(Typecho_Common::VERSION,'1.3','>=') ? '1.5em' : '0'; ?>;">
 					<ul class="typecho-option-tabs fix">
 						<li<?php if (!$group) : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market'; ?>"><?php _e('全部'); ?></a></li>
 						<li<?php if ($group=='plugin') : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market?group=plugin'; ?>"><?php _e('插件'); ?></a></li>
 						<li<?php if ($group=='theme') : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market?group=theme'; ?>"><?php _e('主题'); ?></a></li>
 						<li<?php if ($group=='installed') : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market?group=installed'; ?>"><?php _e('已安装'); ?></a></li>
 					</ul>
-					<form method="get">
-						<div class="search" role="search">
-							<?php if ($keywords) : ?>
-							<a href="<?php echo $storeUrl.'market'.($group ? '?group='.$group : ''); ?>"><?php _e('&laquo; 取消筛选'); ?></a>
-							<?php endif; ?>
-							<button type="button" class="testore-style-toggle" data-style="<?php echo $toggleStyle; ?>"><?php echo $toggleLabel; ?></button>
-							<input type="text" class="text-s" placeholder="<?php _e('搜索插件、主题或作者'); ?>" value="<?php echo htmlspecialchars($keywords); ?>" name="keywords" />
-							<input type="hidden" value="<?php echo htmlspecialchars($group); ?>" name="group" />
-							<button type="submit" class="btn btn-s"><?php _e('筛选'); ?></button>
-						</div>
+					<form method="get" class="search" role="search">
+						<?php if ($keywords) : ?>
+						<a href="<?php echo $storeUrl.'market'.($group ? '?group='.$group : ''); ?>"><?php _e('&laquo; 取消筛选'); ?></a>
+						<?php endif; ?>
+						<button type="button" class="testore-style-toggle" data-style="<?php echo $toggleStyle; ?>"><?php echo $toggleLabel; ?></button>
+						<input type="text" class="text-s" placeholder="<?php _e('搜索插件、主题或作者'); ?>" value="<?php echo htmlspecialchars($keywords); ?>" name="keywords" />
+						<input type="hidden" value="<?php echo htmlspecialchars($group); ?>" name="group" />
+						<button type="submit" class="btn btn-s"><?php _e('筛选'); ?></button>
 					</form>
 				</div>
 
@@ -319,14 +317,12 @@ $menu->title = _t('TE应用市场');
 include TYPEHO_ADMIN_PATH.'header.php';
 include TYPEHO_ADMIN_PATH.'menu.php';
 ?>
-<div class="main">
+<main class="main">
 	<div class="body container">
-		<div class="colgroup">
-			<div class="typecho-page-title col-mb-12">
-				<h2><?php echo $menu->title; ?></h2>
-			</div>
+		<div class="typecho-page-title">
+			<h2><?php echo $menu->title; ?></h2>
 		</div>
-		<div class="row typecho-page-main" role="form">
+		<div class="row typecho-page-main" role="main">
 			<div class="col-mb-12">
 				<ul class="typecho-option-tabs fix">
 					<li class="current"><a href="<?php echo $storeUrl.'market'; ?>"><?php _e('商店'); ?></a></li>
@@ -341,7 +337,7 @@ include TYPEHO_ADMIN_PATH.'menu.php';
 			</div>
 		</div>
 	</div>
-</div>
+</main>
 <?php
 include TYPEHO_ADMIN_PATH.'copyright.php';
 include TYPEHO_ADMIN_PATH.'common-js.php';
