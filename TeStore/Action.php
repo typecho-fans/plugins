@@ -303,13 +303,14 @@ class TeStore_Action extends Typecho_Widget
         $cacheDir = $this->pluginRoot . '/TeStore/data/';
         $cacheFile = $cacheDir . 'hot.json';
         $cacheTime = $this->settings->cache_time;
-        $sourceUrl = $this->getSourceDataUrl('hot');
 
         //读取缓存文件
         if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
             $data = file_get_contents($cacheFile);
             $hotInfo = Json::decode($data, true);
         } else {
+            //缓存失效时才解析数据地址, 有效期内保持零联网
+            $sourceUrl = $this->getSourceDataUrl('hot');
             foreach ($this->getDownloadCandidates($sourceUrl) as $candidate) {
                 $content = $this->httpGet($candidate);
                 if ($content === false) {
@@ -346,13 +347,14 @@ class TeStore_Action extends Typecho_Widget
         $cacheDir = $this->pluginRoot . '/TeStore/data/';
         $cacheFile = $cacheDir . 'ver.json';
         $cacheTime = $this->settings->cache_time;
-        $sourceUrl = $this->getSourceDataUrl('ver');
 
         //读取缓存文件
         if ($cacheTime && is_file($cacheFile) && (time() - filemtime($cacheFile)) <= $cacheTime * 3600) {
             $data = file_get_contents($cacheFile);
             $verInfo = Json::decode($data, true);
         } else {
+            //缓存失效时才解析数据地址, 有效期内保持零联网
+            $sourceUrl = $this->getSourceDataUrl('ver');
             foreach ($this->getDownloadCandidates($sourceUrl) as $candidate) {
                 $content = $this->httpGet($candidate);
                 if ($content === false) {
@@ -380,6 +382,7 @@ class TeStore_Action extends Typecho_Widget
     /**
      * 从插件信息来源页面的标记解析数据文件地址, 页面内以相对路径标记
      * 形如 <!-- TeStore:ver VER.json -->, 取第一个带标记的来源页面
+     * github 页面转为 raw 原文读取, 原文保留标记原样
      *
      * @access private
      * @param string $name 标记名称, 对应数据仓库内的同名大写 json 文件
@@ -390,7 +393,9 @@ class TeStore_Action extends Typecho_Widget
         $pages = array_filter(preg_split('/(\r|\n|\r\n)/', strip_tags($this->settings->source)));
         foreach ($pages as $page) {
             $page = trim($page);
-            foreach ($this->getDownloadCandidates($page) as $candidate) {
+            //github 渲染页内的标记为转义形态, 读取 raw 原文按原样匹配
+            $rawPage = $this->getRawUrl($page);
+            foreach ($this->getDownloadCandidates($rawPage) as $candidate) {
                 $content = $this->httpGet($candidate);
                 if ($content !== false && preg_match('/<!--\s*TeStore:' . preg_quote($name, '/') . '\s+(\S+)\s*-->/', $content, $matches)) {
                     return $this->resolveSourceUrl($page, $matches[1]);
@@ -412,7 +417,19 @@ class TeStore_Action extends Typecho_Widget
     private function resolveSourceUrl($page, $path)
     {
         $url = preg_match('#^https?://#i', $path) ? $path : substr($page, 0, strrpos($page, '/') + 1) . $path;
-        return preg_replace('#^(https?://github\.com/[^/]+/[^/]+/)blob/#i', '$1raw/', $url);
+        return $this->getRawUrl($url);
+    }
+
+    /**
+     * github 页面地址转为 raw 原文地址, 直达文件以省去跳转
+     *
+     * @access private
+     * @param string $url github 页面或 raw 跳转地址
+     * @return string
+     */
+    private function getRawUrl($url)
+    {
+        return preg_replace('#^https?://github\.com/([^/]+/[^/]+/)(?:blob|raw)/#i', 'https://raw.githubusercontent.com/$1', $url);
     }
 
     /**
