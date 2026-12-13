@@ -92,6 +92,7 @@ if ($this->request->is('action=loadhome')) {
 			'themeDir' => '',
 			'repoPath' => '',
 			'installed' => $installed,
+			'localVersion' => $infos ? $infos[1] : '',
 			'update' => $installed && ($plugin['pluginName']==='TeStore' ? version_compare($plugin['version'], $infos[1], '>') : $infos[1]<$plugin['version'])
 		);
 	}
@@ -216,23 +217,22 @@ if ($this->request->is('action=loadhome')) {
 				$actions .= $isTable ? $requireBadge : '<button type="button" class="btn btn-xs" disabled="disabled">'._t('需 Typecho %s+',$item['require']).'</button>';
 			} else {
 				$actions .= '<form id="operation" action="'.$storeUrl.($uninstall ? 'uninstall' : 'install').'?plugin='.$name.($uninstall ? '' : '&author='.$item['authorKey'].'&zip='.$item['zipFile']).'" method="post" enctype="application/x-www-form-urlencoded"'.($uninstall ? ' data-install="'.$storeUrl.'install?plugin='.$name.'&author='.$item['authorKey'].'&zip='.$item['zipFile'].'"' : '').'>';
-				$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : 'primary').'" data-name="'.$name.'">'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
-			}
-			if ($item['update']) {
-				$actions .= '<span class="error testore-update">'._t('有新版本！').'</span>';
+				$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : ($item['update'] ? 'testore-btn-update' : 'primary')).'" data-name="'.$name.'">'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
 			}
 		}
 		$version = $item['version'] ? $item['version'] : '--';
+		//新版本图标: 跟在版本号后面, 悬停显示市场版本与本地版本
+		$updateIcon = $item['update'] ? ' <img class="testore-update" src="'.Typecho_Common::url('TeStore/views/up.svg',$this->options->pluginUrl).'" title="'._t('有新版本 %s（当前 %s）',$item['version'],$item['localVersion']).'" alt="update"/>' : '';
 		if ($isTable) {
 			return '<tr id="'.$id.'">'
 				.'<td class="testore-table-name">'.$title.($hot ? ' '.$hot : '').'</td><td class="testore-table-type">'.$badge.'</td><td class="testore-table-description">'.$item['desc'].'</td>'
-				.'<td class="testore-table-version">'.$version.'</td><td class="testore-table-author">'.$item['authorHtml'].'</td><td class="testore-table-actions">'.$actions.'</td></tr>';
+				.'<td class="testore-table-version">'.$version.$updateIcon.'</td><td class="testore-table-author">'.$item['authorHtml'].'</td><td class="testore-table-actions">'.$actions.'</td></tr>';
 		}
 		return '<div class="testore-card" id="'.$id.'">'
 			.'<div class="testore-card-head">'.$badge.$hot.$requireBadge.'</div>'
 			.'<h3 class="testore-card-name">'.$title.'</h3>'
 			.'<p class="testore-card-desc">'.$item['desc'].'</p>'
-			.'<div class="testore-card-meta"><span>'._t('版本').' '.$version.'</span><span class="testore-card-author">'.$item['authorHtml'].'</span></div>'
+			.'<div class="testore-card-meta"><span>'._t('版本').' '.$version.$updateIcon.'</span><span class="testore-card-author">'.$item['authorHtml'].'</span></div>'
 			.'<div class="testore-card-actions">'.$actions.'</div></div>';
 	};
 
@@ -356,7 +356,7 @@ include TYPEHO_ADMIN_PATH.'footer.php';
 	white-space:nowrap;
 }
 .typecho-list-table .testore-table-version {
-	width:60px;
+	width:110px;
 	white-space:nowrap;
 }
 .typecho-list-table .testore-table-author {
@@ -468,8 +468,21 @@ include TYPEHO_ADMIN_PATH.'footer.php';
 	margin-right:8px;
 	margin-bottom:0;
 }
+.testore-btn-update {
+	background:#e8891c;
+	border-color:#d97a0e;
+	color:#fff;
+}
+.testore-btn-update:hover,
+.testore-btn-update:active {
+	background:#d97a0e;
+	border-color:#c86d05;
+	color:#fff;
+}
 .testore-update {
-	margin-left:4px;
+	width:14px;
+	height:14px;
+	margin:0 0 -2px 4px;
 }
 .testore-section-title {
 	border-bottom:2px solid #e0e0e0;
