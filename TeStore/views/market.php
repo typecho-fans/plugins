@@ -299,10 +299,10 @@ if ($this->request->is('action=loadhome')) {
 				<div class="typecho-list-operate clearfix">
 					<div class="operate">
 						<?php if ($group!='theme') : ?>
-						<a rel="external noopener" class="tflink profile-avatar notice" href="https://github.com/typecho-fans/plugins/blob/master/TESTORE.md" target="_blank"><?php _e('我要添加插件信息'); ?> <i class="i-exlink"></i></a>
+						<a rel="external noopener" class="tflink" href="https://github.com/typecho-fans/plugins/blob/master/TESTORE.md" target="_blank"><?php _e('我要添加插件信息'); ?> <i class="i-exlink"></i></a>
 						<?php endif; ?>
 						<?php if ($group!='plugin') : ?>
-						<a rel="external noopener" class="tflink profile-avatar notice" href="https://github.com/typecho-fans/themes/blob/master/README.md" target="_blank"><?php _e('我要添加主题信息'); ?> <i class="i-exlink"></i></a>
+						<a rel="external noopener" class="tflink" href="https://github.com/typecho-fans/themes/blob/master/README.md" target="_blank"><?php _e('我要添加主题信息'); ?> <i class="i-exlink"></i></a>
 						<?php endif; ?>
 					</div>
 					<ul class="typecho-pager">

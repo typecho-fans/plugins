@@ -12,6 +12,12 @@
 
 ## 更新日志
 
+- v1.2.8(2026-12-13)：
+
+1. 应用市场筛选栏的 search 类与 role="search" 直接置于 form，适配 Typecho 1.3 的 typecho-list-operate flex 布局；页面外壳改用 main.main，标题结构对齐核心 page-main，页签与筛选栏间距按 Typecho 版本输出，1.1/1.2 沿用自带边距；
+
+2. 底部「我要添加插件信息」「我要添加主题信息」链接移除 `notice` 与 `profile-avatar` 类，适配 Typecho 1.3 独立生效的消息提示样式，链接恢复为普通文字形态，1.1/1.2 显示与此前一致。
+
 - v1.2.7(2026-12-12)：
 
 1. 主文件移除 `@dependence` 注解与 `@since 1.2.1`，正式版 Typecho 1.1.1 起的各版本均可启用；
