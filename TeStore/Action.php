@@ -9,6 +9,7 @@ class TeStore_Action extends Typecho_Widget
     private $user;
     private $useCurl;
     private $pluginRoot;
+    private $upgradeSettings;
 
     /**
      * 构造函数与初始化
@@ -33,10 +34,10 @@ class TeStore_Action extends Typecho_Widget
     /**
      * 获取已启用插件名称
      *
-     * @access private
+     * @access public
      * @return array
      */
-    private function getActivePlugins()
+    public function getActivePlugins()
     {
         $activatedPlugins = Typecho_Plugin::export();
         return array_keys($activatedPlugins['activated']);
@@ -552,110 +553,126 @@ class TeStore_Action extends Typecho_Widget
             $this->prepareUpgrade();
             return;
         }
+        if ($this->request->restore) {
+            $this->finishUpgrade($plugin);
+            return;
+        }
         $author = $this->request->author;
         $zip = $this->request->zip;
+        $upgrading = false;
         $result = array(
             'status' => false,
             'error' => _t('没有找到插件文件')
         );
 
         if ($zip) {
-            //检测是否已启用
+            //检测是否已启用, 已启用的插件按升级流程处理
             $activated = $this->getActivePlugins();
-            if (!empty($activated) && in_array($plugin, $activated)) {
-                $result['error'] = _t('请先禁用此插件');
+            $upgrading = !empty($activated) && in_array($plugin, $activated);
+            $tempDir = $this->pluginRoot . '/TeStore/.tmp';
+            $tempFile = $tempDir . '/' . $plugin . '.zip';
+            if (is_dir($tempDir)) {
+                @$this->delTree($tempDir, true); //清理临时目录
             } else {
-                $tempDir = $this->pluginRoot . '/TeStore/.tmp';
-                $tempFile = $tempDir . '/' . $plugin . '.zip';
-                if (is_dir($tempDir)) {
-                    @$this->delTree($tempDir, true); //清理临时目录
-                } else {
-                    $this->makedir($tempDir); //创建临时目录
+                $this->makedir($tempDir); //创建临时目录
+            }
+            $zipUrls = array();
+            $mirror = $this->getMirrorConfig();
+            if ($mirror['type']) {
+                $cdn = $this->ZIP_CDN($plugin, $author);
+                if ($cdn) {
+                    $zipUrls[] = $cdn;
                 }
-                $zipUrls = array();
-                $mirror = $this->getMirrorConfig();
-                if ($mirror['type']) {
-                    $cdn = $this->ZIP_CDN($plugin, $author);
-                    if ($cdn) {
-                        $zipUrls[] = $cdn;
+            }
+            $zipUrls[] = $zip;
+
+            //下载至临时目录并校验压缩包
+            $invalidZip = false;
+            $phpZip = $this->downloadZip($zipUrls, $tempFile, $invalidZip);
+            if (!$phpZip) {
+                $result['error'] = $invalidZip ? _t('压缩包校验错误') : _t('下载压缩包出错');
+            } else {
+                //解压至临时目录
+                if (!$phpZip->extractTo($tempDir)) {
+                    $error = error_get_last();
+                    $result['error'] = $error['message'];
+                    $phpZip->close();
+                    @unlink($tempFile);
+                } else {
+                    $phpZip->close();
+                    @unlink($tempFile); //删除已解压包
+
+                    //遍历各文件层级
+                    $tmpRoutes = array();
+                    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tempDir)) as $fileName) {
+                        if (!is_dir($fileName)) {
+                            $tmpRoutes[] = $fileName;
+                        }
                     }
-                }
-                $zipUrls[] = $zip;
 
-                //下载至临时目录并校验压缩包
-                $invalidZip = false;
-                $phpZip = $this->downloadZip($zipUrls, $tempFile, $invalidZip);
-                if (!$phpZip) {
-                    $result['error'] = $invalidZip ? _t('压缩包校验错误') : _t('下载压缩包出错');
-                } else {
-                    //解压至临时目录
-                    if (!$phpZip->extractTo($tempDir)) {
-                        $error = error_get_last();
-                        $result['error'] = $error['message'];
-                        $phpZip->close();
-                        @unlink($tempFile);
-                    } else {
-                        $phpZip->close();
-                        @unlink($tempFile); //删除已解压包
-
-                        //遍历各文件层级
-                        $tmpRoutes = array();
-                        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tempDir)) as $fileName) {
-                            if (!is_dir($fileName)) {
-                                $tmpRoutes[] = $fileName;
-                            }
+                    //定位 Plugin.php
+                    $trueDir = '';
+                    $parentDir = '';
+                    foreach ($tmpRoutes as $tmpRoute) {
+                        if (!strcasecmp(basename($tmpRoute), 'Plugin.php')) {
+                            $trueDir = dirname($tmpRoute);
+                            $parentDir = dirname($trueDir);
                         }
+                    }
 
-                        //定位 Plugin.php
-                        $trueDir = '';
-                        $parentDir = '';
+                    //处理目录型插件
+                    if ($trueDir) {
+                        $pluginDir = $this->pluginRoot . '/' . $plugin;
+                        //升级已启用插件: 存下原有设置并停用, 新版文件就位后在后续请求中启用
+                        if ($upgrading) {
+                            $this->deactivateForUpgrade($plugin);
+                        }
+                        if (is_dir($pluginDir)) {
+                            @$this->delTree($pluginDir, true); //清理旧版残留
+                        }
                         foreach ($tmpRoutes as $tmpRoute) {
-                            if (!strcasecmp(basename($tmpRoute), 'Plugin.php')) {
-                                $trueDir = dirname($tmpRoute);
-                                $parentDir = dirname($trueDir);
+                            //按文件路径创建目录
+                            $fileDir = $parentDir == $tempDir ? $tempDir : $parentDir;
+                            $tarRoute = str_replace((strpos($tmpRoute, $trueDir) === 0 ? $trueDir : $fileDir),
+                                $pluginDir, $tmpRoute);
+                            $tarDir = dirname($tarRoute);
+                            if (!is_dir($tarDir)) {
+                                $this->makedir($tarDir);
+                            }
+                            //移动文件到各层目录
+                            if (!rename($tmpRoute, $tarRoute)) {
+                                $error = error_get_last();
+                                $result['error'] = $error['message'];
+                            }
+                            //清除新版文件的字节码缓存, 紧随其后的启用请求才会载入新版代码
+                            $this->invalidateCache($tarRoute);
+                        }
+                        $result['status'] = true;
+
+                        //处理单文件型插件
+                    } elseif (count($tmpRoutes) <= 2) {
+                        foreach ($tmpRoutes as $tmpRoute) {
+                            $name = basename($tmpRoute);
+                            if ($name == $plugin . '.php') {
+                                if ($upgrading) {
+                                    $this->deactivateForUpgrade($plugin);
+                                }
+                                //移动文件到根目录
+                                if (!rename($tmpRoute, $this->pluginRoot . '/' . $name)) {
+                                    $result['error'] = _t('移动文件出错');
+                                } else {
+                                    $result['status'] = true;
+                                }
+                                $this->invalidateCache($this->pluginRoot . '/' . $name);
                             }
                         }
+                    }
 
-                        //处理目录型插件
-                        if ($trueDir) {
-                            $pluginDir = $this->pluginRoot . '/' . $plugin;
-                            if (is_dir($pluginDir)) {
-                                @$this->delTree($pluginDir, true); //清理旧版残留
-                            }
-                            foreach ($tmpRoutes as $tmpRoute) {
-                                //按文件路径创建目录
-                                $fileDir = $parentDir == $tempDir ? $tempDir : $parentDir;
-                                $tarRoute = str_replace((strpos($tmpRoute, $trueDir) === 0 ? $trueDir : $fileDir),
-                                    $pluginDir, $tmpRoute);
-                                $tarDir = dirname($tarRoute);
-                                if (!is_dir($tarDir)) {
-                                    $this->makedir($tarDir);
-                                }
-                                //移动文件到各层目录
-                                if (!rename($tmpRoute, $tarRoute)) {
-                                    $error = error_get_last();
-                                    $result['error'] = $error['message'];
-                                }
-                            }
-                            $result['status'] = true;
-
-                            //处理单文件型插件
-                        } elseif (count($tmpRoutes) <= 2) {
-                            foreach ($tmpRoutes as $tmpRoute) {
-                                $name = basename($tmpRoute);
-                                if ($name == $plugin . '.php') {
-                                    //移动文件到根目录
-                                    if (!rename($tmpRoute, $this->pluginRoot . '/' . $name)) {
-                                        $result['error'] = _t('移动文件出错');
-                                    } else {
-                                        $result['status'] = true;
-                                    }
-                                }
-                            }
-                        }
-
-                        //清空临时目录
-                        @$this->delTree($tempDir, true);
+                    //清空临时目录
+                    @$this->delTree($tempDir, true);
+                    //升级已启用插件: 原有设置留给启用新版后的写回步骤
+                    if ($upgrading && $this->upgradeSettings !== null) {
+                        file_put_contents($tempDir . '/' . $plugin . '-settings.php', "<?php\nif (!defined('__TYPECHO_ROOT_DIR__')) exit;\nreturn " . var_export($this->upgradeSettings, true) . ";\n");
                     }
                 }
             }
@@ -663,6 +680,16 @@ class TeStore_Action extends Typecho_Widget
 
         //返回提示信息: ajax 回执走JSON, 前端JS呈现, 免跳转刷新
         if ($this->request->isAjax()) {
+            //升级已启用插件: 前端依次请求原生启用与设置写回
+            if ($result['status'] && $upgrading) {
+                //令牌按来路地址计算, 与原生提交校验一致
+                $token = $this->security->getToken($this->request->getReferer());
+                $this->response->throwJson(array(
+                    'ok' => 1,
+                    'activateUrl' => Typecho_Common::url('action/plugins-edit?activate=' . $plugin . '&_=' . $token, $this->options->index),
+                    'restoreUrl' => Typecho_Common::url(__TYPECHO_ADMIN_DIR__ . 'te-store/install?plugin=' . $plugin . '&restore=1&_=' . $token, $this->options->index)
+                ));
+            }
             $this->response->throwJson($result['status']
                 ? array('ok' => 1, 'msg' => _t('安装插件 %s 成功, 可前往插件管理启用', $plugin))
                 : array('ok' => 0, 'msg' => _t('安装插件 %s 失败: %s', $plugin, $result['error'])));
@@ -674,6 +701,81 @@ class TeStore_Action extends Typecho_Widget
         } else {
             $this->widget('Widget_Notice')->set(_t('安装插件 %s 失败: %s', $plugin, $result['error']), 'error');
             $this->response->goBack();
+        }
+    }
+
+    /**
+     * 升级已启用插件前的停用: 先读取原有设置, 再停用插件
+     *
+     * @access private
+     * @param string $name 插件名称
+     * @return void
+     */
+    private function deactivateForUpgrade($name)
+    {
+        $db = Typecho_Db::get();
+        $record = $db->fetchRow($db->select('value')->from('table.options')
+            ->where('name = ?', 'plugin:' . $name)->where('user = ?', 0));
+        $this->upgradeSettings = $record ? $record['value'] : null;
+        Helper::removePlugin($name);
+    }
+
+    /**
+     * 升级已启用插件的收尾: 确认新版已启用, 并写回原有设置
+     *
+     * @access private
+     * @param string $name 插件名称
+     * @return void
+     */
+    private function finishUpgrade($name)
+    {
+        try {
+            if (!in_array($name, $this->getActivePlugins())) {
+                throw new Exception(_t('新版 %s 启用未完成，请前往插件管理页手动启用并检查插件设置', $name));
+            }
+            $file = $this->pluginRoot . '/TeStore/.tmp/' . $name . '-settings.php';
+            if (is_file($file)) {
+                $settings = $this->decodeSettings(include $file);
+                //原有设置覆盖同名的默认值, 新版新增的字段沿用默认值
+                if ($settings) {
+                    Helper::configPlugin($name, $settings);
+                }
+                @unlink($file);
+            }
+            $result = array('ok' => 1, 'msg' => _t('升级插件 %s 成功，原有设置已写回', $name));
+        } catch (Exception $e) {
+            $result = array('ok' => 0, 'msg' => $e->getMessage());
+        }
+        $this->response->throwJson($result);
+    }
+
+    /**
+     * 读取 Typecho 的 JSON 或 PHP 序列化配置
+     *
+     * @access private
+     * @param string $value 配置原始值
+     * @return array
+     */
+    private function decodeSettings($value)
+    {
+        $settings = json_decode($value, true);
+        if (!is_array($settings)) {
+            $settings = @unserialize($value);
+        }
+        return is_array($settings) ? $settings : array();
+    }
+
+    /**
+     * 清除文件的字节码缓存, 保证后续请求载入的是新文件
+     *
+     * @access private
+     * @param string $file 文件路径
+     * @return void
+     */
+    private function invalidateCache($file)
+    {
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($file, true);
         }
     }
 

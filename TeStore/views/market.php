@@ -31,7 +31,8 @@ if ($this->request->is('action=loadhome')) {
 	$themeData = $this->getThemeData();
 	$hotData = $this->getHotData();
 	$verData = $this->getVerData();
-	$installedThemes = $this->getLocalThemes();
+		$installedThemes = $this->getLocalThemes();
+		$activatedPlugins = $this->getActivePlugins();
 
 	//适配版本索引: 名称加作者键对应到插件要求的最低 Typecho 版本
 	$verByKey = array();
@@ -92,6 +93,7 @@ if ($this->request->is('action=loadhome')) {
 			'themeDir' => '',
 			'repoPath' => '',
 			'installed' => $installed,
+			'active' => in_array($plugin['pluginName'], $activatedPlugins),
 			'localVersion' => $infos ? $infos[1] : '',
 			'update' => $installed && ($plugin['pluginName']==='TeStore' ? version_compare($plugin['version'], $infos[1], '>') : $infos[1]<$plugin['version'])
 		);
@@ -217,7 +219,7 @@ if ($this->request->is('action=loadhome')) {
 				$actions .= $isTable ? $requireBadge : '<button type="button" class="btn btn-xs" disabled="disabled">'._t('需 Typecho %s+',$item['require']).'</button>';
 			} else {
 				$actions .= '<form id="operation" action="'.$storeUrl.($uninstall ? 'uninstall' : 'install').'?plugin='.$name.($uninstall ? '' : '&author='.$item['authorKey'].'&zip='.$item['zipFile']).'" method="post" enctype="application/x-www-form-urlencoded"'.($uninstall ? ' data-install="'.$storeUrl.'install?plugin='.$name.'&author='.$item['authorKey'].'&zip='.$item['zipFile'].'"' : '').'>';
-				$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : ($item['update'] ? 'testore-btn-update' : 'primary')).'" data-name="'.$name.'">'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
+				$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : ($item['update'] ? 'testore-btn-update' : 'primary')).'" data-name="'.$name.'"'.($item['update'] && $item['active'] ? ' data-active="1"' : '').'>'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
 			}
 		}
 		$version = $item['version'] ? $item['version'] : '--';
@@ -601,18 +603,55 @@ $(function(){
 		});
 	};
 
+	//升级流程: 先请求启用新版, 自身升级转入助手页面, 其余插件写回原有设置后就地提示
+	var upgrade = function(data) {
+		var enable = $.post(data.activateUrl, {_:1});
+		if (data.restoreUrl) {
+			enable.always(function(){
+				$.post(data.restoreUrl, {_:1}).done(function(result){
+					toast(result && result.msg ? result.msg : '<?php _e('操作完成'); ?>', result && result.ok);
+				}).fail(function(){
+					toast('<?php _e('操作请求失败，请重试'); ?>', false);
+				}).always(function(){
+					restoreBtn();
+					loadList(false);
+				});
+			});
+			return;
+		}
+		enable.done(function(){
+			$.post(data.checkUrl, {_:1}).done(function(status){
+				window.location.assign(status && status.ok ? data.redirect : data.pluginsUrl);
+			}).fail(function(){
+				window.location.assign(data.pluginsUrl);
+			});
+		}).fail(function(){
+			window.location.assign(data.pluginsUrl);
+		});
+	};
+
 	//操作表单统一ajax提交, 读取JSON回执后弹轻提示并静默重拉列表
 	list.on('submit','form#operation',function(e){
 		e.preventDefault();
 		var btn = $(this).children('button'),
-			kind = btn.data('kind') ? btn.data('kind') : '<?php _e('插件'); ?>';
-		if (!confirm('<?php _e('确定'); ?>' + btn.text() + kind + ' ' + btn.data('name') + ' <?php _e('吗？'); ?>')) {
+			kind = btn.data('kind') ? btn.data('kind') : '<?php _e('插件'); ?>',
+			tip = '<?php _e('确定'); ?>' + btn.text() + kind + ' ' + btn.data('name') + ' <?php _e('吗？'); ?>';
+		//升级已启用插件: 提示自动停用启用、设置写回与中途关闭页面的后果
+		if (btn.data('active')) {
+			tip += '\n<?php _e('将自动停用并重新启用，完成后自动写回原有设置。若中途关闭页面，插件设置可能丢失，请到插件管理页手动启用并检查设置。'); ?>';
+		}
+		if (!confirm(tip)) {
 			return false;
 		}
 		//替换加载图标, 记住原按钮以便回执时还原
 		btn.replaceWith($('<img src="<?php $options->adminUrl('img/ajax-loader.gif');?>" title="<?php _e('正在'); ?>' + btn.text() + '..." alt="loading"/>').data('origin', btn));
 		var form = $(this);
 		$.post(form.attr('action'), {_:1}, function(data){
+			//自身升级与已启用插件升级: 文件就位后进入后续请求
+			if (data && data.ok && data.activateUrl) {
+				upgrade(data);
+				return;
+			}
 			toast(data && data.msg ? data.msg : '<?php _e('操作完成'); ?>', data && data.ok);
 			//安装或卸载成功后按最新状态还原按钮
 			if (data && data.ok) {
@@ -634,18 +673,6 @@ $(function(){
 				}
 			}
 			restoreBtn();
-			if (data && data.ok && data.activateUrl) {
-				$.post(data.activateUrl, {_:1}).done(function(){
-					$.post(data.checkUrl, {_:1}).done(function(status){
-						window.location.assign(status && status.ok ? data.redirect : data.pluginsUrl);
-					}).fail(function(){
-						window.location.assign(data.pluginsUrl);
-					});
-				}).fail(function(){
-					window.location.assign(data.pluginsUrl);
-				});
-				return;
-			}
 			loadList(false);
 		}).fail(function(){
 			toast('<?php _e('操作请求失败，请重试'); ?>', false);

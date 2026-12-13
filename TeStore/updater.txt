@@ -74,6 +74,10 @@ class TeStoreUpdater_Plugin extends Typecho_Widget implements Typecho_Plugin_Int
         if (!rename($source, $target)) {
             throw new Exception(_t('新版 TeStore 文件移动失败'));
         }
+        //清除新版入口文件的字节码缓存, 紧随其后的启用步骤才会载入新版代码
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($target . '/Plugin.php', true);
+        }
     }
 
     private function finish()
