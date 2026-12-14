@@ -192,16 +192,16 @@
         "downloads": 416
     },
     {
+        "name": "ActivatePowerMode",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ActivatePowerMode.zip",
+        "downloads": 414
+    },
+    {
         "name": "AutoSlug",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AutoSlug.zip",
         "downloads": 414
-    },
-    {
-        "name": "ActivatePowerMode",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ActivatePowerMode.zip",
-        "downloads": 413
     },
     {
         "name": "CosForTypecho",
@@ -417,7 +417,7 @@
         "name": "SkyCaiji",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/SkyCaiji.zip",
-        "downloads": 249
+        "downloads": 250
     },
     {
         "name": "MenuTree",
@@ -1110,6 +1110,12 @@
         "downloads": 101
     },
     {
+        "name": "QiniuFile",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/QiniuFile.zip",
+        "downloads": 98
+    },
+    {
         "name": "CommentNotifier",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentNotifier.zip",
@@ -1119,12 +1125,6 @@
         "name": "JWPlayer",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/JWPlayer.zip",
-        "downloads": 97
-    },
-    {
-        "name": "QiniuFile",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/QiniuFile.zip",
         "downloads": 97
     },
     {
@@ -1266,6 +1266,12 @@
         "downloads": 80
     },
     {
+        "name": "Soso",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Soso.zip",
+        "downloads": 80
+    },
+    {
         "name": "TopTop",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TopTop.zip",
@@ -1275,12 +1281,6 @@
         "name": "GHbutton",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/GHbutton.zip",
-        "downloads": 79
-    },
-    {
-        "name": "Soso",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Soso.zip",
         "downloads": 79
     },
     {
@@ -1323,7 +1323,7 @@
         "name": "OssForTypecho",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/OssForTypecho.zip",
-        "downloads": 72
+        "downloads": 73
     },
     {
         "name": "SlimBox2",
@@ -1521,7 +1521,7 @@
         "name": "EditorMD",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/EditorMD.zip",
-        "downloads": 44
+        "downloads": 45
     },
     {
         "name": "Watermark",
