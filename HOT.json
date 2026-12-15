@@ -27,7 +27,7 @@
         "name": "Another-Like",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AnotherLike.zip",
-        "downloads": 981
+        "downloads": 982
     },
     {
         "name": "HighSlide",
@@ -849,7 +849,7 @@
         "name": "Ckeditor4Typecho",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Ckeditor4Typecho.zip",
-        "downloads": 136
+        "downloads": 137
     },
     {
         "name": "DigestShow",
@@ -1305,7 +1305,7 @@
         "name": "HighlightSearchKeywords",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/HighlightSearchKeywords.zip",
-        "downloads": 74
+        "downloads": 75
     },
     {
         "name": "DevTool",
