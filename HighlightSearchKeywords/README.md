@@ -2,7 +2,7 @@
     <img src="https://typecho-fans.github.io/text-logo.svg" alt="TF Logo" title="Typecho Fans开源作品社区" align="right" height="100" />
 </a>
 
-HighlightSearchKeywords v0.1.3 - 社区维护版
+HighlightSearchKeywords v0.1.4 - 社区维护版
 ======================
 <h4 align="center">—— 高亮页面中来自搜索引擎或站内搜索的关键字，主要通过原生Js配合页面请求实现。</h4>
 
@@ -38,6 +38,8 @@ HighlightSearchKeywords v0.1.3 - 社区维护版
 
 ## 版本历史
 
+ * v0.1.4 (26-12-16 [@benzBrake](https://github.com/benzBrake))
+   * 关键字来源参数改用JSON编码安全输出，消除反射型XSS隐患。
  * v0.1.3 (20-07-12 [@jzwalk](https://github.com/jzwalk))
    * 修正内部搜索无效问题，恢复自带样式。
  * v0.1.2 (不详 [@gouki](https://neatstudio.com))
@@ -49,9 +51,9 @@ HighlightSearchKeywords v0.1.3 - 社区维护版
 
 ## 贡献作者
 
-[![jzwalk](https://avatars1.githubusercontent.com/u/252331?v=3&s=100)](https://github.com/jzwalk) | [![gouki](https://secure.gravatar.com/avatar/?d=mp&s=100)](https://neatstudio.com)
-:---:|:---:
-[jzwalk](https://github.com/jzwalk) (2020) | [gouki](https://neatstudio.com) (2010)
+[![jzwalk](https://avatars1.githubusercontent.com/u/252331?v=3&s=100)](https://github.com/jzwalk) | [![benzBrake](https://avatars1.githubusercontent.com/u/24433347?s=100)](https://github.com/benzBrake) | [![gouki](https://secure.gravatar.com/avatar/?d=mp&s=100)](https://neatstudio.com)
+:---:|:---:|:---:
+[jzwalk](https://github.com/jzwalk) (2020) | [benzBrake](https://github.com/benzBrake) (2026) | [gouki](https://neatstudio.com) (2010)
 
 ## 附注/链接
 

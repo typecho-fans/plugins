@@ -5,10 +5,11 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  * 高亮页面中的搜索关键字 【<a href="https://github.com/typecho-fans/plugins" target="_blank">TF</a>社区维护版】
  *
  * @package HighlightSearchKeywords
- * @author 羽中, gouki
- * @version 0.1.3
+ * @author 羽中, gouki, benzBrake
+ * @version 0.1.4
  * @link https://github.com/typecho-fans/plugins/tree/master/HighlightSearchKeywords
  *
+ * 0.1.4 修复highlight参数与Referer关键字注入页面的XSS隐患
  * 0.1.3 修正内部搜索无效问题，恢复自带样式
  *
  * 更新日志：
@@ -72,7 +73,7 @@ class HighlightSearchKeywords_Plugin implements Typecho_Plugin_Interface
     {
         $referer = self::getHttpReferer();
         echo "<style type=\"text/css\">.searchword { background-color: yellow; }</style>";
-        echo "<script>var httpd_referer='{$referer}';</script>";
+        echo "<script>var httpd_referer=", json_encode($referer, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP), ";</script>";
     }
 
     /**

@@ -92,7 +92,7 @@
 [GravatarCache](GravatarCache) | Gravatar头像自动本地缓存 | 2.0.2 | [Byends](https://github.com/visamz) | [Special](https://github.com/typecho-fans/plugins/releases/download/plugins-D_to_G/GravatarCache.zip)
 [Hermit](Hermit) | 虾米音乐SM2列表型播放器 | 1.3.1 | [mufeng](https://github.com/iMuFeng) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-H_to_L/Hermit.zip)
 [HighSlide](HighSlide) | 自定义图片弹窗+页面相册 | 1.4.7 | [羽中](https://github.com/jzwalk) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-H_to_L/HighSlide.zip)
-[HighlightSearchKeywords](HighlightSearchKeywords) | 高亮外部或站内搜索关键字 | 0.1.3 | [羽中](https://github.com/jzwalk), [gouki](https://neatstudio.com) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-H_to_L/HighlightSearchKeywords.zip)
+[HighlightSearchKeywords](HighlightSearchKeywords) | 高亮外部或站内搜索关键字 | 0.1.4 | [羽中](https://github.com/jzwalk), [gouki](https://neatstudio.com), [benzBrake](https://github.com/benzBrake) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-H_to_L/HighlightSearchKeywords.zip)
 [Html2Text](Html2Text) | Html代码转Markdown格式 | 0.1.0 | [冰剑](https://github.com/binjoo) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-H_to_L/Html2Text.zip)
 [IQapTcha](IQapTcha) | 评论滑动解锁验证与过滤 | 1.1.2 | [Byends](https://github.com/visamz) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-H_to_L/IQapTcha.zip)
 [JSON](JSON) | 以Json格式输出博客数据API | 1.1 | [姬长信](https://github.com/insoxin),[SangSir](https://gitee.com/hkq15),[公子](https://github.com/lizheming) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-H_to_L/JSON.zip)
