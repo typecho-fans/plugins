@@ -117,10 +117,13 @@ class Keywords_Plugin implements Typecho_Plugin_Interface
 					 	 $open = false!==stripos($set,'b') ? '_self' : $open;
 					 }
 
+						$pattern = '/(?!<[^>]*)'.preg_quote($txt,'/').'(?![^<]*(>|<\/[a|sc]))/s';
+						$replacement = '<a href="'.$link.'"'.$rel. 'target="'.$open.'" title="'.$txt.'">'.$txt.'</a>';
 						$content = false!==strpos($content,$txt)
 							//正则排除参数和链接(转义特殊字符)
-							? preg_replace('/(?!<[^>]*)'.preg_quote($txt,'/').'(?![^<]*(>|<\/[a|sc]))/s'
-					,'<a href="'.$link.'"'.$rel. 'target="'.$open.'" title="'.$txt.'">'.$txt.'</a>',$content,$settings->limits) : $content;
+							? preg_replace_callback($pattern, function () use ($replacement) {
+								return $replacement;
+							}, $content, (int) $settings->limits) : $content;
 				}
 			}
 		}
