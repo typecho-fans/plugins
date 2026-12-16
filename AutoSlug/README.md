@@ -2,10 +2,14 @@
 
 输入文章标题后在下方永久链接处自动生成对应的英文slug，支持百度、有道和谷歌翻译及拼音模式。
 
- **版本: v2.1.1**
+ **版本: v2.1.2**
  
  升级时，请先禁用旧版本后，覆盖文件再启用。
  
+== 更新 2026-12-16 ==（[@benzBrake](https://github.com/benzBrake)）
+
+ 1. 缩略名操作接口增加登录权限与 CSRF 令牌校验，改为仅接受 POST 请求，防止翻译 API 额度被访客反复消耗。
+
 == 更新 2017-2-11 ==（[@羽中](https://github.com/jzwalk)）
 
  1. 谷歌翻译使用[Google Translator API for free](https://github.com/statickidz/php-google-translate-free)改国内节点。

@@ -4,7 +4,7 @@
  *
  * @package AutoSlug
  * @author ShingChi
- * @version 2.1.1
+ * @version 2.1.2
  * @link http://lcz.me
  * @dependence 14.5.26-*
  */
@@ -118,6 +118,7 @@ class AutoSlug_Plugin implements Typecho_Plugin_Interface
     public static function ajax()
     {
         Typecho_Widget::widget('Widget_Options')->to($options);
+        $security = Helper::security();
 ?>
 <script>
 // auto slug
@@ -130,7 +131,12 @@ function autoSlug() {
     }
 
     $.ajax({
-        url: '<?php $options->index('/action/auto-slug?q='); ?>' + title.val(),
+        type: 'POST',
+        url: '<?php $options->index('/action/auto-slug'); ?>',
+        data: {
+            q: title.val(),
+            _: '<?php echo $security->getToken(Typecho_Request::getInstance()->getRequestUrl()); ?>'
+        },
         success: function(data) {
             if (data.result.length > 0) {
                 slug.val(data.result).focus();

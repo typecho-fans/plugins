@@ -55,7 +55,7 @@
 [AudioPlayer](AudioPlayer) | 可定制配色伸缩音乐播放器 | 1.2.6 | [羽中](https://github.com/jzwalk) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AudioPlayer.zip)
 [AutoBackup](AutoBackup) | 数据库定时备份至邮箱 | 1.3.2 | [泽泽社长](https://zezeshe.com/archives/autobackup-typecho-plugins.html) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AutoBackup.zip)
 [AutoLaTeX](AutoLaTeX) | LaTeX公式两种模式渲染 | 0.1.0 | [bLue](https://github.com/dreamerblue) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AutoLaTeX.zip)
-[AutoSlug](AutoSlug) | 文章缩略名用翻译API生成 | 2.1.1 | [ShingChi](https://github.com/shingchi) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AutoSlug.zip)
+[AutoSlug](AutoSlug) | 文章缩略名用翻译API生成 | 2.1.2 | [ShingChi](https://github.com/shingchi) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AutoSlug.zip)
 [AutoTags](AutoTags) | 文章内容解析自动生成标签 | 1.0.0 | [DT27](https://github.com/DT27) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AutoTags.zip)
 [Avatars](Avatars) | 评论头像墙排行(支持缓存) | 1.2.5 | [羽中](https://github.com/jzwalk) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/Avatars.zip)
 [BackToTop](BackToTop) | 三款萌娘点击返回顶部按钮 | 1.1 | [夏目贵志](https://github.com/xiamuguizhi) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/BackToTop.zip)

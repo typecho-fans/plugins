@@ -170,6 +170,8 @@ class AutoSlug_Action extends Typecho_Widget implements Widget_Interface_Do
      */
     public function action()
     {
-        $this->on($this->request->isAjax())->transform();
+        $this->widget('Widget_User')->pass('contributor');
+        Helper::security()->protect();
+        $this->on($this->request->isPost() && $this->request->isAjax())->transform();
     }
 }
