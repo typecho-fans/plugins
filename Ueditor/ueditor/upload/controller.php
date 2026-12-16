@@ -19,6 +19,17 @@ require_once __TYPECHO_ROOT_DIR__ . '/var/Typecho/Common.php';
 require_once __TYPECHO_ROOT_DIR__ . '/var/Typecho/Request.php';
 require_once __TYPECHO_ROOT_DIR__ . '/var/Widget/Upload.php';
 
+if (!defined('__TYPECHO_ROOT_URL__')) {
+    $scriptName = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_NAME']) : '';
+    $pluginDir = defined('__TYPECHO_PLUGIN_DIR__') ? __TYPECHO_PLUGIN_DIR__ : '/usr/plugins';
+    $pluginPath = rtrim(str_replace('\\', '/', $pluginDir), '/') . '/Ueditor/ueditor/upload/controller.php';
+    $pos = strpos($scriptName, $pluginPath);
+    if ($pos !== false) {
+        $basePath = rtrim(substr($scriptName, 0, $pos), '/');
+        define('__TYPECHO_ROOT_URL__', \Typecho\Request::getInstance()->getUrlPrefix() . $basePath);
+    }
+}
+
 Typecho_Widget::widget('Widget_Init');
 Typecho_Widget::widget('Widget_User')->pass('contributor');
 Helper::security()->protect();
@@ -26,8 +37,9 @@ Helper::security()->protect();
 $CONFIG = json_decode(preg_replace("/\/\*[\s\S]+?\*\//", "", file_get_contents(__DIR__ . '/config.json')), true);
 $uploadDir = defined('__TYPECHO_UPLOAD_DIR__') ? __TYPECHO_UPLOAD_DIR__ : Widget_Upload::UPLOAD_DIR;
 $uploadDir = '/' . trim($uploadDir, '/');
+$pathFormat = $uploadDir . '/{yyyy}{mm}{dd}/{time}{rand:6}';
 $CONFIG['imagePathFormat'] = $CONFIG['scrawlPathFormat'] = $CONFIG['snapscreenPathFormat'] = 
-$CONFIG['catcherPathFormat'] = $CONFIG['videoPathFormat'] = $CONFIG['filePathFormat'] = 
+$CONFIG['catcherPathFormat'] = $CONFIG['videoPathFormat'] = $CONFIG['filePathFormat'] = $pathFormat;
 $CONFIG['imageManagerListPath'] = $CONFIG['fileManagerListPath'] = $uploadDir;
 
 $action = isset($_GET['action']) ? $_GET['action'] : '';

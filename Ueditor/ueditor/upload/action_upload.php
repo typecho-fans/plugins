@@ -1,7 +1,12 @@
 <?php
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
-$fileInfo = Widget_Upload::uploadHandle($_FILES['upfile']);
+$fileInfo = isset($_FILES['upfile']) ? Widget_Upload::uploadHandle($_FILES['upfile']) : false;
+if (!$fileInfo || empty($fileInfo['path'])) {
+    return json_encode(array(
+        "state" => "上传失败"
+    ));
+}
 
 $retInfo = array(
     "state" => "SUCCESS",
