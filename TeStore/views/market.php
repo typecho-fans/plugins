@@ -2,9 +2,9 @@
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
 $storeUrl = Typecho_Common::url(__TYPECHO_ADMIN_DIR__.'te-store/',$this->options->index);
-$keywords = htmlspecialchars(isset($this->request->keywords) ? $this->request->keywords : "");
-$group = htmlspecialchars(isset($this->request->group) ? $this->request->group : "");
-$page = htmlspecialchars(isset($this->request->page) ? $this->request->page : "");
+$keywords = isset($this->request->keywords) ? (string)$this->request->keywords : "";
+$group = isset($this->request->group) ? (string)$this->request->group : "";
+$page = isset($this->request->page) ? (string)$this->request->page : "";
 $tab = isset($this->request->tab) ? $this->request->tab : '';
 if ($group=='uninstalled') {
 	$group = 'plugin';
@@ -40,7 +40,10 @@ if ($this->request->is('action=loadhome')) {
 		if (!is_array($ver) || !isset($ver['name'],$ver['author'],$ver['level'])) {
 			continue;
 		}
-		$verByKey[$ver['name'].'_'.$ver['author']] = (string)$ver['level'];
+		$level = (string)$ver['level'];
+		if (preg_match('/\A\d+\.\d+(?:\.\d+)?\z/', $level)) {
+			$verByKey[html_entity_decode($ver['name'], ENT_QUOTES, 'UTF-8').'_'.$ver['author']] = $level;
+		}
 	}
 
 	//热门榜单索引: zip 地址优先, 名称加类型兜底, 忽略大小写建立名次与下载量映射
@@ -69,7 +72,10 @@ if ($this->request->is('action=loadhome')) {
 	//统一整理插件与主题数据
 	$items = array();
 	foreach ($pluginData as $plugin) {
-		$author = htmlspecialchars_decode(strip_tags($plugin['authorHtml']));
+		foreach (array('pluginName','desc','version','pluginUrl','zipFile') as $field) {
+			$plugin[$field] = html_entity_decode($plugin[$field], ENT_QUOTES, 'UTF-8');
+		}
+		$author = html_entity_decode(strip_tags($plugin['authorHtml']), ENT_QUOTES, 'UTF-8');
 		$infos = $this->getLocalInfos($plugin['pluginName']);
 		$installed = $infos && $infos[0]==$author;
 		//作者键: 多作者按下划线连接, 与加速包名及适配版本数据一致
@@ -99,7 +105,10 @@ if ($this->request->is('action=loadhome')) {
 		);
 	}
 	foreach ($themeData as $theme) {
-		$author = htmlspecialchars_decode(strip_tags($theme['authorHtml']));
+		foreach (array('themeName','desc','version','themeUrl','zipFile') as $field) {
+			$theme[$field] = html_entity_decode($theme[$field], ENT_QUOTES, 'UTF-8');
+		}
+		$author = html_entity_decode(strip_tags($theme['authorHtml']), ENT_QUOTES, 'UTF-8');
 		$items[] = array(
 			'type' => 'theme',
 			'name' => $theme['themeName'],
@@ -166,10 +175,12 @@ if ($this->request->is('action=loadhome')) {
 
 	//资源标记和操作在两种布局中共用
 	$renderItem = function($item) use ($storeUrl,$isTable) {
-		$name = $item['name'];
+		$name = htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8');
+		$desc = htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8');
+		$authorHtml = $this->sanitizeAuthorHtml($item['authorHtml']);
 		$mark = $item['mark'];
 		$isTheme = ($item['type']=='theme');
-		$id = $isTheme ? 'theme-'.$item['themeDir'] : 'plugin-'.$name;
+		$id = htmlspecialchars($isTheme ? 'theme-'.$item['themeDir'] : 'plugin-'.$item['name'], ENT_QUOTES, 'UTF-8');
 		//当前 Typecho 版本低于插件要求: 标记并停用安装与升级
 		$require = $item['require'] && version_compare(Typecho_Common::VERSION,$item['require'],'<');
 		$typeBadge = $isTheme ? _t('主题') : _t('插件');
@@ -182,6 +193,8 @@ if ($this->request->is('action=loadhome')) {
 			$tefans = in_array($mark,array('Download','N/A','Special'));
 			$url = $url ? ($tefans ? (strpos($url,'typecho-fans') ? 'https://github.com'.$url : 'https://github.com/typecho-fans/plugins/blob/master/'.$url) : $url) : '#';
 		}
+		$url = $this->sanitizeUrl($url);
+		$url = $url ? $url : '#';
 		$badge = '<span class="testore-type testore-type-'.($isTheme ? 'theme' : 'plugin').'">'.$typeBadge.'</span>';
 		$hot = '';
 		if (isset($item['downloads']) && $item['downloads']) {
@@ -190,16 +203,16 @@ if ($this->request->is('action=loadhome')) {
 		//版本要求徽标: 与类型徽标同系列, 悬停显示当前 Typecho 版本
 		$requireBadge = '';
 		if ($require) {
-			$requireBadge = '<span class="testore-require" title="'._t('当前 Typecho %s，需 %s+ 方可安装',Typecho_Common::VERSION,$item['require']).'">'._t('需 Typecho %s+',$item['require']).'</span>';
+				$requireBadge = '<span class="testore-require" title="'.htmlspecialchars(_t('当前 Typecho %s，需 %s+ 方可安装',Typecho_Common::VERSION,$item['require']), ENT_QUOTES, 'UTF-8').'">'.htmlspecialchars(_t('需 Typecho %s+',$item['require']), ENT_QUOTES, 'UTF-8').'</span>';
 		}
-		$title = '<a rel="external noopener" href="'.$url.'" title="'._t('点击查看详情').'"'.($url!=='#' ? ' target="_blank"' : '').'>'.$name.'</a>';
+			$title = '<a rel="external noopener" href="'.htmlspecialchars($url, ENT_QUOTES, 'UTF-8').'" title="'.htmlspecialchars(_t('点击查看详情'), ENT_QUOTES, 'UTF-8').'"'.($url!=='#' ? ' target="_blank"' : '').'>'.$name.'</a>';
 		if ($tefans) {
-			$title .= ' <a href="http://typecho-fans.github.io" title="'._t('Typecho-Fans社区维护版').'" target="_blank"><img src="'.Typecho_Common::url('TeStore/views/tf.svg',$this->options->pluginUrl).'" alt="typecho-fans"/></a>';
+			$title .= ' <a href="http://typecho-fans.github.io" title="'._t('Typecho-Fans社区维护版').'" target="_blank"><img src="'.htmlspecialchars(Typecho_Common::url('TeStore/views/tf.svg',$this->options->pluginUrl), ENT_QUOTES, 'UTF-8').'" alt="typecho-fans"/></a>';
 		}
 		if ($mark=='N/A' || $mark=='不可用') {
-			$title .= ' <img src="'.Typecho_Common::url('TeStore/views/na.svg',$this->options->pluginUrl).'" title="'._t('已失效或版本过旧').'" alt="n/a"/>';
+			$title .= ' <img src="'.htmlspecialchars(Typecho_Common::url('TeStore/views/na.svg',$this->options->pluginUrl), ENT_QUOTES, 'UTF-8').'" title="'._t('已失效或版本过旧').'" alt="n/a"/>';
 		} elseif ($mark=='Special' || $mark=='特殊') {
-			$title .= ' <img src="'.Typecho_Common::url('TeStore/views/sp.svg',$this->options->pluginUrl).'" title="'._t('安装用法特殊请先阅读文档').'" alt="special"/>';
+			$title .= ' <img src="'.htmlspecialchars(Typecho_Common::url('TeStore/views/sp.svg',$this->options->pluginUrl), ENT_QUOTES, 'UTF-8').'" title="'._t('安装用法特殊请先阅读文档').'" alt="special"/>';
 			if ($isTheme) {
 				$title .= ' <span class="warning">'._t('需配套插件').'</span>';
 			}
@@ -209,32 +222,34 @@ if ($this->request->is('action=loadhome')) {
 			if ($item['installed']) {
 				$actions .= '<button type="button" class="btn btn-xs" disabled="disabled">'._t('已安装').'</button>';
 			} else {
-				$actions .= '<form id="operation" action="'.$storeUrl.'theme-install?theme='.rawurlencode($item['themeDir']).'" method="post" enctype="application/x-www-form-urlencoded">';
+					$actions .= '<form id="operation" action="'.htmlspecialchars($storeUrl.'theme-install?theme='.rawurlencode($item['themeDir']), ENT_QUOTES, 'UTF-8').'" method="post" enctype="application/x-www-form-urlencoded">';
 				$actions .= '<button type="submit" class="btn btn-xs primary" data-name="'.$name.'" data-kind="'._t('主题').'">'._t('安装').'</button></form>';
 			}
 		} else {
 			$uninstall = $item['installed'] && !$item['update'];
 			if (!$uninstall && $require) {
 				//表格布局操作栏空间有限, 以徽标代替置灰按钮
-				$actions .= $isTable ? $requireBadge : '<button type="button" class="btn btn-xs" disabled="disabled">'._t('需 Typecho %s+',$item['require']).'</button>';
+					$actions .= $isTable ? $requireBadge : '<button type="button" class="btn btn-xs" disabled="disabled">'.htmlspecialchars(_t('需 Typecho %s+',$item['require']), ENT_QUOTES, 'UTF-8').'</button>';
 			} else {
-				$actions .= '<form id="operation" action="'.$storeUrl.($uninstall ? 'uninstall' : 'install').'?plugin='.$name.($uninstall ? '' : '&author='.$item['authorKey'].'&zip='.$item['zipFile']).'" method="post" enctype="application/x-www-form-urlencoded"'.($uninstall ? ' data-install="'.$storeUrl.'install?plugin='.$name.'&author='.$item['authorKey'].'&zip='.$item['zipFile'].'"' : '').'>';
+					$installQuery = 'plugin='.rawurlencode($item['name']).'&author='.rawurlencode($item['authorKey']).'&zip='.rawurlencode($item['zipFile']);
+					$actionUrl = $storeUrl.($uninstall ? 'uninstall?plugin='.rawurlencode($item['name']) : 'install?'.$installQuery);
+					$actions .= '<form id="operation" action="'.htmlspecialchars($actionUrl, ENT_QUOTES, 'UTF-8').'" method="post" enctype="application/x-www-form-urlencoded"'.($uninstall ? ' data-install="'.htmlspecialchars($storeUrl.'install?'.$installQuery, ENT_QUOTES, 'UTF-8').'"' : '').'>';
 				$actions .= '<button type="submit" class="btn btn-xs '.($uninstall ? 'btn-warn' : ($item['update'] ? 'testore-btn-update' : 'primary')).'" data-name="'.$name.'"'.($item['update'] && $item['active'] ? ' data-active="1"' : '').'>'.($uninstall ? _t('删除') : ($item['update'] ? _t('升级') : _t('安装'))).'</button></form>';
 			}
 		}
-		$version = $item['version'] ? $item['version'] : '--';
+			$version = htmlspecialchars($item['version'] ? $item['version'] : '--', ENT_QUOTES, 'UTF-8');
 		//新版本图标: 跟在版本号后面, 悬停显示市场版本与本地版本
-		$updateIcon = $item['update'] ? ' <img class="testore-update" src="'.Typecho_Common::url('TeStore/views/up.svg',$this->options->pluginUrl).'" title="'._t('有新版本 %s（当前 %s）',$item['version'],$item['localVersion']).'" alt="update"/>' : '';
+			$updateIcon = $item['update'] ? ' <img class="testore-update" src="'.htmlspecialchars(Typecho_Common::url('TeStore/views/up.svg',$this->options->pluginUrl), ENT_QUOTES, 'UTF-8').'" title="'.htmlspecialchars(_t('有新版本 %s（当前 %s）',$item['version'],$item['localVersion']), ENT_QUOTES, 'UTF-8').'" alt="update"/>' : '';
 		if ($isTable) {
 			return '<tr id="'.$id.'">'
-				.'<td class="testore-table-name">'.$title.($hot ? ' '.$hot : '').'</td><td class="testore-table-type">'.$badge.'</td><td class="testore-table-description">'.$item['desc'].'</td>'
-				.'<td class="testore-table-version">'.$version.$updateIcon.'</td><td class="testore-table-author">'.$item['authorHtml'].'</td><td class="testore-table-actions">'.$actions.'</td></tr>';
+				.'<td class="testore-table-name">'.$title.($hot ? ' '.$hot : '').'</td><td class="testore-table-type">'.$badge.'</td><td class="testore-table-description">'.$desc.'</td>'
+				.'<td class="testore-table-version">'.$version.$updateIcon.'</td><td class="testore-table-author">'.$authorHtml.'</td><td class="testore-table-actions">'.$actions.'</td></tr>';
 		}
 		return '<div class="testore-card" id="'.$id.'">'
 			.'<div class="testore-card-head">'.$badge.$hot.$requireBadge.'</div>'
 			.'<h3 class="testore-card-name">'.$title.'</h3>'
-			.'<p class="testore-card-desc">'.$item['desc'].'</p>'
-			.'<div class="testore-card-meta"><span>'._t('版本').' '.$version.$updateIcon.'</span><span class="testore-card-author">'.$item['authorHtml'].'</span></div>'
+			.'<p class="testore-card-desc">'.$desc.'</p>'
+			.'<div class="testore-card-meta"><span>'._t('版本').' '.$version.$updateIcon.'</span><span class="testore-card-author">'.$authorHtml.'</span></div>'
 			.'<div class="testore-card-actions">'.$actions.'</div></div>';
 	};
 
@@ -262,24 +277,24 @@ if ($this->request->is('action=loadhome')) {
 
 	//处理分页
 	$chunked = array_chunk($filtered,20);
-	$page = $page && isset($chunked[$page-1]) ? $page-1 : 0;
-	$nav = $filtered ? new Typecho_Widget_Helper_PageNavigator_Box(count($filtered),$page+1,20,
-		$storeUrl.'market?'.($keywords ? 'keywords='.$keywords.'&' : '').($group ? 'group='.$group.'&' : '').'page={page}') : NULL;
+		$pageIndex = $page && isset($chunked[(int)$page-1]) ? (int)$page-1 : 0;
+		$nav = $filtered ? new Typecho_Widget_Helper_PageNavigator_Box(count($filtered),$pageIndex+1,20,
+			$storeUrl.'market?'.($keywords ? 'keywords='.rawurlencode($keywords).'&' : '').($group ? 'group='.rawurlencode($group).'&' : '').'page={page}') : NULL;
 ?>
 				<div class="typecho-list-operate clearfix" style="margin-top:<?php echo version_compare(Typecho_Common::VERSION,'1.3','>=') ? '1.5em' : '0'; ?>;">
 					<ul class="typecho-option-tabs fix">
-						<li<?php if (!$group) : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market'; ?>"><?php _e('全部'); ?></a></li>
-						<li<?php if ($group=='plugin') : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market?group=plugin'; ?>"><?php _e('插件'); ?></a></li>
-						<li<?php if ($group=='theme') : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market?group=theme'; ?>"><?php _e('主题'); ?></a></li>
-						<li<?php if ($group=='installed') : ?> class="current"<?php endif; ?>><a href="<?php echo $storeUrl.'market?group=installed'; ?>"><?php _e('已安装'); ?></a></li>
+						<li<?php if (!$group) : ?> class="current"<?php endif; ?>><a href="<?php echo htmlspecialchars($storeUrl.'market', ENT_QUOTES, 'UTF-8'); ?>"><?php _e('全部'); ?></a></li>
+						<li<?php if ($group=='plugin') : ?> class="current"<?php endif; ?>><a href="<?php echo htmlspecialchars($storeUrl.'market?group=plugin', ENT_QUOTES, 'UTF-8'); ?>"><?php _e('插件'); ?></a></li>
+						<li<?php if ($group=='theme') : ?> class="current"<?php endif; ?>><a href="<?php echo htmlspecialchars($storeUrl.'market?group=theme', ENT_QUOTES, 'UTF-8'); ?>"><?php _e('主题'); ?></a></li>
+						<li<?php if ($group=='installed') : ?> class="current"<?php endif; ?>><a href="<?php echo htmlspecialchars($storeUrl.'market?group=installed', ENT_QUOTES, 'UTF-8'); ?>"><?php _e('已安装'); ?></a></li>
 					</ul>
 					<form method="get" class="search" role="search">
 						<?php if ($keywords) : ?>
-						<a href="<?php echo $storeUrl.'market'.($group ? '?group='.$group : ''); ?>"><?php _e('&laquo; 取消筛选'); ?></a>
+						<a href="<?php echo htmlspecialchars($storeUrl.'market'.($group ? '?group='.rawurlencode($group) : ''), ENT_QUOTES, 'UTF-8'); ?>"><?php _e('&laquo; 取消筛选'); ?></a>
 						<?php endif; ?>
 						<button type="button" class="testore-style-toggle" data-style="<?php echo $toggleStyle; ?>"><?php echo $toggleLabel; ?></button>
-						<input type="text" class="text-s" placeholder="<?php _e('搜索插件、主题或作者'); ?>" value="<?php echo htmlspecialchars($keywords); ?>" name="keywords" />
-						<input type="hidden" value="<?php echo htmlspecialchars($group); ?>" name="group" />
+						<input type="text" class="text-s" placeholder="<?php _e('搜索插件、主题或作者'); ?>" value="<?php echo htmlspecialchars($keywords, ENT_QUOTES, 'UTF-8'); ?>" name="keywords" />
+						<input type="hidden" value="<?php echo htmlspecialchars($group, ENT_QUOTES, 'UTF-8'); ?>" name="group" />
 						<button type="submit" class="btn btn-s"><?php _e('筛选'); ?></button>
 					</form>
 				</div>
@@ -290,7 +305,7 @@ if ($this->request->is('action=loadhome')) {
 				<h3 class="testore-section-title"><?php _e('全部资源'); ?></h3>
 				<?php endif; ?>
 				<?php if ($chunked) :
-					$renderList($chunked[$page]);
+					$renderList($chunked[$pageIndex]);
 				elseif ($keywords || $group) : ?>
 				<p class="list-notice testore-empty"><?php _e('没有找到符合要求的资源。'); ?></p>
 				<?php else : ?>
@@ -327,7 +342,7 @@ include TYPEHO_ADMIN_PATH.'menu.php';
 		<div class="row typecho-page-main" role="main">
 			<div class="col-mb-12">
 				<ul class="typecho-option-tabs fix">
-					<li class="current"><a href="<?php echo $storeUrl.'market'; ?>"><?php _e('商店'); ?></a></li>
+					<li class="current"><a href="<?php echo htmlspecialchars($storeUrl.'market', ENT_QUOTES, 'UTF-8'); ?>"><?php _e('商店'); ?></a></li>
 					<li><a href="<?php $this->options->adminUrl('plugins.php'); ?>"><?php _e('插件管理'); ?></a></li>
 					<li><a href="<?php $this->options->adminUrl('themes.php'); ?>"><?php _e('主题管理'); ?></a></li>
 					<li><a href="<?php $this->options->adminUrl('options-plugin.php?config=TeStore'); ?>"><?php _e('设置'); ?></a></li>
@@ -577,7 +592,7 @@ $(function(){
 		$.ajax({
 			type:'post',
 			data:{_:1},
-			url:'<?php $security->index(__TYPECHO_ADMIN_DIR__.'te-store/market?action=loadhome&keywords='.$keywords.'&group='.$group.'&page='.$page); ?>',
+				url:<?php echo json_encode($this->security->getTokenUrl(Typecho_Common::url(__TYPECHO_ADMIN_DIR__.'te-store/market?action=loadhome&keywords='.rawurlencode($keywords).'&group='.rawurlencode($group).'&page='.rawurlencode($page), $this->options->index)), JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT); ?>,
 			beforeSend:function(){
 				if (first) {
 					list.html(pretag + '<span class="loading">... <?php _e('资源列表加载中... 开启缓存或使用代理可减少读取耗时。'); ?></span>' + suftag);

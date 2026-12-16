@@ -53,13 +53,62 @@ class TeStore_Action extends Typecho_Widget
     private function getLocalInfos($name)
     {
         $infos = array();
-        $pluginDir = $this->pluginRoot . '/' . $name;
+        if (!$this->isValidPluginName($name)) {
+            return $infos;
+        }
+        try {
+            $pluginDir = $this->getPluginPath($name);
+        } catch (Typecho_Widget_Exception $e) {
+            return $infos;
+        }
         $pluginFile = is_dir($pluginDir) ? $pluginDir . '/Plugin.php' : $pluginDir . '.php';
         if (is_file($pluginFile)) {
             $parse = Typecho_Plugin::parseInfo($pluginFile);
             $infos = array(strip_tags($parse['author']), strip_tags($parse['version'])); //兼容 html 混写
         }
         return $infos;
+    }
+
+    private function isValidPluginName($name)
+    {
+        return is_string($name) && preg_match('/\A[A-Za-z_][A-Za-z0-9_-]*\z/', $name);
+    }
+
+    private function requireContainedPath($path, $root)
+    {
+        $root = realpath($root);
+        $ancestor = $path;
+        while (!file_exists($ancestor) && !is_link($ancestor)) {
+            $parent = dirname($ancestor);
+            if ($parent === $ancestor) {
+                break;
+            }
+            $ancestor = $parent;
+        }
+        $resolved = realpath($ancestor);
+        if ($root === false || $resolved === false) {
+            throw new Typecho_Widget_Exception(_t('请检查插件目录路径'), 400);
+        }
+        $root = rtrim(str_replace('\\', '/', $root), '/') . '/';
+        $resolved = rtrim(str_replace('\\', '/', $resolved), '/') . '/';
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $root = strtolower($root);
+            $resolved = strtolower($resolved);
+        }
+        if (strpos($resolved, $root) !== 0 || preg_match('#(^|/)\.\.(/|$)#', str_replace('\\', '/', $path))) {
+            throw new Typecho_Widget_Exception(_t('操作路径须位于插件目录内'), 400);
+        }
+        return $path;
+    }
+
+    private function getPluginPath($name)
+    {
+        if (!$this->isValidPluginName($name)) {
+            throw new Typecho_Widget_Exception(_t('插件名称须由字母、数字、下划线或连字符组成，并以字母或下划线开头'), 400);
+        }
+        $path = $this->pluginRoot . '/' . $name;
+        $this->requireContainedPath($path . '.php', $this->pluginRoot);
+        return $this->requireContainedPath($path, $this->pluginRoot);
     }
 
     /**
@@ -123,19 +172,7 @@ class TeStore_Action extends Typecho_Widget
                                 $a = $tds->item($tdKey)->getElementsByTagName('a');
                                 $href = $a->item(0) ? $a->item(0)->getAttribute('href') : '';
                                 if ($tdKey == 3) {
-                                    // 获取 td 内部的 HTML 内容（作者栏）
-                                    $innerHTML = '';
-                                    $tdNode = $tds->item($tdKey);
-                                    foreach ($tdNode->childNodes as $child) {
-                                        if ($child->nodeType == XML_ELEMENT_NODE) {
-                                            // 元素节点：保留完整标签
-                                            $innerHTML .= $dom->saveHTML($child);
-                                        } else if ($child->nodeType == XML_TEXT_NODE) {
-                                            // 文本节点：直接使用文本内容
-                                            $innerHTML .= $child->nodeValue;
-                                        }
-                                    }
-                                    $href = $innerHTML;
+                                    $href = $this->getCellHtml($dom, $tds->item($tdKey));
                                 }
                                 $rowUrls[] = trim($href);
                             }
@@ -566,6 +603,16 @@ class TeStore_Action extends Typecho_Widget
         $this->user->pass('administrator');
 
         $plugin = $this->request->plugin;
+        if (!$this->isValidPluginName($plugin)) {
+            $result = array('status' => false, 'error' => _t('插件名称格式无效'));
+            if ($this->request->isAjax()) {
+                $this->response->throwJson(array('ok' => 0, 'msg' => $result['error']));
+            }
+            $this->widget('Widget_Notice')->set($result['error'], 'error');
+            $this->response->goBack();
+            return;
+        }
+        $pluginDir = $this->getPluginPath($plugin);
         if ($plugin === 'TeStore') {
             $this->prepareUpgrade();
             return;
@@ -586,8 +633,8 @@ class TeStore_Action extends Typecho_Widget
             //检测是否已启用, 已启用的插件按升级流程处理
             $activated = $this->getActivePlugins();
             $upgrading = !empty($activated) && in_array($plugin, $activated);
-            $tempDir = $this->pluginRoot . '/TeStore/.tmp';
-            $tempFile = $tempDir . '/' . $plugin . '.zip';
+            $tempDir = $this->requireContainedPath($this->pluginRoot . '/TeStore/.tmp', $this->pluginRoot);
+            $tempFile = $this->requireContainedPath($tempDir . '/' . $plugin . '.zip', $tempDir);
             if (is_dir($tempDir)) {
                 @$this->delTree($tempDir, true); //清理临时目录
             } else {
@@ -610,6 +657,25 @@ class TeStore_Action extends Typecho_Widget
                 $result['error'] = $invalidZip ? _t('压缩包校验错误') : _t('下载压缩包出错');
             } else {
                 //解压至临时目录
+                for ($index = 0; $index < $phpZip->numFiles; $index++) {
+                    $entry = str_replace('\\', '/', $phpZip->getNameIndex($index));
+                    $isSymlink = false;
+                    if (method_exists($phpZip, 'getExternalAttributesIndex')) {
+                        $opsys = 0;
+                        $attributes = 0;
+                        if ($phpZip->getExternalAttributesIndex($index, $opsys, $attributes)
+                            && defined('ZipArchive::OPSYS_UNIX')
+                            && $opsys === ZipArchive::OPSYS_UNIX
+                            && (($attributes >> 16) & 0170000) === 0120000) {
+                            $isSymlink = true;
+                        }
+                    }
+                    if ($isSymlink || preg_match('#(^/|^[A-Za-z]:|(^|/)\.\.(/|$))#', $entry)) {
+                        $phpZip->close();
+                        @unlink($tempFile);
+                        throw new Typecho_Widget_Exception(_t('压缩包包含越界路径'), 400);
+                    }
+                }
                 if (!$phpZip->extractTo($tempDir)) {
                     $error = error_get_last();
                     $result['error'] = $error['message'];
@@ -639,7 +705,7 @@ class TeStore_Action extends Typecho_Widget
 
                     //处理目录型插件
                     if ($trueDir) {
-                        $pluginDir = $this->pluginRoot . '/' . $plugin;
+                        $pluginDir = $this->getPluginPath($plugin);
                         //升级已启用插件: 存下原有设置并停用, 新版文件就位后在后续请求中启用
                         if ($upgrading) {
                             $this->deactivateForUpgrade($plugin);
@@ -650,8 +716,13 @@ class TeStore_Action extends Typecho_Widget
                         foreach ($tmpRoutes as $tmpRoute) {
                             //按文件路径创建目录
                             $fileDir = $parentDir == $tempDir ? $tempDir : $parentDir;
-                            $tarRoute = str_replace((strpos($tmpRoute, $trueDir) === 0 ? $trueDir : $fileDir),
-                                $pluginDir, $tmpRoute);
+                            $normalizedRoute = str_replace('\\', '/', $tmpRoute);
+                            $normalizedTrueDir = rtrim(str_replace('\\', '/', $trueDir), '/') . '/';
+                            $normalizedFileDir = rtrim(str_replace('\\', '/', $fileDir), '/') . '/';
+                            $relativePath = strpos($normalizedRoute, $normalizedTrueDir) === 0
+                                ? substr($normalizedRoute, strlen($normalizedTrueDir))
+                                : substr($normalizedRoute, strlen($normalizedFileDir));
+                            $tarRoute = $this->requireContainedPath($pluginDir . '/' . $relativePath, $this->pluginRoot);
                             $tarDir = dirname($tarRoute);
                             if (!is_dir($tarDir)) {
                                 $this->makedir($tarDir);
@@ -675,7 +746,8 @@ class TeStore_Action extends Typecho_Widget
                                     $this->deactivateForUpgrade($plugin);
                                 }
                                 //移动文件到根目录
-                                if (!rename($tmpRoute, $this->pluginRoot . '/' . $name)) {
+                                $targetFile = $this->requireContainedPath($this->pluginRoot . '/' . $name, $this->pluginRoot);
+                                if (!rename($tmpRoute, $targetFile)) {
                                     $result['error'] = _t('移动文件出错');
                                 } else {
                                     $result['status'] = true;
@@ -689,7 +761,8 @@ class TeStore_Action extends Typecho_Widget
                     @$this->delTree($tempDir, true);
                     //升级已启用插件: 原有设置留给启用新版后的写回步骤
                     if ($upgrading && $this->upgradeSettings !== null) {
-                        file_put_contents($tempDir . '/' . $plugin . '-settings.php', "<?php\nif (!defined('__TYPECHO_ROOT_DIR__')) exit;\nreturn " . var_export($this->upgradeSettings, true) . ";\n");
+                        $settingsFile = $this->requireContainedPath($tempDir . '/' . $plugin . '-settings.php', $tempDir);
+                        file_put_contents($settingsFile, "<?php\nif (!defined('__TYPECHO_ROOT_DIR__')) exit;\nreturn " . var_export($this->upgradeSettings, true) . ";\n");
                     }
                 }
             }
@@ -750,7 +823,11 @@ class TeStore_Action extends Typecho_Widget
             if (!in_array($name, $this->getActivePlugins())) {
                 throw new Exception(_t('新版 %s 启用未完成，请前往插件管理页手动启用并检查插件设置', $name));
             }
-            $file = $this->pluginRoot . '/TeStore/.tmp/' . $name . '-settings.php';
+            if (!$this->isValidPluginName($name)) {
+                throw new Typecho_Widget_Exception(_t('插件名称格式无效'), 400);
+            }
+            $tempDir = $this->pluginRoot . '/TeStore/.tmp';
+            $file = $this->requireContainedPath($tempDir . '/' . $name . '-settings.php', $tempDir);
             if (is_file($file)) {
                 $settings = $this->decodeSettings(include $file);
                 //原有设置覆盖同名的默认值, 新版新增的字段沿用默认值
@@ -814,6 +891,7 @@ class TeStore_Action extends Typecho_Widget
             'error' => _t('移除文件出错')
         );
 
+        $pluginDir = $this->getPluginPath($plugin);
         if ($this->getLocalInfos($plugin)) {
             $activated = $this->getActivePlugins();
             //已启用则自动禁用
@@ -821,7 +899,6 @@ class TeStore_Action extends Typecho_Widget
                 Helper::removePlugin($plugin);
             }
 
-            $pluginDir = $this->pluginRoot . '/' . $plugin;
             //清空目录型插件
             if (is_dir($pluginDir)) {
                 if (!@$this->delTree($pluginDir)) {
@@ -1045,6 +1122,46 @@ class TeStore_Action extends Typecho_Widget
         return $exactZip ? $exactZip : $fallbackZip;
     }
 
+    private function sanitizeUrl($url)
+    {
+        $url = trim((string)$url);
+        if (!preg_match('~\Ahttps?://~i', $url) || preg_match('/[\x00-\x20\x7f]/', $url)) {
+            return '';
+        }
+        return filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
+    }
+
+    private function sanitizeAuthorHtml($html)
+    {
+        if (trim($html) === '') {
+            return '';
+        }
+        $dom = new DOMDocument('1.0', 'utf-8');
+        @$dom->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET);
+        $body = $dom->getElementsByTagName('body')->item(0);
+        return $body ? $this->renderAuthorNodes($body) : '';
+    }
+
+    private function renderAuthorNodes($node)
+    {
+        $html = '';
+        foreach ($node->childNodes as $child) {
+            if ($child->nodeType === XML_TEXT_NODE) {
+                $html .= htmlspecialchars($child->nodeValue, ENT_QUOTES, 'UTF-8');
+            } elseif ($child->nodeType === XML_ELEMENT_NODE) {
+                $tag = strtolower($child->nodeName);
+                if (in_array($tag, array('script', 'style', 'iframe', 'object', 'template', 'svg', 'math'))) {
+                    continue;
+                }
+                $text = $this->renderAuthorNodes($child);
+                $href = $tag === 'a' ? $this->sanitizeUrl($child->getAttribute('href')) : '';
+                $html .= $href ? '<a href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8')
+                    . '" target="_blank" rel="external noopener noreferrer">' . $text . '</a>' : $text;
+            }
+        }
+        return $html;
+    }
+
     /**
      * 获取单元格内HTML内容
      *
@@ -1060,10 +1177,10 @@ class TeStore_Action extends Typecho_Widget
             if ($child->nodeType == XML_ELEMENT_NODE) {
                 $innerHTML .= $dom->saveHTML($child);
             } else if ($child->nodeType == XML_TEXT_NODE) {
-                $innerHTML .= $child->nodeValue;
+                $innerHTML .= htmlspecialchars($child->nodeValue, ENT_QUOTES, 'UTF-8');
             }
         }
-        return trim($innerHTML);
+        return $this->sanitizeAuthorHtml(trim($innerHTML));
     }
 
     /**
