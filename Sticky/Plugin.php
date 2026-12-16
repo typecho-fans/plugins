@@ -80,7 +80,8 @@ class Sticky_Plugin implements Typecho_Plugin_Interface
      */
     public static function pushSticky($archive, $select)
     {
-        $config = Typecho_Widget::widget('Widget_Options')->plugin('Sticky');
+        $options = Typecho_Widget::widget('Widget_Options');
+        $config = $options->plugin('Sticky');
         $sticky_cids = $config->sticky_cids ? explode(',', strtr($config->sticky_cids, ' ', ',')) : '';
         if (!$sticky_cids) return;
 
@@ -93,7 +94,7 @@ class Sticky_Plugin implements Typecho_Plugin_Interface
               ->where('table.contents.type = ?', 'post')
               ->where('table.contents.status = ?', 'publish')
               ->where("table.contents.password IS NULL OR table.contents.password = ''")
-              ->where('table.contents.created < ?', $archive->options->time))) {
+              ->where('table.contents.created < ?', $options->time))) {
               if ($paded == 1) {                               // 首頁 page.1 才會有置頂文章
                 $sticky_post['title'] = $sticky_post['title'] . $config->sticky_html;
                 $archive->push($sticky_post);                  // 選取置頂的文章先壓入
