@@ -3,6 +3,7 @@
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
 if (!isset($_GET['type']) || !isset($_GET['id'])) {
+    \Typecho\Response::getInstance()->setStatus(400);
     echo '参数错误';
     exit;
 }
@@ -12,16 +13,26 @@ $type = $_GET['type'];
 $id = $_GET['id'];
 
 // server白名单与id字母数字校验，避免缓存路径拼接出现穿越
-if (!in_array($server, ['netease', 'tencent', 'xiami', 'kugou', 'baidu', 'kuwo']) || !ctype_alnum($id)) {
-    http_response_code(400);
+if (
+    !is_string($server)
+    || !is_string($type)
+    || !is_string($id)
+    || !in_array($server, ['netease', 'tencent', 'xiami', 'kugou', 'baidu', 'kuwo'], true)
+    || !ctype_alnum($id)
+) {
+    \Typecho\Response::getInstance()->setStatus(400);
     exit;
 }
 
 if (AUTH) {
     $auth = isset($_GET['auth']) ? $_GET['auth'] : '';
-    if (in_array($type, ['url', 'pic', 'lrc'])) {
-        if ($auth == '' || $auth != auth($server . $type . $id)) {
-            http_response_code(403);
+    if (in_array($type, ['url', 'pic', 'lrc'], true)) {
+        if (
+            !is_string($auth)
+            || $auth === ''
+            || !hash_equals(auth($server . $type . $id), $auth)
+        ) {
+            \Typecho\Response::getInstance()->setStatus(403);
             exit;
         }
     }

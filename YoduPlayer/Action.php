@@ -1,5 +1,6 @@
 <?php
 use Typecho\widget;
+if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 class YoduPlayer_Action extends Typecho_Widget implements Widget_Interface_Do {
      public function execute() {
         //Do
@@ -21,7 +22,7 @@ define('APCU_CACHE', false);
 // 设置AUTH密钥-更改'meting-secret'
 define('AUTH', true);
 define('AUTH_SECRET', Helper::options()->Plugin('YoduPlayer')->auth);
-include('jx.php');
+include __DIR__ . '/jx.php';
     }
 }
 
