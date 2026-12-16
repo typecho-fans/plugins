@@ -138,7 +138,7 @@
 [SplitArchivePage](SplitArchivePage) | Typecho文章应用分页效果 | 0.1.7 | [Noisky](https://github.com/noisky) & [gouki](https://neatstudio.com) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/SplitArchivePage.zip)
 [Spoiler](Spoiler) | 剧透/敏感内容遮罩 | 1.0.0 | [Ect07](https://ect.fyi/) | [NewVer](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/Spoiler.zip)
 [Stat](Stat) | 文章浏览数排行(支持附件) | 1.0.4 | [羽中](https://github.com/jzwalk), [Jozhn](https://github.com/jozhn), [Hanny](http://www.imhan.com) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/Stat.zip)
-[Sticky](Sticky) | Typecho首页/分类文章置顶 | 1.0.1 | [Ryan](https://github.com/benzBrake), Willin Kan | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/Sticky.zip)
+[Sticky](Sticky) | Typecho首页/分类文章置顶 | 1.0.2 | [Ryan](https://github.com/benzBrake), Willin Kan | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/Sticky.zip)
 [Subscriber](Subscriber) | 指定文章/内容登录会员可见 | 1.0.0beta | [羽中](https://github.com/jzwalk) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/Subscriber.zip)
 [SyncPost](SyncPost) | 新浪腾讯微博豆瓣更新推送 | 1.0.0 | [冰剑](https://github.com/binjoo) | [N/A](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/SyncPost.zip)
 [TEReplace](TEReplace) | SQL替换指定内容标题字段 | 1.3.0 | [泽泽](https://github.com/jrotty) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/TEReplace.zip)
