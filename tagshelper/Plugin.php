@@ -38,8 +38,12 @@ Typecho_Plugin::factory('admin/write-post.php')->bottom = array('tagshelper_Plug
 <script> $(document).ready(function(){
     $('#tags').after(<?php echo json_encode($html, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>);
     $(document).on('click', '.tagshelper a', function(){
-        var tag = $(this).attr('data-tag');
-        $('#tags').tokenInput('add', {id: tag, tags: tag});
+        var tag = $(this).attr('data-tag') || '';
+        var safeTag = tag.replace(/[<>]/g, '');
+        if (!safeTag) {
+            return;
+        }
+        $('#tags').tokenInput('add', {id: safeTag, tags: safeTag});
     });
   });</script>
 <?php
