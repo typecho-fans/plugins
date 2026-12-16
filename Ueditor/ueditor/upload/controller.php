@@ -2,19 +2,35 @@
 date_default_timezone_set("Asia/chongqing");
 error_reporting(E_ERROR);
 header("Content-Type: text/html; charset=utf-8");
-$rootDir = strstr( dirname(__FILE__), 'usr', TRUE );
-require_once $rootDir . 'config.inc.php';
-require_once $rootDir . 'var/Typecho/Common.php';
-require_once $rootDir . 'var/Typecho/Request.php';
-require_once $rootDir . 'var/Widget/Upload.php';
 
-$CONFIG = json_decode(preg_replace("/\/\*[\s\S]+?\*\//", "", file_get_contents("config.json")), true);
+if (!defined('__TYPECHO_ROOT_DIR__')) {
+    $rootDir = dirname(__FILE__);
+    while (!is_file($rootDir . '/config.inc.php')) {
+        $parentDir = dirname($rootDir);
+        if ($parentDir === $rootDir) {
+            exit;
+        }
+        $rootDir = $parentDir;
+    }
+    require_once $rootDir . '/config.inc.php';
+}
+
+require_once __TYPECHO_ROOT_DIR__ . '/var/Typecho/Common.php';
+require_once __TYPECHO_ROOT_DIR__ . '/var/Typecho/Request.php';
+require_once __TYPECHO_ROOT_DIR__ . '/var/Widget/Upload.php';
+
+Typecho_Widget::widget('Widget_Init');
+Typecho_Widget::widget('Widget_User')->pass('contributor');
+Helper::security()->protect();
+
+$CONFIG = json_decode(preg_replace("/\/\*[\s\S]+?\*\//", "", file_get_contents(__DIR__ . '/config.json')), true);
+$uploadDir = defined('__TYPECHO_UPLOAD_DIR__') ? __TYPECHO_UPLOAD_DIR__ : Widget_Upload::UPLOAD_DIR;
+$uploadDir = '/' . trim($uploadDir, '/');
 $CONFIG['imagePathFormat'] = $CONFIG['scrawlPathFormat'] = $CONFIG['snapscreenPathFormat'] = 
 $CONFIG['catcherPathFormat'] = $CONFIG['videoPathFormat'] = $CONFIG['filePathFormat'] = 
-$CONFIG['imageManagerListPath'] = $CONFIG['fileManagerListPath']
-Typecho_Request::getInstance()->getUrlPrefix() . Widget_Upload::UPLOAD_DIR;
+$CONFIG['imageManagerListPath'] = $CONFIG['fileManagerListPath'] = $uploadDir;
 
-$action = $_GET['action'];
+$action = isset($_GET['action']) ? $_GET['action'] : '';
 
 switch ($action) {
     case 'config':
@@ -29,21 +45,21 @@ switch ($action) {
     case 'uploadvideo':
     /* 上传文件 */
     case 'uploadfile':
-        $result = include("action_upload.php");
+        $result = include(__DIR__ . '/action_upload.php');
         break;
 
     /* 列出图片 */
     case 'listimage':
-        $result = include("action_list.php");
+        $result = include(__DIR__ . '/action_list.php');
         break;
     /* 列出文件 */
     case 'listfile':
-        $result = include("action_list.php");
+        $result = include(__DIR__ . '/action_list.php');
         break;
 
     /* 抓取远程文件 */
     case 'catchimage':
-        $result = include("action_crawler.php");
+        $result = include(__DIR__ . '/action_crawler.php');
         break;
 
     default:

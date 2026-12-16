@@ -1,4 +1,5 @@
 <?php
+if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
 $fileInfo = Widget_Upload::uploadHandle($_FILES['upfile']);
 

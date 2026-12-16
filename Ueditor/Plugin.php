@@ -135,6 +135,8 @@ class Ueditor_Plugin implements Typecho_Plugin_Interface
         $options = Helper::options();
         $plugin_options = $options->plugin('Ueditor');
         $pluginRoot = Typecho_Common::url('Ueditor/ueditor', $options->pluginUrl);
+        $serverUrl = Helper::security()->getTokenUrl($pluginRoot . '/upload/controller.php');
+        $serverUrlJson = json_encode($serverUrl, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
         $isEdit = isset($_GET['cid']) && $_GET['cid'] > 0 ? 'false' : 'true';
         
@@ -143,6 +145,8 @@ class Ueditor_Plugin implements Typecho_Plugin_Interface
         <script type="text/javascript" charset="utf-8" src="{$pluginRoot}/ueditor.config.js"></script>
         <script type="text/javascript" charset="utf-8" src="{$pluginRoot}/ueditor.all.min.js"> </script>
         <script type="text/javascript">
+        window.UEDITOR_CONFIG = window.UEDITOR_CONFIG || {};
+        window.UEDITOR_CONFIG.serverUrl = {$serverUrlJson};
         var ue = UE.getEditor('text');
 
         window.onbeforeunload = function(event){
