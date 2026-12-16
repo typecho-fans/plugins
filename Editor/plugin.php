@@ -34,9 +34,12 @@ class Editor_Plugin implements Typecho_Plugin_Interface
     	$options = Helper::options();
         $jsUrl = Typecho_Common::url('Editor/editor.js', $options->pluginUrl);
         $cssUrl = Typecho_Common::url('Editor/editor.css', $options->pluginUrl);
+        $markedUrl = Typecho_Common::url('Editor/lib/marked.umd.js', $options->pluginUrl);
+        $purifyUrl = Typecho_Common::url('Editor/lib/purify.min.js', $options->pluginUrl);
     	?>
     	<link rel="stylesheet" href="<?php echo $cssUrl; ?>" />
-    	<script type="text/javascript" src="http://lab.lepture.com/editor/marked.js"></script>
+    	<script type="text/javascript" src="<?php echo $markedUrl; ?>"></script>
+    	<script type="text/javascript" src="<?php echo $purifyUrl; ?>"></script>
 		<script type="text/javascript" src="<?php echo $jsUrl; ?>"></script>
 		<script>var editor = new Editor();editor.render();</script>
     	<?php
