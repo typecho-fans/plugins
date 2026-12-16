@@ -165,7 +165,7 @@
 [XiaMiPlayer](XiaMiPlayer) | 虾米音乐jPlayer极简播放器 | 3.1.4 | [公子](https://github.com/lizheming) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/XiaMiPlayer.zip)
 [YetAnotherLike](YetAnotherLike) | 支持登录用户或IP识别的文章点赞 | 1.0.0 | [Ect07](https://ect.fyi/) | [NewVer](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/YetAnotherLike.zip)
 [YoduBGM](YoduBGM) | 迷你按钮型BGM音乐播放器 | 1.7.0 | [Jrotty](https://github.com/jrotty) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/YoduBGM.zip)
-[YoduPlayer](YoduPlayer) | 悬浮式音乐播放器(支持Pjax) | 2.4.6 | [Jrotty](https://github.com/jrotty) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/YoduPlayer.zip)
+[YoduPlayer](YoduPlayer) | 悬浮式音乐播放器(支持Pjax) | 2.4.7 | [Jrotty](https://github.com/jrotty) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/YoduPlayer.zip)
 [Zan](Zan) | 自定义字段输出文章点赞数 | 1.0.0 | [冰剑](https://github.com/binjoo) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/Zan.zip)
 [alexarank](alexarank) | 在主题模板中输出网站排名(原Alexa,现NetAPI Top 1M) | 1.1 | [Jrotty](https://github.com/jrotty) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/alexarank.zip)
 [changyandandian](changyandandian) | 搜狐畅言单点登录 | 1.0.0 | [泽泽社长](https://github.com/jrotty) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/changyandandian.zip)

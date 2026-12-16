@@ -1,5 +1,7 @@
 <?php
 
+if (!defined('__TYPECHO_ROOT_DIR__')) exit;
+
 if (!isset($_GET['type']) || !isset($_GET['id'])) {
     echo '参数错误';
     exit;
@@ -8,6 +10,12 @@ if (!isset($_GET['type']) || !isset($_GET['id'])) {
 $server = isset($_GET['server']) ? $_GET['server'] : 'netease';
 $type = $_GET['type'];
 $id = $_GET['id'];
+
+// server白名单与id字母数字校验，避免缓存路径拼接出现穿越
+if (!in_array($server, ['netease', 'tencent', 'xiami', 'kugou', 'baidu', 'kuwo']) || !ctype_alnum($id)) {
+    http_response_code(400);
+    exit;
+}
 
 if (AUTH) {
     $auth = isset($_GET['auth']) ? $_GET['auth'] : '';
