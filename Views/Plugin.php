@@ -124,11 +124,12 @@ class Views_Plugin implements Typecho_Plugin_Interface
                  );
 
         if ($posts) {
+            $contents = Typecho_Widget::widget('Widget_Abstract_Contents');
             foreach ($posts as $post) {
-                $result = Typecho_Widget::widget('Widget_Abstract_Contents')->push($post);
+                $result = $contents->push($post);
                 $post_views = number_format($result['views']);
-                $post_title = htmlspecialchars($result['title'], ENT_QUOTES);
-                $permalink = htmlspecialchars($result['permalink'], ENT_QUOTES);
+                $post_title = htmlspecialchars((string) $result['title'], ENT_QUOTES);
+                $permalink = htmlspecialchars((string) $contents->permalink, ENT_QUOTES);
                 echo "<li><a href='$permalink' title='$post_title'>$post_title</a><span style='font-size:70%'>$before $post_views $after</span></li>\n";
             }
 
