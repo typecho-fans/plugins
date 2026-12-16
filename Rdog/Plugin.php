@@ -169,15 +169,21 @@ public static function fabu($con,$obj) {
       $rows = $db->fetchAll($db->select('mid')->from('table.metas')
         ->where('type = ?', 'category')
         ->where('mid IN ?', $categories));
-      $categories = array();
+      $valid = array();
       foreach ($rows as $row) {
-        $categories[] = (int) $row['mid'];
+        $valid[(int) $row['mid']] = true;
       }
+      $categories = array_values(array_filter($categories, function ($mid) use ($valid) {
+        return isset($valid[$mid]);
+      }));
     }
 
     /*省略分类时核心会回退到默认分类*/
     if (empty($categories)) {
       $categories = array((int) $options->defaultCategory);
+    }
+    if (array_key_exists('category', $con)) {
+      $con['category'] = $categories;
     }
 
     /*求插件设置的分类id数据与用户勾选的分类数据交集*/
