@@ -24,20 +24,23 @@ Typecho_Plugin::factory('admin/write-post.php')->bottom = array('tagshelper_Plug
 
     public static function tagslist()
     {
+        Typecho_Widget::widget('Widget_Metas_Tag_Cloud', 'sort=count&desc=1&limit=200')->to($tags);
+        $items = '';
+        while ($tags->next()) {
+            $name = htmlspecialchars($tags->name, ENT_QUOTES, 'UTF-8');
+            $items .= '<a href="javascript:void(0);" data-tag="' . $name . '">' . $name . '</a>';
+        }
+        $html = '<div style="margin-top: 35px;" class="tagshelper"><ul style="list-style: none;border: 1px solid #D9D9D6;padding: 6px 12px; max-height: 240px;overflow: auto;background-color: #FFF;border-radius: 2px;">' . $items . '</ul></div>';
 
-      
 ?><style>.tagshelper a{cursor: pointer; padding: 0px 6px; margin: 2px 0;display: inline-block;border-radius: 2px;text-decoration: none;}
 .tagshelper a:hover{background: #ccc;color: #fff;}
 </style>
 <script> $(document).ready(function(){
-    $('#tags').after('<div style="margin-top: 35px;" class="tagshelper"><ul style="list-style: none;border: 1px solid #D9D9D6;padding: 6px 12px; max-height: 240px;overflow: auto;background-color: #FFF;border-radius: 2px;"><?php
-$i=0;
-Typecho_Widget::widget('Widget_Metas_Tag_Cloud', 'sort=count&desc=1&limit=200')->to($tags);
-while ($tags->next()) {
-echo "<a id=".$i." onclick=\"$(\'#tags\').tokenInput(\'add\', {id: \'".$tags->name."\', tags: \'".$tags->name."\'});\">".$tags->name."</a>";
-$i++;
-}
-?></ul></div>');
+    $('#tags').after(<?php echo json_encode($html, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>);
+    $(document).on('click', '.tagshelper a', function(){
+        var tag = $(this).attr('data-tag');
+        $('#tags').tokenInput('add', {id: tag, tags: tag});
+    });
   });</script>
 <?php
 
