@@ -153,7 +153,7 @@
         "name": "Views",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Views.zip",
-        "downloads": 502
+        "downloads": 504
     },
     {
         "name": "Update",
@@ -270,16 +270,16 @@
         "downloads": 352
     },
     {
+        "name": "TinyMCE",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TinyMCE.zip",
+        "downloads": 331
+    },
+    {
         "name": "UpyunFile",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/UpyunFile.zip",
         "downloads": 331
-    },
-    {
-        "name": "TinyMCE",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TinyMCE.zip",
-        "downloads": 330
     },
     {
         "name": "DbManager",
@@ -576,6 +576,12 @@
         "downloads": 177
     },
     {
+        "name": "Sticky",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sticky.zip",
+        "downloads": 177
+    },
+    {
         "name": "FlashMp3Player",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/FlashMp3Player.zip",
@@ -585,12 +591,6 @@
         "name": "LoginDesigner",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/LoginDesigner.zip",
-        "downloads": 176
-    },
-    {
-        "name": "Sticky",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sticky.zip",
         "downloads": 176
     },
     {
@@ -1062,16 +1062,16 @@
         "downloads": 108
     },
     {
+        "name": "CommentTracks",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentTracks.zip",
+        "downloads": 107
+    },
+    {
         "name": "HelloChangYan",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/HelloChangYan.zip",
         "downloads": 107
-    },
-    {
-        "name": "CommentTracks",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentTracks.zip",
-        "downloads": 106
     },
     {
         "name": "BufannaoWap",
@@ -1080,15 +1080,15 @@
         "downloads": 105
     },
     {
-        "name": "gotop",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/gotop.zip",
-        "downloads": 104
-    },
-    {
         "name": "YoduPlayer",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/YoduPlayer.zip",
+        "downloads": 105
+    },
+    {
+        "name": "gotop",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/gotop.zip",
         "downloads": 104
     },
     {
@@ -1113,18 +1113,18 @@
         "name": "QiniuFile",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/QiniuFile.zip",
+        "downloads": 99
+    },
+    {
+        "name": "JWPlayer",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/JWPlayer.zip",
         "downloads": 98
     },
     {
         "name": "CommentNotifier",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentNotifier.zip",
-        "downloads": 97
-    },
-    {
-        "name": "JWPlayer",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/JWPlayer.zip",
         "downloads": 97
     },
     {
@@ -1170,6 +1170,12 @@
         "downloads": 88
     },
     {
+        "name": "CommentToMail",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentToMail.zip",
+        "downloads": 88
+    },
+    {
         "name": "MyPlayer",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/MyPlayer.zip",
@@ -1203,12 +1209,6 @@
         "name": "At",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/At.zip",
-        "downloads": 84
-    },
-    {
-        "name": "CommentToMail",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentToMail.zip",
         "downloads": 84
     },
     {
@@ -1464,16 +1464,16 @@
         "downloads": 63
     },
     {
+        "name": "SyncPost",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/SyncPost.zip",
+        "downloads": 63
+    },
+    {
         "name": "reCAPTCHAv3",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/reCAPTCHAv3.zip",
         "downloads": 63
-    },
-    {
-        "name": "SyncPost",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/SyncPost.zip",
-        "downloads": 62
     },
     {
         "name": "Sinauth",
@@ -1521,7 +1521,7 @@
         "name": "EditorMD",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/EditorMD.zip",
-        "downloads": 45
+        "downloads": 46
     },
     {
         "name": "Watermark",
