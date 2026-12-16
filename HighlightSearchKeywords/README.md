@@ -40,6 +40,7 @@ HighlightSearchKeywords v0.1.4 - 社区维护版
 
  * v0.1.4 (26-12-16 [@benzBrake](https://github.com/benzBrake))
    * 关键字来源参数改用JSON编码安全输出，消除反射型XSS隐患。
+   * 补充非法UTF-8载荷处理、字符串参数校验与Typecho 1.3搜索链接兼容。
  * v0.1.3 (20-07-12 [@jzwalk](https://github.com/jzwalk))
    * 修正内部搜索无效问题，恢复自带样式。
  * v0.1.2 (不详 [@gouki](https://neatstudio.com))
