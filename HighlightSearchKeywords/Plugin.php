@@ -5,10 +5,11 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  * 高亮页面中的搜索关键字 【<a href="https://github.com/typecho-fans/plugins" target="_blank">TF</a>社区维护版】
  *
  * @package HighlightSearchKeywords
- * @author 羽中, gouki
- * @version 0.1.3
+ * @author 羽中, gouki, benzBrake
+ * @version 0.1.4
  * @link https://github.com/typecho-fans/plugins/tree/master/HighlightSearchKeywords
  *
+ * 0.1.4 修复highlight参数与Referer关键字注入页面的XSS隐患
  * 0.1.3 修正内部搜索无效问题，恢复自带样式
  *
  * 更新日志：
@@ -72,7 +73,7 @@ class HighlightSearchKeywords_Plugin implements Typecho_Plugin_Interface
     {
         $referer = self::getHttpReferer();
         echo "<style type=\"text/css\">.searchword { background-color: yellow; }</style>";
-        echo "<script>var httpd_referer='{$referer}';</script>";
+        echo "<script>var httpd_referer=", json_encode($referer, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE), ";</script>";
     }
 
     /**
@@ -95,22 +96,22 @@ class HighlightSearchKeywords_Plugin implements Typecho_Plugin_Interface
      */
     private static function getHttpReferer()
     {
-        if(isset($_GET['highlight'])){
+        if(isset($_GET['highlight']) && is_string($_GET['highlight'])){
             return urldecode(trim($_GET['highlight']));
         }
         $request = Typecho_Request::getInstance();
         if( $referer = $request->getReferer() ){
-            parse_str( parse_url( $referer , PHP_URL_QUERY  ) , $query);
-            if(isSet( $query['q'] ) ){
+            parse_str( (string) parse_url( $referer , PHP_URL_QUERY  ) , $query);
+            if( isset($query['q']) && is_string($query['q']) ){
                 return $query['q'];
-            }else if ( isSet( $query['p'] ) ){
+            }else if ( isset($query['p']) && is_string($query['p']) ){
                 return $query['p'];
-            }else if ( isSet( $query['wd'] ) ){//baidu
+            }else if ( isset($query['wd']) && is_string($query['wd']) ){//baidu
                 if(!$query['wd']){
                     return '';
                 }
                 return iconv( 'gb2312', 'utf-8', urldecode( $query['wd'] ) );   //百度过来是gb2312，要转成utf-8
-                //return urlencode(iconv( 'gb2312', 'utf-8', urldecode( $query['wd'] ) ));
+                //return urlencode(iconv('gb2312', 'utf-8', urldecode($query['wd'])));
             }
         }
         if(preg_match('|/search/(.*?)/|i', urldecode($request->getPathInfo()) , $result)){
@@ -124,7 +125,17 @@ class HighlightSearchKeywords_Plugin implements Typecho_Plugin_Interface
         if ($widget instanceof Widget_Archive && Typecho_Router::$current == 'search') {
             if($highlight = self::getHttpReferer()){
                 $_GET['highlight'] = $highlight;
-                $text['permalink'] .= "?". http_build_query($_GET);
+                if (is_array($text)) {
+                    $permalink = isset($text['permalink']) && is_string($text['permalink']) ? $text['permalink'] : '';
+                    if ($permalink === '' && !empty($text['type']) && is_string($text['type'])) {
+                        $permalink = Typecho_Common::url(Typecho_Router::url($text['type'], $text), Helper::options()->index);
+                    }
+                    if ($permalink !== '') {
+                        $permalink .= '?' . http_build_query($_GET);
+                        $text['permalink'] = $permalink;
+                        $text['#permalink'] = $permalink;
+                    }
+                }
             }
         }
         return $text;

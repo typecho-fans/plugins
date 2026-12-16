@@ -7104,13 +7104,32 @@ function Editor(options) {
 Editor.toolbar = toolbar;
 
 /**
+ * Escape HTML for safe preview fallback.
+ */
+function escapeMarkdownHtml(text) {
+  return String(text == null ? '' : text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
  * Default markdown render.
  */
 Editor.markdown = function(text) {
-  if (window.marked) {
+  var html;
+  if (window.marked && typeof window.marked.parse === 'function') {
     // use marked as markdown parser
-    return marked(text);
+    html = window.marked.parse(text);
+  } else {
+    return escapeMarkdownHtml(text);
   }
+  if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+    return window.DOMPurify.sanitize(html);
+  }
+  return escapeMarkdownHtml(html);
 };
 
 /**

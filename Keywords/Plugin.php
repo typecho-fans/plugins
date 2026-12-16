@@ -5,7 +5,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  * 
  * @package Keywords
  * @author 羽中
- * @version 1.0.9
+ * @version 1.1.0
  * @dependence 13.12.12-*
  * @link http://www.yzmb.me/archives/net/keywords-for-typecho
  */
@@ -117,10 +117,13 @@ class Keywords_Plugin implements Typecho_Plugin_Interface
 					 	 $open = false!==stripos($set,'b') ? '_self' : $open;
 					 }
 
-					$content = false!==strpos($content,$txt)
-						//正则排除参数和链接
-						? preg_replace('/(?!<[^>]*)'.$txt.'(?![^<]*(>|<\/[a|sc]))/s'
-					,'<a href="'.$link.'"'.$rel. 'target="'.$open.'" title="'.$txt.'">'.$txt.'</a>',$content,$settings->limits) : $content;
+						$pattern = '/(?!<[^>]*)'.preg_quote($txt,'/').'(?![^<]*(>|<\/[a|sc]))/s';
+						$replacement = '<a href="'.$link.'"'.$rel. 'target="'.$open.'" title="'.$txt.'">'.$txt.'</a>';
+						$content = false!==strpos($content,$txt)
+							//正则排除参数和链接(转义特殊字符)
+							? preg_replace_callback($pattern, function () use ($replacement) {
+								return $replacement;
+							}, $content, (int) $settings->limits) : $content;
 				}
 			}
 		}

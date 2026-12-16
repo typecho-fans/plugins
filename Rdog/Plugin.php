@@ -134,36 +134,77 @@ public static function zhucewan($obj) {
   
   
 public static function fabu($con,$obj) {
-  /*插件用户设置是否勾选*/    
-if (!empty(Typecho_Widget::widget('Widget_Options')->plugin('Rdog')->tuozhan) && in_array('contributor-nb',  Typecho_Widget::widget('Widget_Options')->plugin('Rdog')->tuozhan)){
- /*获取插件设置的分类id*/      
-$tcat = Typecho_Widget::widget('Widget_Options')->plugin('Rdog')->tcat;
-/*转成数组*/
-$t=explode(",",$tcat);
+  /*插件用户设置是否勾选*/
+  $options = Typecho_Widget::widget('Widget_Options');
+  $tuozhan = $options->plugin('Rdog')->tuozhan;
+  if (!empty($tuozhan) && in_array('contributor-nb', $tuozhan)){
+    /*特例分类转为正整数数组*/
+    $t = array();
+    foreach (explode(',', (string) $options->plugin('Rdog')->tcat) as $mid) {
+      $mid = (int) trim($mid);
+      if ($mid > 0) {
+        $t[] = $mid;
+      }
+    }
 
+    /*提交分类转为正整数并校验归属分类表*/
+    $categories = array();
+    $submitted = isset($con['category']) ? $con['category'] : array();
+    if (is_scalar($submitted)) {
+      $submitted = array($submitted);
+    }
+    if (is_array($submitted)) {
+      foreach ($submitted as $category) {
+        if (is_scalar($category)) {
+          $mid = (int) trim((string) $category);
+          if ($mid > 0) {
+            $categories[] = $mid;
+          }
+        }
+      }
+    }
+    $categories = array_values(array_unique($categories));
+    if (!empty($categories)) {
+      $db = Typecho_Db::get();
+      $rows = $db->fetchAll($db->select('mid')->from('table.metas')
+        ->where('type = ?', 'category')
+        ->where('mid IN ?', $categories));
+      $valid = array();
+      foreach ($rows as $row) {
+        $valid[(int) $row['mid']] = true;
+      }
+      $categories = array_values(array_filter($categories, function ($mid) use ($valid) {
+        return isset($valid[$mid]);
+      }));
+    }
 
-/*求插件设置的分类id数据与用户勾选的分类数据交集*/
-$result=array_intersect($t,$con['category']);
+    /*省略分类时核心会回退到默认分类*/
+    if (empty($categories)) {
+      $categories = array((int) $options->defaultCategory);
+    }
+    if (array_key_exists('category', $con)) {
+      $con['category'] = $categories;
+    }
 
-/*不存在交集*/
-if(count($result)==0){
-  /*如果用户是贡献者临时给予编辑权限，并且非特例分类*/
-if($obj->author->group=='contributor'||$obj->user->group=='contributor'){
-  $obj->user->group='editor';
+    /*求插件设置的分类id数据与用户勾选的分类数据交集*/
+    $result=array_intersect($t,$categories);
+
+    /*交集为空*/
+    if(count($result)==0){
+      /*如果用户是贡献者临时给予编辑权限，并且非特例分类*/
+      if($obj->author->group=='contributor'||$obj->user->group=='contributor'){
+        $obj->user->group='editor';
+      }
+    }
   }
-}
-}
 
-return $con;
+  return $con;
 }
   
   
  public static function fabuwan($con,$obj) {
            /** 跳转验证后地址 */
 if (NULL != $obj->request->referer) {
-            /** 发送ping */
-            $trackback = array_unique(preg_split("/(\r|\n|\r\n)/", trim($obj->request->trackback)));
-            $obj->widget('Widget_Service')->sendPing($obj->cid, $trackback);
             /** 设置提示信息 */
             $obj->widget('Widget_Notice')->set('post' == $obj->type ?
             _t('文章 "<a href="%s">%s</a>" 已经发布', $obj->permalink, $obj->title) :

@@ -115,10 +115,16 @@ $rooturl=Helper::options()->rootUrl;if (Helper::options()->rewrite==0){$rooturl=
     public static function listTables()
     {
         $db = Typecho_Db::get();
-        $rows = $db->fetchAll($db->query("SHOW TABLES"));
+        $adapter = strtolower($db->getAdapterName());
+        if (strpos($adapter, 'sqlite') !== false) {
+            $rows = $db->fetchAll($db->query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"));
+        } else {
+            $rows = $db->fetchAll($db->query("SHOW TABLES"));
+        }
         $tables = [];
         foreach ($rows as $row) {
-            $tables[array_values($row)[0]] = array_values($row)[0];
+            $name = array_values($row)[0];
+            $tables[$name] = $name;
         }
         return $tables;
     }
