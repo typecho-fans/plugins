@@ -79,8 +79,8 @@ class BackToTop_Plugin implements Typecho_Plugin_Interface
      * @return unknown
      */
     public static function footer() {
-		 srand( microtime() * 1000000 );
-		 $num = rand( 1, 3 );
+		 mt_srand((int) (microtime(true) * 1000000));
+		 $num = mt_rand( 1, 3 );
 		  
 		 switch( $num )
 		 {
