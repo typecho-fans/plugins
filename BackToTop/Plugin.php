@@ -4,7 +4,7 @@
  *
  * @package BackToTop
  * @author 夏目贵志
- * @version 1.0
+ * @version 1.1
  * @link https://xiamuyourenzhang.cn/
  */
 
@@ -42,8 +42,7 @@ class BackToTop_Plugin implements Typecho_Plugin_Interface
      * @return void
      */
     public static function config(Typecho_Widget_Helper_Form $form) {
-        $jquery = new Typecho_Widget_Helper_Form_Element_Checkbox('jquery', array('jquery' => '禁止加载jQuery'), null, _t('Js设置'), _t('插件需要加载jQuery，如果主题模板已经引用加载JQuery，则可以勾选。'));
-        $form->addInput($jquery);
+
     }
     
 
@@ -92,21 +91,18 @@ class BackToTop_Plugin implements Typecho_Plugin_Interface
 		 case 3: $image_file = "reimu.png";
 			 break;
 		 }		
-        $Options = Helper::options()->plugin('BackToTop');
-        $Path = Helper::options()->pluginUrl . '/BackToTop/';	
-        echo '<img id="BackToTop" src="' . $Path . 'images/'.$image_file.'" title="返回顶部~">';
-        if (!$Options->jquery || !in_array('jquery', $Options->jquery)) {
-            echo '<script type="text/javascript" src="https://cdn.bootcss.com/jquery/3.3.1/jquery.min.js"></script>';
-        }
-        echo '	
+        $Path = Helper::options()->pluginUrl . '/BackToTop/';
+        echo '<img id="BackToTop" src="' . $Path . 'images/' . $image_file . '" title="返回顶部~">';
+        echo '
 		<script type="text/javascript">
-		$(function(){
-		  $("#BackToTop").click(function() {
-			  $("html,body").animate({scrollTop:0}, 500);
-		  }); 
-		 })
-
-		</script>	
+		document.getElementById("BackToTop").addEventListener("click", function () {
+			if ("scrollBehavior" in document.documentElement.style) {
+				window.scrollTo({ top: 0, behavior: "smooth" });
+			} else {
+				window.scrollTo(0, 0);
+			}
+		});
+		</script>
 		';
     }
 }

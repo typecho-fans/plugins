@@ -58,7 +58,7 @@
 [AutoSlug](AutoSlug) | 文章缩略名用翻译API生成 | 2.1.1 | [ShingChi](https://github.com/shingchi) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AutoSlug.zip)
 [AutoTags](AutoTags) | 文章内容解析自动生成标签 | 1.0.0 | [DT27](https://github.com/DT27) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/AutoTags.zip)
 [Avatars](Avatars) | 评论头像墙排行(支持缓存) | 1.2.5 | [羽中](https://github.com/jzwalk) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/Avatars.zip)
-[BackToTop](BackToTop) | 三款萌娘点击返回顶部按钮 | 1.0 | [夏目贵志](https://github.com/xiamuguizhi) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/BackToTop.zip)
+[BackToTop](BackToTop) | 三款萌娘点击返回顶部按钮 | 1.1 | [夏目贵志](https://github.com/xiamuguizhi) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/BackToTop.zip)
 [CSDN](CSDN) | 将CSDN博文迁移至Typecho | 1.0.0 | [MDY](https://github.com/ddddyyyy) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/CSDN.zip)
 [CatClaw](CatClaw) | 影视[二号](https://blog.zezeshe.com/archives/typecho-film-theme.html)模板免登录采集 | 1.8.1 | [泽泽社长](https://blog.zezeshe.com/) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/CatClaw.zip)
 [CateFilter](CateFilter) | 首页过滤指定分类文章隐藏 | 1.2.5 | [Rakiy](https://github.com/rakiy) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/CateFilter.zip)
