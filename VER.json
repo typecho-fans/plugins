@@ -860,6 +860,12 @@
         "declared": "1.2.0"
     },
     {
+        "name": "CorsControl",
+        "author": "Ryan",
+        "level": "1.1",
+        "by": "default"
+    },
+    {
         "name": "CosForTypecho",
         "author": "Charmeryl",
         "level": "1.1",
