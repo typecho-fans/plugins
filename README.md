@@ -72,7 +72,7 @@
 [CommentToMail](CommentToMail) | 发布回复评论邮件自动提醒 | 2.0.1 | [Byends](https://github.com/visamz), [DEFE](https://github.com/defeme) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/CommentToMail.zip)
 [ContentIndex](ContentIndex) | 自动生成美化版文章目录树 | 1.0.0 | [laobubu](https://github.com/laobubu) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/ContentIndex.zip)
 [Contribute](Contribute) | 前台免注册投稿及审查发布 | 1.0.0 | [ShingChi](https://github.com/shingchi) | [Special](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/Contribute.zip)
-[CorsControl](CorsControl) | 按文章开启跨源资源共享(CORS)访问 | 1.1.1 | [Ryan](https://github.com/benzBrake) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/CorsControl.zip)
+[CorsControl](CorsControl) | 按文章开启跨源资源共享(CORS)访问 | 1.1.1 | [Ryan](https://github.com/benzBrake) | [Latest](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/CorsControl.zip)
 [CosForTypecho](CosForTypecho) | Typecho用腾讯云COS存储 | 1.0.1 | [Charmeryl](https://github.com/jqjiang819) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-A_to_C/CosForTypecho.zip)
 [DbManager](DbManager) | Mysql数据库导入导出优化 | 2.0.1 | [ShingChi](https://github.com/shingchi) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-D_to_G/DbManager.zip)
 [DevTool](DevTool) | 扩展开发常用数据查看测试 | 1.0.0 | [zhulin3141](https://github.com/zhulin3141) | [Download](https://github.com/typecho-fans/plugins/releases/download/plugins-D_to_G/DevTool.zip)
