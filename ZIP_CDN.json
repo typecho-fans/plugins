@@ -2064,6 +2064,22 @@
     }
   },
   {
+    "name": "CorsControl_Ryan.zip",
+    "path": "ZIP_CDN/CorsControl_Ryan.zip",
+    "sha": "26051b895ff6957483c99c53c4cd3f14413b7f9b",
+    "size": 3022,
+    "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/CorsControl_Ryan.zip?ref=master",
+    "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/CorsControl_Ryan.zip",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/26051b895ff6957483c99c53c4cd3f14413b7f9b",
+    "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/CorsControl_Ryan.zip",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/CorsControl_Ryan.zip?ref=master",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/26051b895ff6957483c99c53c4cd3f14413b7f9b",
+      "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/CorsControl_Ryan.zip"
+    }
+  },
+  {
     "name": "CreativeCommons_zhangpeng96.zip",
     "path": "ZIP_CDN/CreativeCommons_zhangpeng96.zip",
     "sha": "5b212f5ef4162df509e071b679ec9ca3680d9b0c",
@@ -3472,22 +3488,6 @@
     }
   },
   {
-    "name": "HighlightSearchKeywords_羽中_gouki.zip",
-    "path": "ZIP_CDN/HighlightSearchKeywords_羽中_gouki.zip",
-    "sha": "b1d65bcf71507e28a1908fbbf9095a78d6d9718e",
-    "size": 5348,
-    "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/HighlightSearchKeywords_%E7%BE%BD%E4%B8%AD_gouki.zip?ref=master",
-    "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/HighlightSearchKeywords_%E7%BE%BD%E4%B8%AD_gouki.zip",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/b1d65bcf71507e28a1908fbbf9095a78d6d9718e",
-    "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/HighlightSearchKeywords_羽中_gouki.zip",
-    "type": "file",
-    "_links": {
-      "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/HighlightSearchKeywords_%E7%BE%BD%E4%B8%AD_gouki.zip?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/b1d65bcf71507e28a1908fbbf9095a78d6d9718e",
-      "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/HighlightSearchKeywords_%E7%BE%BD%E4%B8%AD_gouki.zip"
-    }
-  },
-  {
     "name": "Highlight_Jozhn.zip",
     "path": "ZIP_CDN/Highlight_Jozhn.zip",
     "sha": "7ae5aa012804412e278bf5245c555beaa68579bc",
@@ -4882,16 +4882,16 @@
   {
     "name": "NAME_LIST.log",
     "path": "ZIP_CDN/NAME_LIST.log",
-    "sha": "79035c16ab3c955ca99fce77ce5603ba6ff61ae2",
-    "size": 4092,
+    "sha": "71dfa28c0647c30176c01f0a8ee8e3d8b3c81ed3",
+    "size": 4072,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/79035c16ab3c955ca99fce77ce5603ba6ff61ae2",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/71dfa28c0647c30176c01f0a8ee8e3d8b3c81ed3",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/NAME_LIST.log",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/79035c16ab3c955ca99fce77ce5603ba6ff61ae2",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/71dfa28c0647c30176c01f0a8ee8e3d8b3c81ed3",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log"
     }
   },
