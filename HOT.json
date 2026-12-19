@@ -654,6 +654,12 @@
         "downloads": 165
     },
     {
+        "name": "Famous",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/Famous.zip",
+        "downloads": 165
+    },
+    {
         "name": "FileCache",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/FileCache.zip",
@@ -664,12 +670,6 @@
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/SmartSpam.zip",
         "downloads": 165
-    },
-    {
-        "name": "Famous",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-D_to_G\/Famous.zip",
-        "downloads": 164
     },
     {
         "name": "Collect",
@@ -1362,6 +1362,12 @@
         "downloads": 72
     },
     {
+        "name": "ChangyanCallback",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ChangyanCallback.zip",
+        "downloads": 71
+    },
+    {
         "name": "JSON",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/JSON.zip",
@@ -1372,12 +1378,6 @@
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/MostCache.zip",
         "downloads": 71
-    },
-    {
-        "name": "ChangyanCallback",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ChangyanCallback.zip",
-        "downloads": 70
     },
     {
         "name": "LoveKKWeiBo",
@@ -1635,6 +1635,6 @@
         "name": "CorsControl",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CorsControl.zip",
-        "downloads": 2
+        "downloads": 3
     }
 ]
