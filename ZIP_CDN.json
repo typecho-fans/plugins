@@ -4498,16 +4498,16 @@
   {
     "name": "MarkdownParse_mrgeneral.zip",
     "path": "ZIP_CDN/MarkdownParse_mrgeneral.zip",
-    "sha": "9b080c70789cff62e34f62c09bc796cb3c811969",
-    "size": 134721,
+    "sha": "5be32b050459b6fb1a40bb2143aa6f40256c4f22",
+    "size": 135697,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/MarkdownParse_mrgeneral.zip?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/MarkdownParse_mrgeneral.zip",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/9b080c70789cff62e34f62c09bc796cb3c811969",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/5be32b050459b6fb1a40bb2143aa6f40256c4f22",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/MarkdownParse_mrgeneral.zip",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/MarkdownParse_mrgeneral.zip?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/9b080c70789cff62e34f62c09bc796cb3c811969",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/5be32b050459b6fb1a40bb2143aa6f40256c4f22",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/MarkdownParse_mrgeneral.zip"
     }
   },
@@ -4882,16 +4882,16 @@
   {
     "name": "NAME_LIST.log",
     "path": "ZIP_CDN/NAME_LIST.log",
-    "sha": "dd0d581d74da28be66a3ea400dfaba7336120d45",
+    "sha": "ea3065fa3248449324d8c92a95659e96ebac1d28",
     "size": 4072,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/dd0d581d74da28be66a3ea400dfaba7336120d45",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/ea3065fa3248449324d8c92a95659e96ebac1d28",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/NAME_LIST.log",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/dd0d581d74da28be66a3ea400dfaba7336120d45",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/ea3065fa3248449324d8c92a95659e96ebac1d28",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log"
     }
   },
