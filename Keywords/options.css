@@ -1,0 +1,76 @@
+#keywords-label {
+  display: flex;
+}
+#keywords-label #toggle-keywords-textarea {
+  all: unset;
+  margin-left: auto;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all ease-in 0.2s;
+  user-select: none;
+  border: 1px solid transparent;
+}
+#keywords-label #toggle-keywords-textarea:hover {
+  border-color: cornflowerblue;
+}
+#keywords-label #toggle-keywords-textarea.textarea-showed {
+  color: cornflowerblue;
+}
+
+#keywords-items {
+  list-style: none;
+  padding-left: 0;
+}
+#keywords-items li {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+#keywords-items li:last-child {
+  margin-bottom: 0;
+}
+#keywords-items input {
+  padding: 4px;
+  border-radius: 4px;
+  height: 24px;
+  box-sizing: border-box;
+}
+#keywords-items input:invalid, #keywords-items input.empty-value {
+  outline: 1px solid orangered;
+  border-color: coral;
+}
+#keywords-items input[name=key] {
+  width: 120px;
+}
+#keywords-items input[name=url] {
+  flex-grow: 1;
+}
+#keywords-items select {
+  height: 26px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  background-color: azure;
+  padding: 2px 4px;
+}
+#keywords-items button {
+  all: unset;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all ease-in 0.2s;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  user-select: none;
+}
+#keywords-items button:hover {
+  border-color: purple;
+}
+
+/*# sourceMappingURL=options.css.map */

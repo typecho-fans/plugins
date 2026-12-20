@@ -5,7 +5,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  * 
  * @package Keywords
  * @author 羽中
- * @version 1.1.0
+ * @version 1.1.1
  * @dependence 13.12.12-*
  * @link http://www.yzmb.me/archives/net/keywords-for-typecho
  */
@@ -68,6 +68,10 @@ class Keywords_Plugin implements Typecho_Plugin_Interface
 
 		$pagelinks = new Typecho_Widget_Helper_Form_Element_Radio('pagelinks',array(1=>_t('是'),0=>_t('否')),1,_t('页面使用'),_t('除文章外是否将替换链接效果作用于独立页面内容'));
 		$form->addInput($pagelinks);
+		?>
+		<script defer src="<?php \Utils\Helper::options()->pluginUrl('Keywords/options.js'); ?>"></script>
+		<link rel="stylesheet" href="<?php \Utils\Helper::options()->pluginUrl('Keywords/options.css'); ?>">
+		<?php
 	}
 
 	/**

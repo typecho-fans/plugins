@@ -1,0 +1,87 @@
+#keywords-label {
+  display: flex;
+
+  #toggle-keywords-textarea {
+    all: unset;
+    margin-left: auto;
+    padding: 2px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all ease-in .2s;
+    user-select: none;
+    border: 1px solid transparent;
+
+    &:hover {
+      border-color: cornflowerblue;
+    }
+
+    &.textarea-showed {
+      color: cornflowerblue;
+    }
+  }
+}
+
+#keywords-items {
+
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 4px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  input {
+    padding: 4px;
+    border-radius: 4px;
+    height: 24px;
+    box-sizing: border-box;
+
+    &:invalid, &.empty-value {
+      outline: 1px solid orangered;
+      border-color: coral;
+    }
+
+    &[name="key"] {
+      width: 120px;
+    }
+
+    &[name="url"] {
+      flex-grow: 1;
+    }
+  }
+
+  select {
+    height: 26px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background-color: azure;
+    padding: 2px 4px;
+  }
+
+  button {
+    all: unset;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all ease-in .2s;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    user-select: none;
+
+    &:hover {
+      border-color: purple;
+    }
+  }
+}
