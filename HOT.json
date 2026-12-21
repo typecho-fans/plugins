@@ -222,22 +222,22 @@
         "downloads": 384
     },
     {
+        "name": "AMP",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
+        "downloads": 381
+    },
+    {
         "name": "Avatars",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Avatars.zip",
         "downloads": 381
     },
     {
-        "name": "AMP",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 380
-    },
-    {
         "name": "Titleshow",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Titleshow.zip",
-        "downloads": 374
+        "downloads": 375
     },
     {
         "name": "HandsomeNotice",
@@ -270,15 +270,15 @@
         "downloads": 354
     },
     {
-        "name": "TinyMCE",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TinyMCE.zip",
-        "downloads": 332
-    },
-    {
         "name": "UpyunFile",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/UpyunFile.zip",
+        "downloads": 333
+    },
+    {
+        "name": "TinyMCE",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TinyMCE.zip",
         "downloads": 332
     },
     {
@@ -570,6 +570,12 @@
         "downloads": 179
     },
     {
+        "name": "Sticky",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sticky.zip",
+        "downloads": 179
+    },
+    {
         "name": "LaTex",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/LaTex.zip",
@@ -579,12 +585,6 @@
         "name": "LoginDesigner",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/LoginDesigner.zip",
-        "downloads": 178
-    },
-    {
-        "name": "Sticky",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Sticky.zip",
         "downloads": 178
     },
     {
@@ -756,16 +756,16 @@
         "downloads": 149
     },
     {
+        "name": "CommentsByQQ",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentsByQQ.zip",
+        "downloads": 147
+    },
+    {
         "name": "TrickyTitleBar",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/TrickyTitleBar.zip",
         "downloads": 147
-    },
-    {
-        "name": "CommentsByQQ",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentsByQQ.zip",
-        "downloads": 146
     },
     {
         "name": "Statistics",
@@ -834,6 +834,12 @@
         "downloads": 140
     },
     {
+        "name": "qcspam",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/qcspam.zip",
+        "downloads": 139
+    },
+    {
         "name": "Ckeditor4Typecho",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Ckeditor4Typecho.zip",
@@ -843,12 +849,6 @@
         "name": "CloudflareIP",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CloudflareIP.zip",
-        "downloads": 138
-    },
-    {
-        "name": "qcspam",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/qcspam.zip",
         "downloads": 138
     },
     {
@@ -1113,7 +1113,7 @@
         "name": "QiniuFile",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/QiniuFile.zip",
-        "downloads": 101
+        "downloads": 102
     },
     {
         "name": "JWPlayer",
