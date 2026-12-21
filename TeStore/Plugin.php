@@ -5,7 +5,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  *
  * @package TeStore
  * @author 羽中, zhulin3141, Ryan
- * @version 1.2.9
+ * @version 1.2.10
  * @link https://www.yzmb.me/archives/net/testore-for-typecho
  * @copyright Copyright (c) 2014-2020 Yuzhong Zheng (jzwalk)
  * @license MIT
@@ -133,9 +133,12 @@ class TeStore_Plugin implements Typecho_Plugin_Interface
 				'https://gcore.jsdelivr.net'=>_t('CDN - gcore.jsdelivr.net'),
 				'https://cdn.jsdmirror.cn'=>_t('CDN - cdn.jsdmirror.cn'),
 				'https://cdn.jsdmirror.com'=>_t('CDN - cdn.jsdmirror.com'),
-				'https://gh-proxy.org'=>_t('代理 - gh-proxy.org'),
 				'https://cdn.gh-proxy.org'=>_t('代理 - cdn.gh-proxy.org'),
-				'https://box.w0x7ce.eu/proxy'=>_t('代理 - box.w0x7ce.eu/proxy'),
+				'https://v6.gh-proxy.org'=>_t('代理 - v6.gh-proxy.org'),
+				'https://gh-proxy.com'=>_t('代理 - gh-proxy.com'),
+				'https://gh.monlor.com'=>_t('代理 - gh.monlor.com'),
+				'https://ghproxy.imciel.com'=>_t('代理 - ghproxy.imciel.com'),
+				'https://ghproxy.xyz'=>_t('代理 - ghproxy.xyz'),
 				'custom'=>_t('自定义地址')
 			),
 			$mirrorEndpoint,_t('镜像节点'),_t('请选择与镜像类型一致的节点；请求失败时自动回退原地址'));
@@ -182,9 +185,12 @@ class TeStore_Plugin implements Typecho_Plugin_Interface
 			'https://cdn.jsdmirror.com'
 		);
 		$proxyEndpoints = array(
-			'https://gh-proxy.org',
 			'https://cdn.gh-proxy.org',
-			'https://box.w0x7ce.eu/proxy'
+			'https://v6.gh-proxy.org',
+			'https://gh-proxy.com',
+			'https://gh.monlor.com',
+			'https://ghproxy.imciel.com',
+			'https://ghproxy.xyz'
 		);
 
 		if ($mirrorType !== '' && $mirrorType !== 'cdn' && $mirrorType !== 'proxy') {
