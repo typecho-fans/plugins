@@ -4882,16 +4882,16 @@
   {
     "name": "NAME_LIST.log",
     "path": "ZIP_CDN/NAME_LIST.log",
-    "sha": "ea3065fa3248449324d8c92a95659e96ebac1d28",
+    "sha": "d5bce5d2e8c9a5d359487a328ba664998eaddf24",
     "size": 4072,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/ea3065fa3248449324d8c92a95659e96ebac1d28",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/d5bce5d2e8c9a5d359487a328ba664998eaddf24",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/NAME_LIST.log",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/ea3065fa3248449324d8c92a95659e96ebac1d28",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/d5bce5d2e8c9a5d359487a328ba664998eaddf24",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log"
     }
   },
@@ -7074,16 +7074,16 @@
   {
     "name": "TeStore_羽中_zhulin3141_Ryan.zip",
     "path": "ZIP_CDN/TeStore_羽中_zhulin3141_Ryan.zip",
-    "sha": "dbba33e7d5ad30232f13b834ca7f0df5a35e837a",
-    "size": 144340,
+    "sha": "f188536e3b35ea45cfcc104bd4a418422095125e",
+    "size": 145968,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/dbba33e7d5ad30232f13b834ca7f0df5a35e837a",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/f188536e3b35ea45cfcc104bd4a418422095125e",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/TeStore_羽中_zhulin3141_Ryan.zip",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/dbba33e7d5ad30232f13b834ca7f0df5a35e837a",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/f188536e3b35ea45cfcc104bd4a418422095125e",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/TeStore_%E7%BE%BD%E4%B8%AD_zhulin3141_Ryan.zip"
     }
   },
