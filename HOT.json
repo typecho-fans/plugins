@@ -153,7 +153,7 @@
         "name": "Views",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Views.zip",
-        "downloads": 505
+        "downloads": 506
     },
     {
         "name": "Update",
@@ -165,7 +165,7 @@
         "name": "Akismet",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Akismet.zip",
-        "downloads": 464
+        "downloads": 466
     },
     {
         "name": "Akismet",
@@ -207,7 +207,7 @@
         "name": "CosForTypecho",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CosForTypecho.zip",
-        "downloads": 390
+        "downloads": 391
     },
     {
         "name": "Stat",
@@ -273,7 +273,7 @@
         "name": "UpyunFile",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/UpyunFile.zip",
-        "downloads": 333
+        "downloads": 334
     },
     {
         "name": "TinyMCE",
@@ -1143,7 +1143,7 @@
         "name": "tagshelper",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/tagshelper.zip",
-        "downloads": 94
+        "downloads": 95
     },
     {
         "name": "Attachment",
@@ -1236,6 +1236,12 @@
         "downloads": 82
     },
     {
+        "name": "CSDN",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CSDN.zip",
+        "downloads": 82
+    },
+    {
         "name": "CodeStyle",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CodeStyle.zip",
@@ -1252,12 +1258,6 @@
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Soso.zip",
         "downloads": 82
-    },
-    {
-        "name": "CSDN",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CSDN.zip",
-        "downloads": 81
     },
     {
         "name": "GHbutton",
@@ -1452,15 +1452,15 @@
         "downloads": 65
     },
     {
-        "name": "Ncache",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/Ncache.zip",
-        "downloads": 64
-    },
-    {
         "name": "SyncPost",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/SyncPost.zip",
+        "downloads": 65
+    },
+    {
+        "name": "Ncache",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/Ncache.zip",
         "downloads": 64
     },
     {
@@ -1554,16 +1554,16 @@
         "downloads": 22
     },
     {
+        "name": "AllowIp",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AllowIp.zip",
+        "downloads": 21
+    },
+    {
         "name": "YetAnotherLike",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/YetAnotherLike.zip",
         "downloads": 20
-    },
-    {
-        "name": "AllowIp",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AllowIp.zip",
-        "downloads": 19
     },
     {
         "name": "AdminLogin",
