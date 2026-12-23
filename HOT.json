@@ -39,13 +39,13 @@
         "name": "Snowstorm",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Snowstorm.zip",
-        "downloads": 863
+        "downloads": 864
     },
     {
         "name": "LoveKKComment",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/LoveKKComment.zip",
-        "downloads": 853
+        "downloads": 854
     },
     {
         "name": "Like",
@@ -135,7 +135,7 @@
         "name": "Smilies",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Smilies.zip",
-        "downloads": 533
+        "downloads": 534
     },
     {
         "name": "ArticleList",
@@ -189,7 +189,7 @@
         "name": "PostRating",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/PostRating.zip",
-        "downloads": 417
+        "downloads": 418
     },
     {
         "name": "ActivatePowerMode",
@@ -225,7 +225,7 @@
         "name": "AMP",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 381
+        "downloads": 382
     },
     {
         "name": "Avatars",
@@ -237,7 +237,7 @@
         "name": "Titleshow",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Titleshow.zip",
-        "downloads": 375
+        "downloads": 376
     },
     {
         "name": "HandsomeNotice",
@@ -432,15 +432,15 @@
         "downloads": 241
     },
     {
-        "name": "ShenJianShou",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/ShenJianShou.zip",
-        "downloads": 230
-    },
-    {
         "name": "RandomThumbnail",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/RandomThumbnail.zip",
+        "downloads": 231
+    },
+    {
+        "name": "ShenJianShou",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/ShenJianShou.zip",
         "downloads": 230
     },
     {
@@ -543,7 +543,7 @@
         "name": "AppStore",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AppStore.zip",
-        "downloads": 188
+        "downloads": 189
     },
     {
         "name": "SEO",
@@ -1533,7 +1533,7 @@
         "name": "Spoiler",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Spoiler.zip",
-        "downloads": 25
+        "downloads": 26
     },
     {
         "name": "SitemapSelf",
