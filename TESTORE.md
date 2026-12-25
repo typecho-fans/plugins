@@ -31,7 +31,7 @@
 
  > 下载链接文字可用于附加图标和关键字筛选：如`下载`即非社区版，`不可用`带⛔，`特殊`带⚠️意为启用须遵照文档步骤。
 
-### 插件信息 (482)
+### 插件信息 (483)
 
 ###### TeStore会使用下表“名称”创建文件夹，“版本”数字判断升级，请尽量确保文本准确，按字母排序，简介便于关键字搜索。
 ```
@@ -444,11 +444,11 @@
 [TusyUpload](https://gitee.com/mayoushang/typecho_tusyupload) | Typecho附件使用[图速云](https://oss.bilnn.com)储存插件 | 1.0.0 | [Myxf](https://gitee.com/mayoushang) | [下载](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/TusyUpload.zip)
 [TypExport](https://github.com/panxianhai/TypExport) | Typecho数据导出WordPress插件 | 0.9.0 | [panxianhai](https://github.com/panxianhai) | [下载](https://github.com/panxianhai/TypExport/archive/master.zip)
 [TypechoFusion](https://github.com/jrotty/Typecho-Fusionapp) | 定制[Fusion App](https://www.coolapk.com/apk/cn.coldsong.fusionapp)套用专属皮肤插件 | 1.1.1 | [Jrotty](https://github.com/jrotty) | [下载](https://github.com/jrotty/Typecho-Fusionapp/archive/master.zip)
+[TypechoHub](https://github.com/hotbob011/TypechoHub) | HTML静态化与SEO/GEO结构化数据增强插件 | 1.0 | [OldLeo](https://oldleo.com/typechohub/) | [下载](https://github.com/hotbob011/TypechoHub/archive/refs/heads/main.zip)
 [TypechoPing](https://www.clanfei.com/2012/08/1642.html) | Ping自动更新服务插件(支持SAE) | 1.1.0 | [蓝飞](https://github.com/Lanfei) | [下载](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/TypechoPing.zip)
 [TypechoUyghurInput](https://github.com/doghap/Typecho-Uighur-Input) | Typecho维吾尔语输入法支持插件 | 1.0.0 | [doghap](https://github.com/doghap) | [下载](https://github.com/doghap/Typecho-Uighur-Input/archive/master.zip)
 [TypechoWeapp](https://github.com/diaolingzc/TypechoWeapp-plugin) | [TypechoWeapp](https://github.com/diaolingzc/TypechoWeapp)版微信小程序插件 | 0.1 | [云璃](https://github.com/diaolingzc) | [下载](https://github.com/diaolingzc/TypechoWeapp-plugin/archive/master.zip)
 [TypechoXcache](https://github.com/kum1ko/TypechoXcache) | 基于[XCache](https://github.com/lighttpd/xcache)扩展的内存缓存插件 | 1.0.2 | [Misaka](https://github.com/kum1ko) | [下载](https://github.com/kum1ko/TypechoXcache/archive/master.zip)
-[TypechoHub](https://github.com/hotbob011/TypechoHub) | HTML静态化与SEO/GEO结构化数据增强插件 | 1.0.0 | [OldLeo](https://oldleo.com/typechohub/) | [下载](https://github.com/hotbob011/TypechoHub/archive/refs/heads/main.zip)
 [UEditor](https://gitee.com/aveyuan/UEditor-for-Typecho) | 1.4.3.3版可视化编辑器UEditor插件 | 3.0 | [系统笔记](https://gitee.com/aveyuan) | [下载](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/UEditor_.zip)
 [UEditor](https://github.com/LinkPoly/UEditor-for-Typecho) | 整合又拍/腾讯云储存UEditor插件 | 2022 | [LinkPoly](http://linkpoly.com) | [特殊](https://github.com/LinkPoly/UEditor-for-Typecho/archive/refs/heads/master.zip)
 [UniTypecho](https://github.com/idealclover/UniTypecho) | 新Typecho微信QQ小程序搭建插件 | 1.2.0 | [idealclover](https://github.com/idealclover) | [下载](https://github.com/idealclover/UniTypecho/archive/master.zip)
