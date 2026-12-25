@@ -4882,16 +4882,16 @@
   {
     "name": "NAME_LIST.log",
     "path": "ZIP_CDN/NAME_LIST.log",
-    "sha": "d5bce5d2e8c9a5d359487a328ba664998eaddf24",
-    "size": 4072,
+    "sha": "2b87e6fdc4f3b19f1f234659fe33f9104127bc8f",
+    "size": 4094,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/d5bce5d2e8c9a5d359487a328ba664998eaddf24",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/2b87e6fdc4f3b19f1f234659fe33f9104127bc8f",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/NAME_LIST.log",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/d5bce5d2e8c9a5d359487a328ba664998eaddf24",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/2b87e6fdc4f3b19f1f234659fe33f9104127bc8f",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log"
     }
   },
@@ -7645,6 +7645,22 @@
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/TypechoFusion_Jrotty.zip?ref=master",
       "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/d4238d662843fb969dd70074fbf6040d27cc6deb",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/TypechoFusion_Jrotty.zip"
+    }
+  },
+  {
+    "name": "TypechoHub_OldLeo.zip",
+    "path": "ZIP_CDN/TypechoHub_OldLeo.zip",
+    "sha": "ca1cc3853820c8df56676cbdfc1b340a0ed6a3d1",
+    "size": 2077725,
+    "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/TypechoHub_OldLeo.zip?ref=master",
+    "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/TypechoHub_OldLeo.zip",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/ca1cc3853820c8df56676cbdfc1b340a0ed6a3d1",
+    "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/TypechoHub_OldLeo.zip",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/TypechoHub_OldLeo.zip?ref=master",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/ca1cc3853820c8df56676cbdfc1b340a0ed6a3d1",
+      "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/TypechoHub_OldLeo.zip"
     }
   },
   {
