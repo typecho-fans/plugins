@@ -3244,6 +3244,12 @@
         "by": "default"
     },
     {
+        "name": "TypechoHub",
+        "author": "OldLeo",
+        "level": "1.2",
+        "by": "syntax"
+    },
+    {
         "name": "TypechoPing",
         "author": "蓝飞",
         "level": "1.1",
