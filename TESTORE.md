@@ -448,6 +448,7 @@
 [TypechoUyghurInput](https://github.com/doghap/Typecho-Uighur-Input) | Typecho维吾尔语输入法支持插件 | 1.0.0 | [doghap](https://github.com/doghap) | [下载](https://github.com/doghap/Typecho-Uighur-Input/archive/master.zip)
 [TypechoWeapp](https://github.com/diaolingzc/TypechoWeapp-plugin) | [TypechoWeapp](https://github.com/diaolingzc/TypechoWeapp)版微信小程序插件 | 0.1 | [云璃](https://github.com/diaolingzc) | [下载](https://github.com/diaolingzc/TypechoWeapp-plugin/archive/master.zip)
 [TypechoXcache](https://github.com/kum1ko/TypechoXcache) | 基于[XCache](https://github.com/lighttpd/xcache)扩展的内存缓存插件 | 1.0.2 | [Misaka](https://github.com/kum1ko) | [下载](https://github.com/kum1ko/TypechoXcache/archive/master.zip)
+[TypechoHub](https://github.com/hotbob011/TypechoHub) | HTML静态化与SEO/GEO结构化数据增强插件 | 1.0.0 | [OldLeo](https://oldleo.com/typechohub/) | [下载](https://github.com/hotbob011/TypechoHub/archive/refs/heads/main.zip)
 [UEditor](https://gitee.com/aveyuan/UEditor-for-Typecho) | 1.4.3.3版可视化编辑器UEditor插件 | 3.0 | [系统笔记](https://gitee.com/aveyuan) | [下载](https://github.com/typecho-fans/plugins/releases/download/plugins-S_to_Z/UEditor_.zip)
 [UEditor](https://github.com/LinkPoly/UEditor-for-Typecho) | 整合又拍/腾讯云储存UEditor插件 | 2022 | [LinkPoly](http://linkpoly.com) | [特殊](https://github.com/LinkPoly/UEditor-for-Typecho/archive/refs/heads/master.zip)
 [UniTypecho](https://github.com/idealclover/UniTypecho) | 新Typecho微信QQ小程序搭建插件 | 1.2.0 | [idealclover](https://github.com/idealclover) | [下载](https://github.com/idealclover/UniTypecho/archive/master.zip)
