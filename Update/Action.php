@@ -13,28 +13,40 @@ class Update_Action extends Typecho_Widget {
         $this->options = Helper::options();
         $this->security = Helper::security();
         $this->_dir = __TYPECHO_ROOT_DIR__. __TYPECHO_PLUGIN_DIR__."/Update/";
-        $this->backdir = $this->_dir."backup";
+        $this->backdir = rtrim(sys_get_temp_dir(), '/\\').DIRECTORY_SEPARATOR."typecho-update-backup";
         $this->tempdir = $this->_dir."temp";
-        if(method_exists($this, $this->request->step))
-            call_user_func(array($this, $this->request->step));
-        else $this->zero();
+
+        Typecho_Widget::widget('Widget_User')->pass('administrator');
+        $this->security->protect();
+
+        $steps = array('zero', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth');
+        $step = $this->request->step;
+        if( !in_array($step, $steps, true) ) {
+            $step = 'zero';
+        }
+        $this->$step();
     }
 
     //升级初章开启进程线
     public function zero() {
-        $url = $this->options->index."/update/";
+        $url = rtrim($this->options->index, '/')."/update/";
         $adminUrl = $this->options->adminUrl."upgrade.php";
-        if( !file_exists($this->backdir) && !mkdir($this->backdir, 0777, true) ) {
+        $token = $this->security->getToken($this->request->getRequestUrl());
+        if( !file_exists($this->backdir) && !mkdir($this->backdir, 0700, true) ) {
             return $this->log("备份文件夹创建失败");
         }
-        if( !file_exists($this->tempdir) && !mkdir($this->tempdir, 0777, true) ) {
+        chmod($this->backdir, 0700);
+        if( !file_exists($this->tempdir) && !mkdir($this->tempdir, 0700, true) ) {
             return $this->log("临时文件夹创建失败");
         }
+        chmod($this->tempdir, 0700);
         ?>
         <h2>升级Typecho</h2>
         <div id="progress"></div>
         <script type="text/javascript">
         function update() {
+            var baseUrl = <?php echo json_encode($url); ?>;
+            var token = <?php echo json_encode($token); ?>;
             var steps = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
             var notices = [
                 '正在备份当前版本',
@@ -78,7 +90,9 @@ class Update_Action extends Typecho_Widget {
                     return printmsg("欢迎使用Typecho，我们将自动为你跳转到后台。如果没有自动跳转，请<a href='<?php echo $adminUrl; ?>'>点击这里</a>。", false);
                 }
                 printmsg(notices[s]);
-                ajax("<?php echo $url; ?>"+steps[s], function(data) {
+                var requestUrl = baseUrl + steps[s];
+                requestUrl += (requestUrl.indexOf('?') === -1 ? '?' : '&') + '_=' + encodeURIComponent(token);
+                ajax(requestUrl, function(data) {
                     if( data != "" ) return printmsg(data);
                     step(s+1);
                 });
@@ -98,10 +112,15 @@ class Update_Action extends Typecho_Widget {
     public function first() {
         include "pclzip.lib.php";
         $backname = "$this->backdir/Backup".date("YmdHis").".zip";
+        if( !file_exists($backname) ) {
+            @touch($backname);
+        }
+        @chmod($backname, 0600);
         $zip = new pclZip($backname);
         $res = $zip->create(__TYPECHO_ROOT_DIR__, 
             PCLZIP_OPT_REMOVE_PATH, __TYPECHO_ROOT_DIR__);
         if( $res == 0 ) return $this->log( $zip->errorInfo(true) );
+        @chmod($backname, 0600);
         return $backname;
     }
     //第二步下载新版本
@@ -194,8 +213,6 @@ class Update_Action extends Typecho_Widget {
         echo $text;
     }
     public function action() {
-        $this->security->protect();
-        $this->on($this->request);
     }
 }
 

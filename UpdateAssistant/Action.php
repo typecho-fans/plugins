@@ -51,6 +51,12 @@ class UpdateAssistant_Action extends Typecho_Widget implements Widget_Interface_
 
     public function action()
     {
+        if (!$this->request->isPost()) {
+            throw new Typecho_Exception(_t('请求方式错误'), 405);
+        }
+
+        Helper::security()->protect();
+
         if (Version::compare(Typecho_Common::VERSION, Version::getVersion($this->isDevelop), '=')) {
             $this->response('Already up-to-date!');
         }
