@@ -55,7 +55,7 @@ class ThemeDemo_Plugin implements Typecho_Plugin_Interface
             ),
             'cookie',
             '演示模式',
-            'Cookie模式仅作用于访客浏览器，用?theme空参数手动清除或过期后失效；<br/>子路径模式在服务端生成各主题专用地址，不影响根地址下的默认模板访问。'
+            'Cookie模式仅作用于访客浏览器，用?theme空参数手动清除或过期后失效；<br/>子路径模式在服务端生成各主题专用地址，根地址继续访问默认模板。'
         );
         $form->addInput($mode);
 
@@ -66,7 +66,7 @@ class ThemeDemo_Plugin implements Typecho_Plugin_Interface
             ),
             'true',
             '前台导航',
-            '关闭后前台将不会显示底部演示用的模板切换导航条。'
+            '关闭后前台将隐藏底部演示用的模板切换导航条。'
         );
         $form->addInput($display);
     }
@@ -167,9 +167,9 @@ class ThemeDemo_Plugin implements Typecho_Plugin_Interface
             if (isset($request->theme) && $request->isGet()) {
                 $themeName = $request->theme;
 
-                if (!empty($themeName) && static::check($themeName)) {
+                if (is_string($themeName) && static::check($themeName)) {
                     $value = static::themeInfo($themeName);
-                    Typecho_Cookie::set($cookie['key'], serialize($value), $options->gmtTime + $cookie['expire']);
+                    Typecho_Cookie::set($cookie['key'], json_encode($value), $options->gmtTime + $cookie['expire']);
                 } else {
                     Typecho_Cookie::delete($cookie['key']);
                     return;
@@ -181,11 +181,19 @@ class ThemeDemo_Plugin implements Typecho_Plugin_Interface
             if (!$themeCookie) {
                 return;
             }
-            $themeInfo = unserialize($themeCookie);
+            $themeInfo = json_decode($themeCookie, true);
 
-            if (!static::check($themeInfo['theme'])) {
+            $valid = is_array($themeInfo)
+                && isset($themeInfo['theme'])
+                && is_string($themeInfo['theme'])
+                && static::check($themeInfo['theme'])
+                && (!array_key_exists('config', $themeInfo) || is_array($themeInfo['config']));
+            if (!$valid) {
                 Typecho_Cookie::delete($cookie['key']);
                 return;
+            }
+            if (!isset($themeInfo['config'])) {
+                $themeInfo['config'] = array();
             }
         }
 
@@ -196,13 +204,22 @@ class ThemeDemo_Plugin implements Typecho_Plugin_Interface
         }
 
         $themeName = $themeInfo['theme'];
-        $themeDir = __TYPECHO_ROOT_DIR__ . __TYPECHO_THEME_DIR__ . DIRECTORY_SEPARATOR . $themeName . DIRECTORY_SEPARATOR;
+        $themeDir = static::resolveThemeDir($themeName);
+        if ($themeDir === false) {
+            if ($settings->mode == 'cookie') {
+                Typecho_Cookie::delete($cookie['key']);
+            }
+            return;
+        }
+        $themeDir .= DIRECTORY_SEPARATOR;
 
         /** 配置模版信息 */
         if (!empty($themeInfo['config'])) {
-            $options->{'theme:' . $themeName} = $themeInfo['config'];
-            foreach (unserialize($themeInfo['config']) as $row => $value) {
-                $options->{$row} = $value;
+            $options->{'theme:' . $themeName} = serialize($themeInfo['config']);
+            foreach ($themeInfo['config'] as $row => $value) {
+                if (is_string($row)) {
+                    $options->{$row} = $value;
+                }
             }
         }
 
@@ -222,11 +239,40 @@ class ThemeDemo_Plugin implements Typecho_Plugin_Interface
      */
     public static function check($theme)
     {
-        $themeDir = __TYPECHO_ROOT_DIR__ . __TYPECHO_THEME_DIR__ . DIRECTORY_SEPARATOR . $theme;
-        if (is_dir($themeDir)) {
-            return true;
+        return static::resolveThemeDir($theme) !== false;
+    }
+
+    /**
+     * 解析主题真实目录
+     *
+     * @access protected
+     * @param string $theme 主题名
+     * @return string|false
+     */
+    protected static function resolveThemeDir($theme)
+    {
+        if (!is_string($theme) || $theme === '' || $theme === '.' || $theme === '..') {
+            return false;
         }
-        return false;
+        if ($theme !== basename($theme) || strpos($theme, '/') !== false || strpos($theme, '\\') !== false || strpos($theme, "\0") !== false) {
+            return false;
+        }
+
+        $root = realpath(__TYPECHO_ROOT_DIR__ . __TYPECHO_THEME_DIR__);
+        if ($root === false) {
+            return false;
+        }
+        $themeDir = realpath($root . DIRECTORY_SEPARATOR . $theme);
+        if ($themeDir === false || !is_dir($themeDir)) {
+            return false;
+        }
+
+        $rootPrefix = rtrim(str_replace('\\', '/', $root), '/') . '/';
+        $themePath = str_replace('\\', '/', $themeDir);
+        if (strpos($themePath, $rootPrefix) !== 0) {
+            return false;
+        }
+        return $themeDir;
     }
 
     /**
@@ -238,16 +284,27 @@ class ThemeDemo_Plugin implements Typecho_Plugin_Interface
      */
     public static function themeInfo($themeName)
     {
+        $config = array();
+        $themeDir = static::resolveThemeDir($themeName);
+        if ($themeDir === false) {
+            return array('theme' => is_string($themeName) ? $themeName : '', 'config' => $config);
+        }
+
         $configFile = Helper::options()->themeFile($themeName, 'functions.php');
-        if (file_exists($configFile)) {
-            require_once $configFile;
-            if (function_exists('themeConfig')) {
-                $form = new Typecho_Widget_Helper_Form();
-                themeConfig($form);
-                $config = serialize($form->getValues());
+        $configFile = realpath($configFile);
+        if ($configFile !== false && is_file($configFile)) {
+            $themePrefix = rtrim(str_replace('\\', '/', $themeDir), '/') . '/';
+            $configPath = str_replace('\\', '/', $configFile);
+            if (strpos($configPath, $themePrefix) === 0) {
+                require_once $configFile;
+                if (function_exists('themeConfig')) {
+                    $form = new Typecho_Widget_Helper_Form();
+                    themeConfig($form);
+                    $config = $form->getValues();
+                }
             }
         }
 
-        return array('theme' => $themeName, 'config' => isset($config) ? $config : '');
+        return array('theme' => $themeName, 'config' => $config);
     }
 }
