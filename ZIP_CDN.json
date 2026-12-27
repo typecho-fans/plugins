@@ -4882,16 +4882,16 @@
   {
     "name": "NAME_LIST.log",
     "path": "ZIP_CDN/NAME_LIST.log",
-    "sha": "2b87e6fdc4f3b19f1f234659fe33f9104127bc8f",
-    "size": 4094,
+    "sha": "22865ffff9b06deb6b2beed1d5ef49ddc4bec858",
+    "size": 4116,
     "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
     "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log",
-    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/2b87e6fdc4f3b19f1f234659fe33f9104127bc8f",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/22865ffff9b06deb6b2beed1d5ef49ddc4bec858",
     "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/NAME_LIST.log",
     "type": "file",
     "_links": {
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/NAME_LIST.log?ref=master",
-      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/2b87e6fdc4f3b19f1f234659fe33f9104127bc8f",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/22865ffff9b06deb6b2beed1d5ef49ddc4bec858",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/NAME_LIST.log"
     }
   },
@@ -5277,6 +5277,22 @@
       "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/Pio_Dreamer-Paul.zip?ref=master",
       "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/88adc04aa9101008e25e6c6c1f212fc8a0f61a1b",
       "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/Pio_Dreamer-Paul.zip"
+    }
+  },
+  {
+    "name": "Plandalf_Plandalf.zip",
+    "path": "ZIP_CDN/Plandalf_Plandalf.zip",
+    "sha": "7bb4a840b34c5a0c9dcf8699b98cf3174dedc928",
+    "size": 61893,
+    "url": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/Plandalf_Plandalf.zip?ref=master",
+    "html_url": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/Plandalf_Plandalf.zip",
+    "git_url": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/7bb4a840b34c5a0c9dcf8699b98cf3174dedc928",
+    "download_url": "https://raw.githubusercontent.com/typecho-fans/plugins/master/ZIP_CDN/Plandalf_Plandalf.zip",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/typecho-fans/plugins/contents/ZIP_CDN/Plandalf_Plandalf.zip?ref=master",
+      "git": "https://api.github.com/repos/typecho-fans/plugins/git/blobs/7bb4a840b34c5a0c9dcf8699b98cf3174dedc928",
+      "html": "https://github.com/typecho-fans/plugins/blob/master/ZIP_CDN/Plandalf_Plandalf.zip"
     }
   },
   {
