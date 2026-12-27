@@ -96,7 +96,7 @@ class UpyunFile_Plugin implements Typecho_Plugin_Interface {
         $form->addInput($outputFormat);
 
         $addToken = new Typecho_Widget_Helper_Form_Element_Radio('addToken', array('1' => _t('开启'), '0' => _t('关闭')), '0', _t('又拍云 Token 防盗链'), _t('启用本功能需在又拍云控制台中启用 Token 防盗链'));
-        $form->addInput($addToken);
+        $form->addInput($addToken->addRule(array('UpyunFile_Plugin', 'validateTokenConfig'), _t('开启 Token 防盗链时，请填写密钥，并将签名过期时间设置为正整数')));
 
         $secret = new Typecho_Widget_Helper_Form_Element_Password('secret', NULL, NULL, _t('密钥'), _t('启用又拍云 Token 防盗链必须正确填写又拍云控制台中设置的密钥'));
         $form->addInput($secret);
@@ -281,10 +281,13 @@ class UpyunFile_Plugin implements Typecho_Plugin_Interface {
         $settings = Typecho_Widget::widget('Widget_Options')->plugin('UpyunFile');
         $domain = $settings->upyundomain;
         $url = Typecho_Common::url($content['attachment']->path, $domain);
-        if ($settings->addToken != 1) {
+        if (!self::isTokenConfigValid($settings)) {
             return $url;
         }
         $etime = self::getEtime($settings->etime);
+        if ($etime <= 0) {
+            return $url;
+        }
         $sign = substr(md5($settings->secret . '&' . $etime . '&' . parse_url($url, PHP_URL_PATH)), 12, 8) . $etime;
         return self::addParameter($url, '_upt', $sign);
     }
@@ -299,6 +302,45 @@ class UpyunFile_Plugin implements Typecho_Plugin_Interface {
     public static function attachmentDataHandle(array $content) {
         $upyun = self::upyunInit();
         return $upyun->info($content['attachment']->path);
+    }
+
+    /**
+     * 校验表单中的 Token 配置
+     *
+     * @access public
+     * @param mixed $value
+     * @return boolean
+     */
+    public static function validateTokenConfig($value) {
+        $request = Typecho_Request::getInstance();
+        $addToken = $request->addToken;
+        if ('1' !== (is_scalar($addToken) ? (string)$addToken : '')) {
+            return true;
+        }
+        $secretValue = $request->secret;
+        $secret = is_scalar($secretValue) ? trim((string)$secretValue) : '';
+        $etimeValue = $request->etime;
+        $etime = is_scalar($etimeValue) ? (string)$etimeValue : '';
+        return '' !== $secret && 1 === preg_match('/^[1-9][0-9]*$/', $etime);
+    }
+
+    /**
+     * 判断 Token 配置是否有效
+     *
+     * @access private
+     * @param mixed $settings
+     * @return boolean
+     */
+    private static function isTokenConfigValid($settings) {
+        $addToken = $settings->addToken;
+        if ('1' !== (is_scalar($addToken) ? (string)$addToken : '')) {
+            return false;
+        }
+        $secretValue = $settings->secret;
+        $secret = is_scalar($secretValue) ? trim((string)$secretValue) : '';
+        $etimeValue = $settings->etime;
+        $etime = is_scalar($etimeValue) ? (string)$etimeValue : '';
+        return '' !== $secret && 1 === preg_match('/^[1-9][0-9]*$/', $etime);
     }
 
     /**
@@ -781,35 +823,33 @@ class UpyunFile_Plugin implements Typecho_Plugin_Interface {
     }
 
     public static function getEtime($timeout) {
-        static $isFirst = true;
-        if (isset($_COOKIE["upyun_token_etime"]) && $_COOKIE["upyun_token_etime"] - time() > 120) {
-            return $etime = $_COOKIE["upyun_token_etime"];
+        $timeout = (int)$timeout;
+        if ($timeout <= 0) {
+            return 0;
         }
-        $etime = time() + $timeout;
-        if ($isFirst) {
-            setcookie("upyun_token_etime", $etime);
-            $isFirst = false;
-        }
-        return $etime;
+        return time() + $timeout;
     }
 
     public static function beforeRender($text) {
         $settings = Typecho_Widget::widget('Widget_Options')->plugin('UpyunFile');
-        if ($settings->addToken == 1) {
-            return preg_replace_callback(
-                '/https?:\/\/[-A-Za-z0-9+&@#\/\%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/\%=~_|]/i',
-                function ($matches) use ($settings) {
-                    $etime = self::getEtime($settings->etime);
-                    $url = $matches[0];
-                    if (strpos($url, $settings->upyundomain) !== false) {
-                        $sign = substr(md5($settings->secret . '&' . $etime . '&' . parse_url($url, PHP_URL_PATH)), 12, 8) . $etime;
-                        $url = self::addParameter($url, '_upt', $sign);
-                    }
-                    return $url;
-                },
-                $text
-            );
+        if (!self::isTokenConfigValid($settings)) {
+            return $text;
         }
-        return $text;
+        $etime = self::getEtime($settings->etime);
+        if ($etime <= 0) {
+            return $text;
+        }
+        return preg_replace_callback(
+            '/https?:\/\/[-A-Za-z0-9+&@#\/\%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/\%=~_|]/i',
+            function ($matches) use ($settings, $etime) {
+                $url = $matches[0];
+                if (strpos($url, $settings->upyundomain) !== false) {
+                    $sign = substr(md5($settings->secret . '&' . $etime . '&' . parse_url($url, PHP_URL_PATH)), 12, 8) . $etime;
+                    $url = self::addParameter($url, '_upt', $sign);
+                }
+                return $url;
+            },
+            $text
+        );
     }
 }

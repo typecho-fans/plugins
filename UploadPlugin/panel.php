@@ -52,7 +52,12 @@ include 'menu.php';
                                 <td><?php $deactivatedPlugins->version(); ?></td>
                                 <td><?php echo empty($deactivatedPlugins->homepage) ? $deactivatedPlugins->author : '<a href="' . $deactivatedPlugins->homepage
                                 . '">' . $deactivatedPlugins->author . '</a>'; ?></td>
-                                <td><a lang="<?php _e('你确认要删除 %s 插件吗?', $deactivatedPlugins->name); ?>" href="<?php $options->index('/action/upload-plugin?del=' . $deactivatedPlugins->name); ?>" class="operate-delete"><?php _e('删除'); ?></a></td>
+                                <td>
+                                    <form method="post" action="<?php $security->index('/action/upload-plugin'); ?>" class="operate-delete-form" style="display:inline;margin:0;">
+                                        <input type="hidden" name="del" value="<?php echo htmlspecialchars($deactivatedPlugins->name, ENT_QUOTES, 'UTF-8'); ?>" />
+                                        <button type="submit" class="operate-delete" lang="<?php echo htmlspecialchars(_t('你确认要删除 %s 插件吗?', $deactivatedPlugins->name), ENT_QUOTES, 'UTF-8'); ?>" style="border:none;background:none;padding:0;color:#B94A48;cursor:pointer;font:inherit;"><?php _e('删除'); ?></button>
+                                    </form>
+                                </td>
                             </tr>
                             <?php endwhile; ?>
                             <?php else: ?>
@@ -105,7 +110,11 @@ include 'menu.php';
                                             <a href="<?php $options->index('/action/plugins-edit?activate=' . $activatedPlugins->name); ?>"><?php _e('启用'); ?></a>
                                         <?php endif; ?>
                                     <?php else: ?>
-                                        <span class="important"><?php _e('即插即用'); ?><a href="<?php $options->index('/action/upload-plugin?del=' . $activatedPlugins->name); ?>" class="operate-delete"><?php _e('删除'); ?></a></span>
+                                        <span class="important"><?php _e('即插即用'); ?></span>
+                                        <form method="post" action="<?php $security->index('/action/upload-plugin'); ?>" class="operate-delete-form" style="display:inline;margin:0;">
+                                            <input type="hidden" name="del" value="<?php echo htmlspecialchars($activatedPlugins->name, ENT_QUOTES, 'UTF-8'); ?>" />
+                                            <button type="submit" class="operate-delete" lang="<?php echo htmlspecialchars(_t('你确认要删除 %s 插件吗?', $activatedPlugins->name), ENT_QUOTES, 'UTF-8'); ?>" style="border:none;background:none;padding:0;color:#B94A48;cursor:pointer;font:inherit;"><?php _e('删除'); ?></button>
+                                        </form>
                                     <?php endif; ?>
                                 </td>
                             </tr>
@@ -115,7 +124,7 @@ include 'menu.php';
                             <?php foreach ($activatedPlugins->activatedPlugins as $key => $val): ?>
                             <tr>
                             <td><?php echo $key; ?></td>
-                            <td colspan="3"><span class="warning"><?php _e('此插件文件已经损坏或者被不安全移除, 强烈建议你禁用它'); ?></span></td>
+                            <td colspan="3"><span class="warning"><?php _e('此插件文件已经损坏或者已被移除, 强烈建议你禁用它'); ?></span></td>
                             <td><a lang="<?php _e('你确认要禁用插件 %s 吗?', $key); ?>" href="<?php $options->index('/action/plugins-edit?deactivate=' . $key); ?>"><?php _e('禁用'); ?></a></td>
                             </tr>
                             <?php endforeach; ?>
@@ -157,7 +166,12 @@ include 'menu.php';
                                     <td><?php $themes->version(); ?></td>
                                     <td><?php echo empty($themes->homepage) ? $themes->author : '<a href="' . $themes->homepage
                                 . '">' . $themes->author . '</a>'; ?></td>
-                                    <td><a lang="<?php _e('你确认要删除 %s 模板吗?', $themes->name); ?>" class="operate-delete" href="<?php $options->index('/action/upload-plugin?delTheme=' . $themes->name); ?>"><?php _e('删除'); ?></a></td>
+                                    <td>
+                                        <form method="post" action="<?php $security->index('/action/upload-plugin'); ?>" class="operate-delete-form" style="display:inline;margin:0;">
+                                            <input type="hidden" name="delTheme" value="<?php echo htmlspecialchars($themes->name, ENT_QUOTES, 'UTF-8'); ?>" />
+                                            <button type="submit" class="operate-delete" lang="<?php echo htmlspecialchars(_t('你确认要删除 %s 模板吗?', $themes->name), ENT_QUOTES, 'UTF-8'); ?>" style="border:none;background:none;padding:0;color:#B94A48;cursor:pointer;font:inherit;"><?php _e('删除'); ?></button>
+                                        </form>
+                                    </td>
                                 </tr> 
                             <?php endwhile; ?>
                             <?php else: ?>
@@ -186,16 +200,16 @@ include 'upload-js.php';
 ?>
 <script type="text/javascript">
 $(document).ready(function () {
-    $('.operate-delete').click(function () {
-        var t = $(this), href = t.attr('href'), tr = t.parents('tr');
+    $('.operate-delete-form').on('submit', function (e) {
+        e.preventDefault();
+        var form = $(this), button = form.find('.operate-delete'), tr = form.parents('tr');
 
-        if (confirm(t.attr('lang'))) {
+        if (confirm(button.attr('lang'))) {
+            var formElement = form.get(0);
             tr.fadeOut(function () {
-                window.location.href = href;
+                formElement.submit();
             });
         }
-
-        return false;
     });
 });
 </script>

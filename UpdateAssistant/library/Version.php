@@ -29,17 +29,29 @@ class Version extends Base
             throw new Exception('Fetch develop version failed!');
         }
 
+        if (!preg_match('/^[0-9A-Za-z._\/-]+$/', $result[1])) {
+            throw new Exception('Fetch develop version failed!');
+        }
+
         return $result[1];
     }
 
     protected function getRelease()
     {
-        $content = $this->{$this->handler}('http://typecho.org/version.json');
+        $content = $this->{$this->handler}('https://typecho.org/version.json');
 
-        if (empty($content)
-            || null === ($content = json_decode($content, true))
-            || empty($content['release'])
-            || empty($content['version'])
+        if (!is_string($content) || '' === $content) {
+            throw new Exception('Fetch release version failed!');
+        }
+
+        $content = json_decode($content, true);
+
+        if (!is_array($content)
+            || !isset($content['release'], $content['version'])
+            || !is_string($content['release'])
+            || !is_string($content['version'])
+            || !preg_match('/^[0-9A-Za-z][0-9A-Za-z._-]*$/', $content['release'])
+            || !preg_match('/^[0-9A-Za-z][0-9A-Za-z._-]*$/', $content['version'])
         ) {
             throw new Exception('Fetch release version failed!');
         }

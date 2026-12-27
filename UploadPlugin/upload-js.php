@@ -5,7 +5,7 @@
 $(document).ready(function()
 {
 	$("#singleupload").uploadFile({
-		url:'<?php  $options->index('/action/upload-plugin?upload');?>',	
+		url:'<?php $security->index('/action/upload-plugin?upload=1'); ?>',	
 		allowedTypes:"zip",	
 		showStatusAfterSuccess:false,
 		showAbort:false,
@@ -29,7 +29,7 @@ $(document).ready(function()
 	
 	$("#inst").click(function(){        
         var flink = $("#adrs").val();
-        var url = "<?php $options->index('/action/upload-plugin'); ?>";
+        var url = "<?php $security->index('/action/upload-plugin'); ?>";
         if(flink === ""){
             alert("地址为空");
         }else{
@@ -43,7 +43,7 @@ $(document).ready(function()
             }
             if(ck){
                 popupDiv("loading");
-                $.get(url, { upload: flink },
+                $.post(url, { upload: flink },
                   function(data){
                     hideDiv("loading");
                     alert(data);

@@ -18,6 +18,9 @@ include 'library/Version.php';
 <?php
 $isDevelop     = (bool)Helper::options()->plugin('UpdateAssistant')->isDevelop;
 $remoteVersion = Version::getVersion($isDevelop);
+$processUrl    = Helper::options()->siteUrl . 'update-assistant/version/process';
+$logoutUrl     = Helper::options()->siteUrl . 'action/logout';
+$token         = Helper::security()->getToken(Typecho_Request::getInstance()->getRequestUrl());
 ?>
 <div class="main">
     <div class="body container">
@@ -28,7 +31,7 @@ $remoteVersion = Version::getVersion($isDevelop);
                     <?php if (!Version::compare(Typecho_Common::VERSION, $remoteVersion, '=')): ?>
                         <h3><?php _e('<strong class="warning">%s</strong>', 'Found new edition'); ?></h3>
                         <ul>
-                            <li><?php _e('Blog will be upgraded from <strong>%s</strong> to <strong>%s (%s)</strong>.', Typecho_Common::VERSION, $remoteVersion, $isDevelop ? 'dev' : 'release'); ?></li>
+                            <li><?php _e('Blog will be upgraded from <strong>%s</strong> to <strong>%s (%s)</strong>.', Typecho_Common::VERSION, htmlspecialchars($remoteVersion, ENT_QUOTES, 'UTF-8'), $isDevelop ? 'dev' : 'release'); ?></li>
                             <br>
                             <li><?php _e('Please be patient. <strong>Depend on the network speed</strong>.'); ?></li>
                             <br>
@@ -39,7 +42,7 @@ $remoteVersion = Version::getVersion($isDevelop);
                         </p>
                     <?php else: ?>
                         <h3><?php _e('Already up-to-date'); ?></h3>
-                        <li><?php _e('Current Version : <strong>%s</strong> Remote Version : <strong>%s (%s)</strong>', Typecho_Common::VERSION, $remoteVersion, $isDevelop ? 'dev' : 'release'); ?></li>
+                        <li><?php _e('Current Version : <strong>%s</strong> Remote Version : <strong>%s (%s)</strong>', Typecho_Common::VERSION, htmlspecialchars($remoteVersion, ENT_QUOTES, 'UTF-8'), $isDevelop ? 'dev' : 'release'); ?></li>
                     <?php endif; ?>
                 </div>
             </div>
@@ -55,8 +58,11 @@ include 'common-js.php';
     $("#start_action").click(function () {
         $(this).text("...").attr("disabled", "true");
         $.ajax({
-            type: "GET",
-            url: "<?php echo Helper::options()->siteUrl . 'update-assistant/version/process';?>",
+            type: "POST",
+            url: <?php echo json_encode($processUrl); ?>,
+            data: {
+                _: <?php echo json_encode($token); ?>
+            },
             cache: false,
             async: true
         }).success(function (data) {
@@ -64,7 +70,7 @@ include 'common-js.php';
             button.text("Success");
             if (data.code === 0) {
                 alert("Congratulations! Please login again");
-                location.href = "<?php echo Helper::options()->siteUrl . "action/logout"; ?>";
+                location.href = <?php echo json_encode($logoutUrl); ?>;
             } else {
                 button.text("Retry").removeAttr("disabled");
                 alert(data.data);

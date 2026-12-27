@@ -37,15 +37,15 @@
                     
                     $hightlight = $auto?'Version-highlight':'';
                 ?>
-                    <tr class="Version-row" title="<?php _e($_time."   vid: ".$row['vid']) ?>"
-                        version-id="<?php _e($row['vid']); ?>" 
-                        modifier="<?php _e($_user['screenName']); ?>"
-                        time="<?php _e($_time); ?>"
-                        is-auto="<?php _e($row['auto']); ?>"
+                    <tr class="Version-row" title="<?php echo htmlspecialchars($_time . "   vid: " . $row['vid'], ENT_QUOTES, 'UTF-8'); ?>"
+                        version-id="<?php echo (int)$row['vid']; ?>" 
+                        modifier="<?php echo htmlspecialchars((string)$_user['screenName'], ENT_QUOTES, 'UTF-8'); ?>"
+                        time="<?php echo htmlspecialchars((string)$_time, ENT_QUOTES, 'UTF-8'); ?>"
+                        is-auto="<?php echo htmlspecialchars((string)$row['auto'], ENT_QUOTES, 'UTF-8'); ?>"
                     >
                         <td>
-                            <div class="Version-row-time <?php _e($hightlight) ?>" <?php $auto&&false?_e('style="display: inline-block"'):'' ?> >
-                                <?php _e($_time); ?>
+                            <div class="Version-row-time <?php echo htmlspecialchars((string)$hightlight, ENT_QUOTES, 'UTF-8'); ?>" <?php $auto&&false?_e('style="display: inline-block"'):'' ?> >
+                                <?php echo htmlspecialchars((string)$_time, ENT_QUOTES, 'UTF-8'); ?>
                             </div>
 
                             <div class="Version-actions hidden" >
@@ -55,15 +55,15 @@
                             
                         </td>
                         <td>
-                            <div class="Version-row-label <?php _e($hightlight) ?>">
+                            <div class="Version-row-label <?php echo htmlspecialchars((string)$hightlight, ENT_QUOTES, 'UTF-8'); ?>">
                                 <?php $_content = !$auto?$row['comment']:'自动保存版本'; ?>
                                 <?php if(!$auto || true): ?>
-                                    <input type="text" <?php if($auto) _e('disabled'); ?> autocomplete="off" rows="1" class="w-100 mono pastable Version-not-listen-input" last="<?php _e($_content); ?>" value="<?php _e($_content); ?>"></input>
+                                    <input type="text" <?php if($auto) _e('disabled'); ?> autocomplete="off" rows="1" class="w-100 mono pastable Version-not-listen-input" last="<?php echo htmlspecialchars((string)$_content, ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars((string)$_content, ENT_QUOTES, 'UTF-8'); ?>"></input>
                                 <?php endif; ?>
                             </div>
 
                             <div class="Version-modifier hidden">
-                                <?php _e($_user['screenName']); ?>
+                                <?php echo htmlspecialchars((string)$_user['screenName'], ENT_QUOTES, 'UTF-8'); ?>
                             </div>
 
                             

@@ -9,9 +9,9 @@ function version_plugin_init()
         if(confirm(message)) {
             $.ajax({
                 url: location.origin + "/version-plugin/revert",
-                data: {vid: vid},
+                data: {vid: vid, _: versionPluginToken},
                 cache: false,
-                type: 'GET',
+                type: 'POST',
                 success: function (data) {
                     window.location.reload()
                 },
@@ -31,9 +31,9 @@ function version_plugin_init()
         if(confirm(message)) {
             $.ajax({
                 url: location.origin + "/version-plugin/delete",
-                data: {vid: vid},
+                data: {vid: vid, _: versionPluginToken},
                 cache: false,
-                type: 'GET',
+                type: 'POST',
                 success: function(data) {
                     $(_this).parent().parent().parent().remove();
                 },
@@ -57,9 +57,9 @@ function version_plugin_init()
 
         $.ajax({
             url: location.origin + "/version-plugin/preview",
-            data: {vid: vid},
+            data: {vid: vid, _: versionPluginToken},
             cache: false,
-            type: 'GET',
+            type: 'POST',
             success: function(data) {
                 // 去掉开头的md标识
                 var reg = new RegExp("^<!\-\-markdown\-\->", "g")
@@ -89,9 +89,9 @@ function version_plugin_init()
 
             $.ajax({
                 url: location.origin + "/version-plugin/comment",
-                data: {vid: vid, comment: label},
+                data: {vid: vid, comment: label, _: versionPluginToken},
                 cache: false,
-                type: 'GET',
+                type: 'POST',
                 success: function(data) {
                     _this.val(label)
                 },

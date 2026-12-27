@@ -104,7 +104,13 @@ class Version_Plugin implements Typecho_Plugin_Interface
         include 'vp-preview.php';
         $content2 = ob_get_clean();
 
-        echo "<script>version_plugin_execute(`".$content."`, `".$content2."`, ".count($rows).");</script>". PHP_EOL;
+        $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE;
+        $contentJson = json_encode($content, $jsonFlags);
+        $content2Json = json_encode($content2, $jsonFlags);
+        $token = Helper::security()->getToken(Typecho_Request::getInstance()->getRequestUrl());
+        $tokenJson = json_encode($token);
+
+        echo "<script>var versionPluginToken = " . $tokenJson . ";version_plugin_execute(" . $contentJson . ", " . $content2Json . ", " . count($rows) . ");</script>" . PHP_EOL;
     }
 
     public static function onPostDelete($postCid, $that)

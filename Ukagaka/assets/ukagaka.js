@@ -151,7 +151,20 @@ Ukagaka.prototype = {
     Lutachu('.ukagaka-chatlog').css('right:' + (+data['width'] + 10) + 'px');
 
     // Set Position
-    this.data['position'] = JSON.parse(Lutachu.stor('ukagaka_position'));
+    var position = {x: 0, y: 0};
+    try {
+      var stored = JSON.parse(Lutachu.stor('ukagaka_position'));
+      if (stored && typeof stored === 'object') {
+        var positionX = parseInt(stored['x'], 10);
+        var positionY = parseInt(stored['y'], 10);
+        position = {
+          x: isNaN(positionX) ? 0 : positionX,
+          y: isNaN(positionY) ? 0 : positionY
+        };
+      }
+    } catch (e) {
+    }
+    this.data['position'] = position;
     if (this.data['position']['x'] > 0) {
       this.body.style.left = this.data['position']['x'] + 'px';
     }
@@ -462,11 +475,6 @@ Ukagaka.prototype = {
           var random = Math.ceil(Math.random() * (self.data['talk'].length - 1));
           self.face(random);
           self.type(self.data['talk'][random][0]);
-        } else {
-          var json  = document.createElement('script');  
-          json.type = 'text/javascript';  
-          json.src  = 'http://api.hitokoto.us/rand?encode=jsc&fun=ukagaka.hitokoto';  
-          document.getElementsByTagName("head")[0].appendChild(json);  
         }
       }
 
