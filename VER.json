@@ -2240,6 +2240,12 @@
         "by": "default"
     },
     {
+        "name": "Plandalf",
+        "author": "Plandalf",
+        "level": "1.2",
+        "by": "syntax"
+    },
+    {
         "name": "platformSelect",
         "author": "枫叶",
         "level": "1.1",
