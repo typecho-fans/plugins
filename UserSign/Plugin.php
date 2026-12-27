@@ -120,7 +120,10 @@ class UserSign_Plugin implements Typecho_Plugin_Interface
 		$user = Typecho_Widget::widget('Widget_User');
 		$user->execute();
 
-		$db->query($db->sql()->where('uid = ?', $user->uid)->update('table.users')->rows(array('userSign'=>Typecho_Common::removeXSS($settings['userSign']))));
+		$userSign = isset($settings['userSign']) ? (string)$settings['userSign'] : '';
+		$userSign = trim(strip_tags($userSign));
+		$userSign = htmlspecialchars($userSign, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+		$db->query($db->sql()->where('uid = ?', $user->uid)->update('table.users')->rows(array('userSign'=>$userSign)));
 	}
 
 }
