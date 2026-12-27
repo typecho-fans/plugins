@@ -28,6 +28,16 @@ class Version_Action extends Typecho_Widget implements Widget_Interface_Do
             throw new Typecho_Widget_Exception(_t('没有编辑权限'), 403);
     }
 
+    private function checkRequest()
+    {
+        $this->permissionCheck();
+
+        if (!$this->request->isPost())
+            throw new Typecho_Widget_Exception(_t('请求方式错误'), 405);
+
+        Helper::security()->protect();
+    }
+
     public function respond()
     {
         $this->response->setContentType('image/gif');
@@ -36,7 +46,7 @@ class Version_Action extends Typecho_Widget implements Widget_Interface_Do
     
     public function revert()
     {
-        $this->permissionCheck();
+        $this->checkRequest();
 
         $vid = $this->request->get('vid');
 
@@ -48,15 +58,15 @@ class Version_Action extends Typecho_Widget implements Widget_Interface_Do
         $db = Typecho_Db::get();
         $table = $db->getPrefix() . 'verion_plugin';
         $row = $db->fetchRow($db->select()->from($table)->where('vid = ? ', $vid));
-
-        $cid = $row['cid'];
-
-        // 找出文章和文章的草稿
-        $raw = $db->fetchRow($db->select()->from('table.contents')->where("cid = ? ", $cid));
-        $raw2 = $db->fetchRow($db->select()->from('table.contents')->where("parent = ? AND (type = 'post' OR type = 'post_draft' OR type = 'page' OR type = 'page_draft')", $cid));
         
         if(!empty($row))
         {
+            $cid = $row['cid'];
+
+            // 找出文章和文章的草稿
+            $raw = $db->fetchRow($db->select()->from('table.contents')->where("cid = ? ", $cid));
+            $raw2 = $db->fetchRow($db->select()->from('table.contents')->where("parent = ? AND (type = 'post' OR type = 'post_draft' OR type = 'page' OR type = 'page_draft')", $cid));
+
             $raw['text'] = $row['text'];
             $raw2['text'] = $row['text'];
 
@@ -72,7 +82,7 @@ class Version_Action extends Typecho_Widget implements Widget_Interface_Do
     
     public function delete()
     {
-        $this->permissionCheck();
+        $this->checkRequest();
 
         $vid = $this->request->get('vid');
 
@@ -91,7 +101,7 @@ class Version_Action extends Typecho_Widget implements Widget_Interface_Do
     
     public function preview()
     {
-        $this->permissionCheck();
+        $this->checkRequest();
 
         $vid = $this->request->get('vid');
 
@@ -110,7 +120,7 @@ class Version_Action extends Typecho_Widget implements Widget_Interface_Do
 
     public function comment()
     {
-        $this->permissionCheck();
+        $this->checkRequest();
 
         $vid = $this->request->get('vid');
         $comment = $this->request->get('comment');
