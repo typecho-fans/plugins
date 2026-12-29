@@ -3,7 +3,7 @@
         "name": "Links",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/Links.zip",
-        "downloads": 1964
+        "downloads": 1965
     },
     {
         "name": "Editor",
@@ -204,6 +204,12 @@
         "downloads": 417
     },
     {
+        "name": "AMP",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
+        "downloads": 393
+    },
+    {
         "name": "CosForTypecho",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CosForTypecho.zip",
@@ -214,12 +220,6 @@
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Stat.zip",
         "downloads": 391
-    },
-    {
-        "name": "AMP",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 389
     },
     {
         "name": "TePostRatings",
@@ -393,7 +393,7 @@
         "name": "upimgchr",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/upimgchr.zip",
-        "downloads": 266
+        "downloads": 267
     },
     {
         "name": "BiliBangumi",
@@ -1491,7 +1491,7 @@
         "name": "changyandandian",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/changyandandian.zip",
-        "downloads": 59
+        "downloads": 60
     },
     {
         "name": "reCAPTCHA",
