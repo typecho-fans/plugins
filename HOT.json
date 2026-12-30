@@ -57,7 +57,7 @@
         "name": "BackToTop",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/BackToTop.zip",
-        "downloads": 790
+        "downloads": 791
     },
     {
         "name": "IQapTcha",
@@ -69,7 +69,7 @@
         "name": "Prism",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-M_to_R\/Prism.zip",
-        "downloads": 736
+        "downloads": 737
     },
     {
         "name": "bilibili",
@@ -192,22 +192,22 @@
         "downloads": 419
     },
     {
+        "name": "ActivatePowerMode",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ActivatePowerMode.zip",
+        "downloads": 418
+    },
+    {
         "name": "AutoSlug",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AutoSlug.zip",
         "downloads": 418
     },
     {
-        "name": "ActivatePowerMode",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ActivatePowerMode.zip",
-        "downloads": 417
-    },
-    {
         "name": "AMP",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 393
+        "downloads": 395
     },
     {
         "name": "CosForTypecho",
@@ -303,7 +303,7 @@
         "name": "VariousCaptcha",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/VariousCaptcha.zip",
-        "downloads": 311
+        "downloads": 312
     },
     {
         "name": "HoerMouse",
@@ -1134,15 +1134,15 @@
         "downloads": 100
     },
     {
-        "name": "Subscriber",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Subscriber.zip",
-        "downloads": 97
-    },
-    {
         "name": "tagshelper",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/tagshelper.zip",
+        "downloads": 98
+    },
+    {
+        "name": "Subscriber",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Subscriber.zip",
         "downloads": 97
     },
     {
