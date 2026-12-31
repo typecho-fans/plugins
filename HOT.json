@@ -3,7 +3,7 @@
         "name": "Links",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/Links.zip",
-        "downloads": 1965
+        "downloads": 1966
     },
     {
         "name": "Editor",
@@ -81,7 +81,7 @@
         "name": "AntiSpam",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AntiSpam.zip",
-        "downloads": 669
+        "downloads": 670
     },
     {
         "name": "CommentPush",
@@ -165,7 +165,7 @@
         "name": "Akismet",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/Akismet.zip",
-        "downloads": 470
+        "downloads": 471
     },
     {
         "name": "MyTagCloud",
@@ -219,7 +219,7 @@
         "name": "Stat",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Stat.zip",
-        "downloads": 391
+        "downloads": 392
     },
     {
         "name": "TePostRatings",
@@ -975,7 +975,7 @@
         "name": "ContentIndex",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/ContentIndex.zip",
-        "downloads": 123
+        "downloads": 125
     },
     {
         "name": "Captcha",
@@ -987,7 +987,7 @@
         "name": "AutoBackup",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AutoBackup.zip",
-        "downloads": 119
+        "downloads": 120
     },
     {
         "name": "PasteImage",
@@ -1116,16 +1116,16 @@
         "downloads": 104
     },
     {
+        "name": "CommentNotifier",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentNotifier.zip",
+        "downloads": 101
+    },
+    {
         "name": "JWPlayer",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-H_to_L\/JWPlayer.zip",
         "downloads": 101
-    },
-    {
-        "name": "CommentNotifier",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CommentNotifier.zip",
-        "downloads": 100
     },
     {
         "name": "Passport",
@@ -1212,6 +1212,12 @@
         "downloads": 87
     },
     {
+        "name": "CodeStyle",
+        "type": "plugin",
+        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CodeStyle.zip",
+        "downloads": 86
+    },
+    {
         "name": "Typembed",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-S_to_Z\/Typembed.zip",
@@ -1227,12 +1233,6 @@
         "name": "AutoLaTeX",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AutoLaTeX.zip",
-        "downloads": 84
-    },
-    {
-        "name": "CodeStyle",
-        "type": "plugin",
-        "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/CodeStyle.zip",
         "downloads": 84
     },
     {
