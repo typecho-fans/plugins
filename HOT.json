@@ -207,7 +207,7 @@
         "name": "AMP",
         "type": "plugin",
         "zip": "https:\/\/github.com\/typecho-fans\/plugins\/releases\/download\/plugins-A_to_C\/AMP.zip",
-        "downloads": 395
+        "downloads": 396
     },
     {
         "name": "CosForTypecho",
